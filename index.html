@@ -1335,6 +1335,38 @@ body.noscroll{overflow:hidden}
 .nsnone{margin:6px 0;font-weight:600}
 .nsnote{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
 body[data-view="unit"] .due.hasnote .dnote{display:block !important}
+.nocredit{margin-left:4px;font-size:.8em;color:var(--muted);cursor:help}
+.banner.late{background:#fff3e0;border-color:#e8a24b}
+/* ---- circle drawings (Unit 6, Lessons 2 and 4) ---- */
+.cgfig{background:var(--bg)}
+.cg-circle{fill:rgba(159,197,232,.14);stroke:var(--ink);stroke-width:2.2}
+.cg-l{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round}
+.cg-dash{stroke-dasharray:5 4}
+.cg-arc{fill:none;stroke:var(--ink);stroke-width:1.3}
+.cg-head,.cg-dot{fill:var(--ink)}
+.cg-t{font:italic 600 15px "Times New Roman",Georgia,serif;fill:var(--text)}
+.cg-t.n{font:700 13px "Poppins",system-ui,sans-serif;font-style:normal}
+.cg-t.halo{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.cg-note{margin:6px 0 0;font-size:.82rem;line-height:1.35;color:var(--muted);text-align:center}
+/* ---- typed answers (a problem with free:...) ---- */
+.freerow{display:flex;align-items:center;gap:8px}
+.freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
+.freein:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.freein[disabled]{opacity:1;-webkit-text-fill-color:var(--text)}
+.part.bad .freein{background:var(--bad)}
+.part.right .freein,.part.good .freein{background:var(--good);font-weight:600}
+.frunit{font-weight:600}
+.optb.wrong{background:var(--bad);opacity:.65;cursor:default}
+.part.good .optb.on{background:var(--good);font-weight:600}
+.fxeq{margin-bottom:14px}
+/* ---- extra practice ---- */
+.extrabox{margin-top:36px}
+.extracard{border:2px dashed var(--ink);border-radius:26px;padding:22px 24px;background:var(--surface);text-align:center}
+.extracard h3{margin:0 0 6px;font-size:1.3rem}
+.extracard p{margin:0 0 16px;color:var(--muted)}
+.arcn{display:inline-block;font-style:italic;line-height:1;padding:4px 3px 0;border-top:2px solid currentColor;border-radius:55% 55% 0 0 / 38% 38%;margin:0 2px}
+.cg-t .v{font:italic 600 15px "Times New Roman",Georgia,serif}
+.frpad{visibility:hidden}
 </style>
 </head>
 <body>
@@ -1395,10 +1427,10 @@ const DUE_PARTS = {
     {part:2, lessons:["6","7","8"],     due:new Date(2026, 10, 18, 23, 59, 59)}       // Part 2 (Lessons 6-8): Wednesday, November 18
   ],
   6: [
-    // Watts's students only (teachers: ["t4"]): the Lesson 1 problems are due Friday, November 20, at 3:30 PM (the end of the school day).
-    // The other teachers have no Unit 6 deadline yet. To give one a deadline, add another entry here with that teacher's id, for example teachers:["t2"].
-    // After Thanksgiving break, split the unit into the real Part 1 and Part 2, like Unit 5 above.
-    {part:1, lessons:["1"], label:"Lesson 1", note:"by the end of the school day", teachers:["t4"], due:new Date(2026, 10, 20, 15, 30, 0)}
+    // Watts's students only (teachers: ["t4"]). The other teachers have no Unit 6 deadlines yet. To give one a deadline,
+    // copy these two lines, change the teacher's id (for example teachers:["t2"]), and use that teacher's dates.
+    {part:1, lessons:["1","2","3","4"], teachers:["t4"], due:new Date(2026, 11, 2, 23, 59, 59)},      // Part 1 (Lessons 1-4): Wednesday, December 2
+    {part:2, lessons:["5","7","8","9"], teachers:["t4"], due:new Date(2026, 11, 9, 23, 59, 59)}       // Part 2 (Lessons 5, 7, 8, 9): Wednesday, December 9
   ]
 };
 // BACKUP: send each student's results to their teacher's Google Sheet. {} means off.
@@ -1411,8 +1443,9 @@ const BACKUP = {"*": {"sb": "https://xmvfnhikyqrqjorrmapj.supabase.co", "key": "
 // CORRECTED IDs: if a student's HW ID is ever fixed (a typo, a middle initial added), list it here so the work they already did
 // comes along to the new ID, on their Chromebook and in the backup sheet.   "teacherId:NEWID": ["OLDID", ...]
 const ID_ALIASES = {"t4:1GB": ["1GG"], "t2:4PE": ["41PE"]};
-const LATE_PENALTY = 0;   // points taken off a problem finished after its deadline. 0 = scores are unchanged and late work is only marked.
-const PARTS = { 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4","5"], p2: ["7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
+const LATE_PENALTY = 5;   // percent: a problem finished after its deadline (inside the window below) earns this much less. In a standard class it counts as this much less than a finished problem.
+const LATE_WINDOW_DAYS = 5;   // work finished more than this many days after the deadline still shows as finished, but it no longer counts toward the unit grade
+const PARTS = { 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4"], p2: ["5","7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
 
 // STANDARDS addressed in each unit (official NC wording). Each homework problem lists the codes it
 // addresses in its own "std" field, so adding a new lesson only means tagging its problems.
@@ -1442,7 +1475,8 @@ const STANDARDS = {
     "NC.M3.G-GPE.1": {short:"GPE.1", plain:"Equation of a circle: center and radius", text:"Derive the equation of a circle of given center and radius using the Pythagorean Theorem; complete the square to find the center and radius of a circle given by an equation.",
       cw:{l3:"Determine the radius given the equation of a circle.", l4:"Find the center and radius of a circle given in standard form.", l5:"Recognize any equation of a circle, and find the center and radius and other points on the circle."}},
     "NC.M3.A-REI.2": {short:"M3 REI.2", plain:"Rational equations", review:true, text:"Solve rational and radical equations in one variable, and give examples showing how extraneous solutions may arise."},
-    "NC.M2.A-SSE.3": {short:"M2 SSE.3", plain:"Complete the square", review:true, text:"Write an equivalent form of a quadratic expression by completing the square, where a is an integer, of a quadratic expression, to reveal the maximum or minimum value of the function the expression defines."}
+    "NC.M2.A-SSE.3": {short:"M2 SSE.3", plain:"Complete the square", review:true, text:"Write an equivalent form of a quadratic expression by completing the square, where a is an integer, of a quadratic expression, to reveal the maximum or minimum value of the function the expression defines."},
+    "NC.M3.G-C.2": {short:"C.2", plain:"Circles: angles, chords, tangents, and secants", text:"Understand and apply theorems about circles, including the relationships among central, inscribed, and circumscribed angles, radii, chords, tangents, and secants."}
   },
   5: {
     "NC.M3.A-CED.2": {short:"CED.2", plain:"Write and graph equations in two variables", cw:{"l3": "Create and graph absolute value and exponential equations in two variables.", "l4": "Create and graph absolute value, polynomial, and exponential equations in two variables; Create and graph rational equations in two variables.", "l5": "Not specified in the NCDPI crosswalk"}, text:"Create and graph equations in two variables to represent absolute value, polynomial, exponential and rational relationships between quantities."},
@@ -1947,7 +1981,7 @@ const CONTENT = {
 // UNIT 6 · LESSON 1 homework: the workbook's Practice Problems 1, 2, 3, 7 and 13 (everyone), plus 4 and 8 (honors).
 // (More lessons are added here as their problems are chosen.)
 // =====================================================================================================================
-const S_GPE1 = "NC.M3.G-GPE.1", S_M2SSE3 = "NC.M2.A-SSE.3", S_M3AREI2 = "NC.M3.A-REI.2";
+const S_GPE1 = "NC.M3.G-GPE.1", S_M2SSE3 = "NC.M2.A-SSE.3", S_M3AREI2 = "NC.M3.A-REI.2", S_GC2 = "NC.M3.G-C.2";
 const u6s = n => (n < 0 ? "−" + Math.abs(n) : String(n));
 const u6part = (v, ch) => v === 0 ? `${ch}<sup>2</sup>` : `(${ch} ${v > 0 ? "−" : "+"} ${Math.abs(v)})<sup>2</sup>`;
 const u6e = (h, k, rr) => `${u6part(h, "x")} + ${u6part(k, "y")} = ${rr}`;
@@ -2036,8 +2070,217 @@ CONTENT[6] = [
             `Find (<span class="fr"><span class="n">b</span><span class="d">2</span></span>)<sup>2</sup>`,
             `Factor: (x + <span class="fr"><span class="n">b</span><span class="d">2</span></span>)<sup>2</sup> + (y + <span class="fr"><span class="n">c</span><span class="d">2</span></span>)<sup>2</sup>`],
      hint:`Group first. Then find (<span class="fr"><span class="n">b</span><span class="d">2</span></span>)<sup>2</sup> and (<span class="fr"><span class="n">c</span><span class="d">2</span></span>)<sup>2</sup>, add both to each side, factor to (x + <span class="fr"><span class="n">b</span><span class="d">2</span></span>)<sup>2</sup> + (y + <span class="fr"><span class="n">c</span><span class="d">2</span></span>)<sup>2</sup>, and read the center (h, k) and the radius r.`}
+  ]},
+  { id:"2", title:"Lines, Angles, and Arcs", problems:[
+    {std:[S_GC2], n:"2", type:"dd", side:true, free:true,
+     q:`A is the center of the circle. Determine the values of <i>x</i>, <i>y</i>, and <i>z</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 280" role="img" aria-label="A circle with center A and a horizontal diameter. A radius makes a 20 degree angle with the right half of the diameter. The arc from the right end of the diameter to the end of the radius is labeled x, the arc from there around to the left end of the diameter is labeled y, and the larger angle at A is labeled z."><circle cx="150" cy="135" r="105" class="cg-circle"/><line x1="45" y1="135" x2="255" y2="135" class="cg-l"/><line x1="150" y1="135" x2="248.7" y2="99.1" class="cg-l"/><path d="M180 135 A30 30 0 0 0 178.2 124.7" class="cg-arc"/><path d="M170.7 127.5 A22 22 0 0 0 128 135" class="cg-arc"/><circle cx="150" cy="135" r="3.4" class="cg-dot"/><text x="209.6" y="132.7" class="cg-t n" text-anchor="start">20°</text><text x="143.1" y="100.6" class="cg-t" text-anchor="middle">z</text><text x="150" y="158" class="cg-t" text-anchor="middle">A</text><text x="262.8" y="99" class="cg-t" text-anchor="start">x</text><text x="105" y="28.7" class="cg-t" text-anchor="end">y</text></svg>`,
+     parts:[
+       {t:`a. The value of <i>x</i> is`, b:true, o:[`20°`, `70°`, `160°`, `340°`], a:0, ans:20},
+       {t:`b. The value of <i>y</i> is`, b:true, o:[`20°`, `70°`, `160°`, `340°`], a:2, ans:160},
+       {t:`c. The value of <i>z</i> is`, b:true, o:[`20°`, `70°`, `160°`, `340°`], a:2, ans:160}],
+     hint:`A central angle has the same measure as the arc it cuts off. The two angles on either side of the radius sit along a straight line (the diameter), so they add up to 180°.`},
+    {std:[S_GC2], n:"3", type:"dd", side:true,
+     q:`Given that A is the center of the circle, give an example from the image of each kind of segment.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 290" role="img" aria-label="A circle with center A. Points D, G, C, B, H, and E are on the circle. One line goes through G, A, and H. One segment goes from B through A and F to C. A segment goes from D through F to E. A line touches the circle only at C."><circle cx="150" cy="140" r="105" class="cg-circle"/><line x1="61.6" y1="51.6" x2="238.4" y2="228.4" class="cg-l"/><line x1="59.1" y1="192.5" x2="240.9" y2="87.5" class="cg-l"/><line x1="150" y1="35" x2="240.9" y2="192.5" class="cg-l"/><line x1="195.9" y1="9.6" x2="280.9" y2="156.8" class="cg-l"/><circle cx="150" cy="35" r="3.4" class="cg-dot"/><circle cx="75.8" cy="65.8" r="3.4" class="cg-dot"/><circle cx="240.9" cy="87.5" r="3.4" class="cg-dot"/><circle cx="59.1" cy="192.5" r="3.4" class="cg-dot"/><circle cx="224.2" cy="214.2" r="3.4" class="cg-dot"/><circle cx="240.9" cy="192.5" r="3.4" class="cg-dot"/><circle cx="195.5" cy="113.7" r="3.4" class="cg-dot"/><circle cx="150" cy="140" r="3.4" class="cg-dot"/><text x="150" y="29" class="cg-t" text-anchor="middle">D</text><text x="65.8" y="64.8" class="cg-t" text-anchor="end">G</text><text x="250.9" y="86.5" class="cg-t" text-anchor="start">C</text><text x="203.5" y="133.8" class="cg-t" text-anchor="start">F</text><text x="155" y="163" class="cg-t" text-anchor="middle">A</text><text x="49.1" y="209.5" class="cg-t" text-anchor="end">B</text><text x="251.9" y="204.5" class="cg-t" text-anchor="start">E</text><text x="233.2" y="236.2" class="cg-t" text-anchor="start">H</text></svg>`,
+     parts:[
+       {t:`a. A diameter`, b:true, o:[`<i>BC</i>`, `<i>DE</i>`, `<i>AF</i>`, `<i>FE</i>`], a:0},
+       {t:`b. A chord that is not a diameter`, b:true, o:[`<i>BC</i>`, `<i>DE</i>`, `<i>AC</i>`, `<i>FE</i>`], a:1},
+       {t:`c. A radius`, b:true, o:[`<i>AB</i>`, `<i>BC</i>`, `<i>DE</i>`, `<i>AF</i>`], a:0}],
+     hint:`A chord has both endpoints on the circle. A diameter is a chord that passes through the center. A radius goes from the center to a point on the circle, so the point at its other end must be on the circle.`},
+    {std:[S_GC2], n:"5", type:"mc", side:true, free:{ans:28, label:`Angle <i>ACB</i> =`},
+     q:`The measure of angle <i>AOB</i> is 56 degrees. Find the measure of angle <i>ACB</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 260" role="img" aria-label="A circle with center O. Points A, B, and C are on the circle. Angle A O B, at the center, measures 56 degrees. Angle A C B is at point C on the circle."><circle cx="140" cy="130" r="100" class="cg-circle"/><line x1="140" y1="130" x2="240" y2="130" class="cg-l"/><line x1="140" y1="130" x2="195.9" y2="47.1" class="cg-l"/><line x1="47.3" y1="92.5" x2="240" y2="130" class="cg-l"/><line x1="47.3" y1="92.5" x2="195.9" y2="47.1" class="cg-l"/><path d="M168 130 A28 28 0 0 0 155.7 106.8" class="cg-arc"/><circle cx="140" cy="130" r="3.4" class="cg-dot"/><circle cx="240" cy="130" r="3.4" class="cg-dot"/><circle cx="195.9" cy="47.1" r="3.4" class="cg-dot"/><circle cx="47.3" cy="92.5" r="3.4" class="cg-dot"/><text x="127" y="152" class="cg-t" text-anchor="middle">O</text><text x="251" y="136" class="cg-t" text-anchor="start">A</text><text x="204.9" y="44.1" class="cg-t" text-anchor="start">B</text><text x="38.3" y="90.5" class="cg-t" text-anchor="end">C</text><text x="191.9" y="120.1" class="cg-t n" text-anchor="start">56°</text></svg>`,
+     c:[`28°`, `56°`, `112°`, `34°`], a:0,
+     hint:`Angle <i>AOB</i> is a central angle, and angle <i>ACB</i> is an inscribed angle that cuts off the same arc. An inscribed angle measures half of the arc it cuts off.`},
+    {std:[S_GC2], n:"7", type:"mc", side:true, free:{ans:100, label:`The arc from <i>A</i> to <i>B</i> =`},
+     q:`Find the measure of the arc from <i>A</i> to <i>B</i> that does not pass through <i>C</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 260" role="img" aria-label="A circle with a horizontal diameter from A on the left to C on the right. Point B is on the circle near the top. Triangle A B C is drawn. The angle at A measures 40 degrees."><circle cx="150" cy="130" r="105" class="cg-circle"/><line x1="45" y1="130" x2="255" y2="130" class="cg-l"/><line x1="45" y1="130" x2="168.2" y2="26.6" class="cg-l"/><line x1="168.2" y1="26.6" x2="255" y2="130" class="cg-l"/><path d="M79 130 A34 34 0 0 0 71 108.1" class="cg-arc"/><circle cx="150" cy="130" r="3.4" class="cg-dot"/><circle cx="45" cy="130" r="3.4" class="cg-dot"/><circle cx="168.2" cy="26.6" r="3.4" class="cg-dot"/><circle cx="255" cy="130" r="3.4" class="cg-dot"/><text x="33" y="150" class="cg-t" text-anchor="end">A</text><text x="267" y="150" class="cg-t" text-anchor="start">C</text><text x="172.2" y="21.6" class="cg-t" text-anchor="middle">B</text><text x="101.3" y="121" class="cg-t n" text-anchor="start">40°</text></svg>`,
+     c:[`160 degrees`, `140 degrees`, `100 degrees`, `90 degrees`], a:2,
+     hint:`<i>AC</i> is a diameter, so the angle at <i>B</i> is a right angle. The angles of a triangle add up to 180°, so find the angle at <i>C</i>. That inscribed angle is half of the arc it cuts off.`},
+    {std:[S_GC2], n:"8", type:"dd", side:true, free:true,
+     q:`Determine the values of <i>x</i>, <i>y</i>, and <i>z</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 280" role="img" aria-label="A circle with center A and a horizontal diameter. A radius goes up and to the right, and the arc it cuts off on the right side is labeled 50 degrees. The angle at A between the radius and the right half of the diameter is labeled x. The angle at A between the radius and the left half of the diameter is labeled y. The arc from the end of the radius around to the left end of the diameter is labeled z."><circle cx="150" cy="135" r="105" class="cg-circle"/><line x1="45" y1="135" x2="255" y2="135" class="cg-l"/><line x1="150" y1="135" x2="217.5" y2="54.6" class="cg-l"/><path d="M188 135 A38 38 0 0 0 174.4 105.9" class="cg-arc"/><path d="M166.7 115.1 A26 26 0 0 0 124 135" class="cg-arc"/><circle cx="150" cy="135" r="3.4" class="cg-dot"/><text x="201.2" y="117.2" class="cg-t" text-anchor="middle">x</text><text x="130.7" y="100.5" class="cg-t" text-anchor="middle">y</text><text x="150" y="158" class="cg-t" text-anchor="middle">A</text><text x="249.5" y="67.7" class="cg-t n" text-anchor="start">50°</text><text x="86.4" y="38.2" class="cg-t" text-anchor="end">z</text></svg>`,
+     parts:[
+       {t:`a. The value of <i>x</i> is`, b:true, o:[`50°`, `130°`, `40°`, `310°`], a:0, ans:50},
+       {t:`b. The value of <i>y</i> is`, b:true, o:[`50°`, `130°`, `40°`, `310°`], a:1, ans:130},
+       {t:`c. The value of <i>z</i> is`, b:true, o:[`50°`, `130°`, `40°`, `310°`], a:1, ans:130}],
+     hint:`The 50° label is the arc that the radius cuts off, and a central angle has the same measure as its arc. Angles <i>x</i> and <i>y</i> sit along a straight line (the diameter), so they add up to 180°.`},
+    {std:[S_GC2], n:"9", type:"match", side:true,
+     q:`Match the vocabulary term with the label.`,
+     instr:`Drag each label onto its term, or tap a label and then tap the term.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 250" role="img" aria-label="A circle with a horizontal diameter through its center, marked with a double-headed arrow and labeled x. A dashed segment goes from the center up to the circle and is labeled w. The angle between the dashed segment and the right half of the diameter is labeled m. A chord that does not pass through the center is labeled y."><circle cx="150" cy="125" r="105" class="cg-circle"/><line x1="45" y1="125" x2="255" y2="125" class="cg-l"/><line x1="150" y1="125" x2="131.8" y2="21.6" class="cg-l cg-dash"/><line x1="61" y1="180.6" x2="199.3" y2="217.7" class="cg-l"/><line x1="45" y1="142" x2="255" y2="142" class="cg-l"/><polygon points="45,142 54,145.4 54,138.6" class="cg-head"/><polygon points="255,142 246,145.4 246,138.6" class="cg-head"/><path d="M182 125 A32 32 0 0 0 144.4 93.5" class="cg-arc"/><circle cx="45" cy="125" r="3.4" class="cg-dot"/><circle cx="255" cy="125" r="3.4" class="cg-dot"/><circle cx="150" cy="125" r="3.4" class="cg-dot"/><circle cx="61" cy="180.6" r="3.4" class="cg-dot"/><circle cx="199.3" cy="217.7" r="3.4" class="cg-dot"/><text x="128" y="80" class="cg-t" text-anchor="middle">w</text><text x="182" y="89" class="cg-t" text-anchor="middle">m</text><text x="150" y="147" class="cg-t halo" text-anchor="middle">x</text><text x="91" y="179.6" class="cg-t" text-anchor="middle">y</text></svg>`,
+     rows:[{t:`a. Chord that is not a diameter`, a:3}, {t:`b. Diameter`, a:2}, {t:`c. Radius`, a:1}, {t:`d. Central angle`, a:0}],
+     chips:[`<i>m</i>`, `<i>w</i>`, `<i>x</i>`, `<i>y</i>`],
+     hint:`A radius goes from the center to the circle. A diameter is a chord through the center. A chord that is not a diameter misses the center. A central angle has its vertex at the center.`},
+    {std:[S_GC2], n:"4H", type:"dd", honors:true,
+     q:`Identify whether each statement must be true, could possibly be true, or definitely can’t be true.`,
+     parts:[
+       {t:`a. The statement “A diameter is a chord”`, b:true, o:[`must be true`, `could possibly be true`, `definitely can’t be true`], a:0},
+       {t:`b. The statement “A radius is a chord”`, b:true, o:[`must be true`, `could possibly be true`, `definitely can’t be true`], a:2},
+       {t:`c. The statement “A chord is a diameter”`, b:true, o:[`must be true`, `could possibly be true`, `definitely can’t be true`], a:1},
+       {t:`d. The statement “A central angle measures 90°”`, b:true, o:[`must be true`, `could possibly be true`, `definitely can’t be true`], a:1}],
+     hint:`A chord has both of its endpoints on the circle. A diameter is a chord that passes through the center. A radius has one endpoint at the center, and the center is not on the circle. Central angles can have many different measures.`}
+  ]},
+  { id:"4", title:"Relationships of Intersecting Lines", problems:[
+    {std:[S_GC2], n:"1", type:"dd", side:true, fx:{part:1, eq:0, ans:8},
+     q:`Determine the value of <i>x</i>. Two chords cross inside the circle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 280" role="img" aria-label="A circle with two chords that cross inside it. One chord is split into pieces of length 4 and 12. The other chord is split into pieces of length 6 and x."><circle cx="150" cy="135" r="105" class="cg-circle"/><line x1="45.7" y1="147.1" x2="253.6" y2="117.9" class="cg-l"/><line x1="83.8" y1="53.5" x2="108.9" y2="231.6" class="cg-l"/><circle cx="150" cy="135" r="3.4" class="cg-dot"/><text x="69.3" y="137.6" class="cg-t n" text-anchor="middle">4</text><text x="173.3" y="123" class="cg-t n" text-anchor="middle">12</text><text x="78" y="103.4" class="cg-t n" text-anchor="middle">6</text><text x="91.5" y="192.3" class="cg-t" text-anchor="middle">x</text></svg><p class="cg-note">Not drawn to scale.</p>`,
+     parts:[
+       {t:`a. The pieces of the two chords are related by`, b:true, o:[`4 · 12 = 6 · <i>x</i>`, `4 + 12 = 6 + <i>x</i>`, `4 · 6 = 12 · <i>x</i>`, `4 · <i>x</i> = 6 · 12`], a:0},
+       {t:`b. So <i>x</i> =`, b:true, o:[`8`, `18`, `2`, `72`], a:0}],
+     hint:`When two chords cross inside a circle, the product of the two pieces of one chord equals the product of the two pieces of the other chord.`},
+    {std:[S_GC2], n:"2", type:"dd", side:true, fx:{part:2, eq:0, ans:3},
+     q:`Determine the value of <i>x</i>. Two lines cross the circle and meet at a point outside it.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 260" role="img" aria-label="A circle and a point outside it on the right. Two lines from that point each cross the circle twice. On the upper line, the part inside the circle is labeled 1 and the part outside the circle is labeled x. On the lower line, the part inside the circle is labeled 4 and the part outside the circle is labeled 2."><circle cx="105" cy="130" r="85" class="cg-circle"/><line x1="275" y1="130" x2="126.3" y2="47.7" class="cg-l"/><line x1="275" y1="130" x2="20" y2="130" class="cg-l"/><circle cx="105" cy="130" r="3.4" class="cg-dot"/><text x="139.5" y="72.6" class="cg-t n" text-anchor="middle">1</text><text x="225" y="93.6" class="cg-t" text-anchor="middle">x</text><text x="105" y="121" class="cg-t n" text-anchor="middle">4</text><text x="232.5" y="149" class="cg-t n" text-anchor="middle">2</text></svg>`,
+     parts:[
+       {t:`a. The outside part times the whole line is the same for both lines, so`, b:true, o:[`<i>x</i>(<i>x</i> + 1) = 2(2 + 4)`, `<i>x</i> · 1 = 2 · 4`, `<i>x</i>(<i>x</i> + 1) = 2 · 4`, `<i>x</i> + 1 = 2 + 4`], a:0},
+       {t:`b. Simplifying gives`, b:true, o:[`<i>x</i><sup>2</sup> + <i>x</i> − 12 = 0`, `<i>x</i><sup>2</sup> + <i>x</i> − 8 = 0`, `<i>x</i><sup>2</sup> + <i>x</i> − 6 = 0`, `<i>x</i><sup>2</sup> − <i>x</i> − 12 = 0`], a:0},
+       {t:`c. The only positive solution is <i>x</i> =`, b:true, o:[`3`, `4`, `6`, `12`], a:0}],
+     hint:`For two lines from the same outside point, (outside part) · (whole line) is the same for both. For each line, the whole line is the outside part plus the part inside the circle.`},
+    {std:[S_GC2], n:"5", type:"dd", side:true, fx:{part:2, eq:0, ans:7.2, tol:0.05, label:`<i>x</i> to the nearest tenth =`},
+     q:`Determine the value of <i>x</i>. One line touches the circle at a single point. The other line crosses the circle twice.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 260" role="img" aria-label="A circle and a point outside it on the right. One line from the point touches the circle at one point and is labeled x. A second line from the point crosses the circle twice. The part of it outside the circle is labeled 4 and the part inside the circle is labeled 9."><circle cx="112" cy="142" r="80" class="cg-circle"/><line x1="259" y1="100" x2="133.5" y2="64.9" class="cg-l"/><line x1="259" y1="100" x2="35.1" y2="164" class="cg-l"/><circle cx="112" cy="142" r="3.4" class="cg-dot"/><text x="199.5" y="75.9" class="cg-t" text-anchor="middle">x</text><text x="227.5" y="127.5" class="cg-t n" text-anchor="middle">4</text><text x="108.4" y="134.5" class="cg-t n" text-anchor="middle">9</text></svg>`,
+     parts:[
+       {t:`a. The tangent length squared equals the outside part times the whole line, so`, b:true, o:[`<i>x</i><sup>2</sup> = 4(4 + 9)`, `<i>x</i><sup>2</sup> = 4 · 9`, `<i>x</i> = 4(4 + 9)`, `<i>x</i><sup>2</sup> = 9(4 + 9)`], a:0},
+       {t:`b. Simplifying gives <i>x</i><sup>2</sup> =`, b:true, o:[`52`, `36`, `13`, `117`], a:0},
+       {t:`c. So <i>x</i> is about (to the nearest tenth)`, b:true, o:[`7.2`, `6`, `13`, `26`], a:0}],
+     hint:`The tangent segment squared equals (outside part) · (whole line) for the other line from the same point. The whole line is the outside part plus the part inside the circle.`},
+    {std:[S_GC2], n:"6", type:"dd", side:true, fx:{part:1, eq:0, ans:11.25},
+     q:`Determine the value of <i>x</i>. The arrow shows that <i>x</i> is the length of the whole line, from the outside point to the far end where it leaves the circle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 270" role="img" aria-label="A circle and a point outside it on the right. A line from the point crosses the circle twice, with 6 outside the circle and 9 inside. A second line from the point also crosses the circle twice. The part of it outside the circle is labeled 8, and an arrow beside it shows that x is the length of the whole segment from the outside point to the far end."><circle cx="100" cy="150" r="90" class="cg-circle"/><line x1="256" y1="118" x2="53.1" y2="73.2" class="cg-l"/><line x1="256" y1="118" x2="145.4" y2="227.7" class="cg-l"/><line x1="265" y1="124" x2="154.4" y2="233.7" class="cg-l"/><polygon points="265,124 256.2,127.9 261,132.8" class="cg-head"/><polygon points="154.4,233.7 158.4,225 163.2,229.8" class="cg-head"/><circle cx="100" cy="150" r="3.4" class="cg-dot"/><text x="111.6" y="102.4" class="cg-t n" text-anchor="middle">9</text><text x="213.1" y="124.8" class="cg-t n" text-anchor="middle">6</text><text x="204.7" y="149.9" class="cg-t n" text-anchor="middle">8</text><text x="220.2" y="194.5" class="cg-t" text-anchor="middle">x</text></svg>`,
+     parts:[
+       {t:`a. Setting the two products equal gives`, b:true, o:[`6(6 + 9) = 8<i>x</i>`, `6 · 9 = 8 · <i>x</i>`, `6(6 + 9) = 8(8 + <i>x</i>)`, `6 + 9 = 8 + <i>x</i>`], a:0},
+       {t:`b. So <i>x</i> =`, b:true, o:[`11.25`, `3.25`, `7.5`, `12`], a:0}],
+     hint:`For two lines from the same outside point, (outside part) · (whole line) is the same for both. The first line has an outside part of 6 and a whole length of 6 + 9. The second line has an outside part of 8 and a whole length of <i>x</i>.`},
+    {std:[S_GC2], n:"7", type:"dd", side:true, fx:{part:3, eq:2, ans:32},
+     q:`Determine the value of <i>x</i>. The arrows show the whole length of each line, from the outside point to the far end. The 27 and the 12 are the parts inside the circle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 270" role="img" aria-label="A circle and a point outside it on the left. An upper line from the point crosses the circle twice. An arrow beside it shows that its whole length from the outside point to the far end is x, and the part inside the circle is 27. A lower line from the point also crosses the circle twice. An arrow beside it shows that its whole length is 20, and the part inside the circle is 12."><circle cx="192" cy="120" r="100" class="cg-circle"/><line x1="73.7" y1="150.5" x2="193.7" y2="20" class="cg-l"/><line x1="73.7" y1="150.5" x2="163.2" y2="215.8" class="cg-l"/><line x1="57.5" y1="135.6" x2="177.6" y2="5.1" class="cg-l"/><polygon points="57.5,135.6 66.1,131.3 61.1,126.7" class="cg-head"/><polygon points="177.6,5.1 174,14 169,9.4" class="cg-head"/><line x1="60.7" y1="168.3" x2="150.3" y2="233.6" class="cg-l"/><polygon points="60.7,168.3 66,176.3 70,170.8" class="cg-head"/><polygon points="150.3,233.6 141,231 145,225.5" class="cg-head"/><circle cx="192" cy="120" r="3.4" class="cg-dot"/><text x="72" y="105.7" class="cg-t" text-anchor="middle">x</text><text x="175" y="64.6" class="cg-t n" text-anchor="middle">27</text><text x="144.1" y="190.7" class="cg-t n" text-anchor="middle">12</text><text x="97.9" y="216.4" class="cg-t n" text-anchor="middle">20</text></svg><p class="cg-note">The arrows show the whole length of each line, from the outside point to the far end. The 27 and the 12 are the parts inside the circle.</p>`,
+     parts:[
+       {t:`a. The lower line is 20 long in all and 12 of it is inside the circle, so its outside part is`, b:true, o:[`8`, `32`, `12`, `240`], a:0},
+       {t:`b. The upper line is <i>x</i> long in all and 27 of it is inside the circle, so its outside part is`, b:true, o:[`<i>x</i> − 27`, `<i>x</i> + 27`, `27 − <i>x</i>`, `27`], a:0},
+       {t:`c. Setting (outside part) · (whole line) equal for both lines gives`, b:true, o:[`(<i>x</i> − 27)(<i>x</i>) = 8 · 20`, `<i>x</i> · 27 = 8 · 20`, `(<i>x</i> − 27)(<i>x</i>) = 12 · 20`, `(<i>x</i> + 27)(<i>x</i>) = 8 · 20`], a:0},
+       {t:`d. The only positive solution is <i>x</i> =`, b:true, o:[`32`, `5`, `27`, `160`], a:0}],
+     hint:`For each line, the outside part is the whole length minus the part inside the circle. Then (outside part) · (whole line) must match for the two lines. The equation for <i>x</i> turns into a quadratic, and only one of its solutions is a possible length.`},
+    {std:[S_GC2], n:"8", type:"dd", side:true, fx:{part:2, eq:0, ans:9},
+     q:`Determine the value of <i>x</i>. One line touches the circle at a single point. The other line crosses the circle twice.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 230" role="img" aria-label="A circle and a point outside it on the left. One line from the point touches the circle at one point and is labeled x plus 3. A second line from the point crosses the circle twice. The part outside the circle is labeled x and the part inside the circle is labeled 7."><circle cx="218" cy="108" r="70" class="cg-circle"/><line x1="81.1" y1="78.9" x2="196.4" y2="41.4" class="cg-l"/><line x1="81.1" y1="78.9" x2="209.2" y2="177.4" class="cg-l"/><circle cx="218" cy="108" r="3.4" class="cg-dot"/><text x="122.9" y="55.6" class="cg-t" text-anchor="middle">x + 3</text><text x="104.4" y="120.7" class="cg-t" text-anchor="middle">x</text><text x="189.7" y="149.8" class="cg-t n" text-anchor="middle">7</text></svg>`,
+     parts:[
+       {t:`a. The tangent length squared equals the outside part times the whole line, so`, b:true, o:[`(<i>x</i> + 3)<sup>2</sup> = <i>x</i>(<i>x</i> + 7)`, `(<i>x</i> + 3)<sup>2</sup> = 7<i>x</i>`, `<i>x</i> + 3 = <i>x</i>(<i>x</i> + 7)`, `(<i>x</i> + 3)<sup>2</sup> = 7(<i>x</i> + 7)`], a:0},
+       {t:`b. Expanding both sides gives`, b:true, o:[`<i>x</i><sup>2</sup> + 6<i>x</i> + 9 = <i>x</i><sup>2</sup> + 7<i>x</i>`, `<i>x</i><sup>2</sup> + 9 = <i>x</i><sup>2</sup> + 7<i>x</i>`, `<i>x</i><sup>2</sup> + 6<i>x</i> + 9 = 7<i>x</i>`, `<i>x</i><sup>2</sup> + 3<i>x</i> + 9 = <i>x</i><sup>2</sup> + 7<i>x</i>`], a:0},
+       {t:`c. Solving gives <i>x</i> =`, b:true, o:[`9`, `3`, `7`, `12`], a:0}],
+     hint:`The tangent segment is <i>x</i> + 3 long. The other line has an outside part of <i>x</i> and a whole length of <i>x</i> + 7. Square the tangent length, set it equal to (outside part) · (whole line), and expand. The <i>x</i><sup>2</sup> terms cancel.`},
+    {std:[S_GC2], n:"3H", type:"dd", honors:true, side:true,
+     q:`The chords <i>CB</i> and <i>DE</i> cross at <i>F</i>. <i>DF</i> &lt; <i>FB</i>, <i>DF</i> &gt; 2, <i>DF</i> &lt; <i>FE</i>, and all of the values are integers. Prove that <i>DF</i> = 3.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 280" role="img" aria-label="A circle with two chords that cross at point F. One chord goes from C to B and the other from D to E. The length of C F is 7 and the length of F B is 6."><circle cx="150" cy="135" r="105" class="cg-circle"/><line x1="117.4" y1="35.2" x2="251.2" y2="106.9" class="cg-l"/><line x1="192.9" y1="39.2" x2="175.7" y2="236.8" class="cg-l"/><circle cx="150" cy="135" r="3.4" class="cg-dot"/><circle cx="117.4" cy="35.2" r="3.4" class="cg-dot"/><circle cx="251.2" cy="106.9" r="3.4" class="cg-dot"/><circle cx="192.9" cy="39.2" r="3.4" class="cg-dot"/><circle cx="175.7" cy="236.8" r="3.4" class="cg-dot"/><circle cx="189.9" cy="74" r="3.4" class="cg-dot"/><text x="106.4" y="35.2" class="cg-t" text-anchor="end">C</text><text x="262.2" y="123.9" class="cg-t" text-anchor="start">B</text><text x="195.9" y="33.2" class="cg-t" text-anchor="middle">D</text><text x="171.7" y="258.8" class="cg-t" text-anchor="middle">E</text><text x="200.9" y="71" class="cg-t" text-anchor="start">F</text><text x="158.9" y="49.9" class="cg-t n" text-anchor="middle">7</text><text x="225.7" y="85.8" class="cg-t n" text-anchor="middle">6</text></svg>`,
+     parts:[
+       {t:`a. Chords that cross inside a circle give`, b:true, o:[`<i>CF</i> · <i>FB</i> = <i>DF</i> · <i>FE</i>`, `<i>CF</i> + <i>FB</i> = <i>DF</i> + <i>FE</i>`, `<i>CF</i> · <i>DF</i> = <i>FB</i> · <i>FE</i>`, `<i>CF</i> · <i>FE</i> = <i>FB</i> · <i>DF</i>`], a:0},
+       {t:`b. Putting in <i>CF</i> = 7 and <i>FB</i> = 6 gives <i>DF</i> · <i>FE</i> =`, b:true, o:[`42`, `13`, `84`, `1`], a:0},
+       {t:`c. <i>DF</i> is an integer with 2 &lt; <i>DF</i> &lt; <i>FB</i> = 6, so <i>DF</i> must be`, b:true, o:[`3, 4, or 5`, `2, 3, 4, 5, or 6`, `3, 4, 5, or 6`, `4 or 5`], a:0},
+       {t:`d. Only one of those values divides 42 evenly, so <i>DF</i> =`, b:true, o:[`3`, `4`, `5`, `6`], a:0},
+       {t:`e. Then <i>FE</i> = 42 ÷ <i>DF</i> =`, b:true, o:[`14`, `7`, `10.5`, `8.4`], a:0}],
+     hint:`Use the crossing chords relationship to find the product <i>DF</i> · <i>FE</i>. Then list the whole numbers that <i>DF</i> could be, and keep only the one that divides evenly into that product.`},
+    {std:[S_GC2], n:"4H", type:"dd", honors:true, side:true,
+     q:`<i>CE</i> = 6, <i>CB</i> = 9, and <i>CD</i> = 18. Show that <i>CF</i> = 3.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 270" role="img" aria-label="A circle and a point C outside it on the left. One line from C crosses the circle at E and then at B. A second line from C crosses the circle at F and then at D."><circle cx="182" cy="128" r="100" class="cg-circle"/><line x1="62" y1="89" x2="140.6" y2="37" class="cg-l"/><line x1="62" y1="89" x2="189.6" y2="227.7" class="cg-l"/><circle cx="182" cy="128" r="3.4" class="cg-dot"/><circle cx="62" cy="89" r="3.4" class="cg-dot"/><circle cx="114.4" cy="54.3" r="3.4" class="cg-dot"/><circle cx="140.6" cy="37" r="3.4" class="cg-dot"/><circle cx="83.3" cy="112.1" r="3.4" class="cg-dot"/><circle cx="189.6" cy="227.7" r="3.4" class="cg-dot"/><text x="50" y="95" class="cg-t" text-anchor="end">C</text><text x="108.4" y="48.3" class="cg-t" text-anchor="middle">E</text><text x="151.6" y="38" class="cg-t" text-anchor="start">B</text><text x="72.3" y="131.1" class="cg-t" text-anchor="end">F</text><text x="200.6" y="246.7" class="cg-t" text-anchor="start">D</text></svg>`,
+     parts:[
+       {t:`a. Two lines from the same outside point <i>C</i> give`, b:true, o:[`<i>CE</i> · <i>CB</i> = <i>CF</i> · <i>CD</i>`, `<i>CE</i> + <i>CB</i> = <i>CF</i> + <i>CD</i>`, `<i>CE</i> · <i>EB</i> = <i>CF</i> · <i>FD</i>`, `<i>CE</i> · <i>CF</i> = <i>CB</i> · <i>CD</i>`], a:0},
+       {t:`b. Putting in the given lengths gives`, b:true, o:[`6 · 9 = <i>CF</i> · 18`, `6 · 3 = <i>CF</i> · 18`, `6 · 9 = <i>CF</i> · 12`, `6 · 18 = <i>CF</i> · 9`], a:0},
+       {t:`c. So 54 = 18 · <i>CF</i>, and <i>CF</i> =`, b:true, o:[`3`, `6`, `9`, `12`], a:0}],
+     hint:`<i>CE</i> is the outside part of one line, and <i>CB</i> is its whole length. <i>CF</i> is the outside part of the other line, and <i>CD</i> is its whole length. For two lines from the same point, (outside part) · (whole line) is the same.`}
   ]}
 ];
+
+// ---- EXTRA PRACTICE (optional, not graded): problems a lesson page offers under "Want extra practice?" ----
+// Saved like homework (keys such as 6-X2-0) but never counted in grades, mastery, or the teacher's pages.
+const EXTRA = {6: {"2": [
+    {n:"E1", type:"dd", side:true, free:true,
+     q:`Find each arc measure.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center K. Points J, L, and M are on the circle. Segments K J and K L are drawn, and the angle between them at K is labeled 127 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="150" y1="128" x2="62" y2="128" class="cg-l"/><line x1="150" y1="128" x2="203" y2="57.7" class="cg-l"/><path d="M165.6 107.2 A26 26 0 0 0 124 128" class="cg-arc"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><circle cx="62" cy="128" r="3.4" class="cg-dot"/><circle cx="203" cy="57.7" r="3.4" class="cg-dot"/><circle cx="222.1" cy="178.5" r="3.4" class="cg-dot"/><text x="126.8" y="86.5" class="cg-t n" text-anchor="middle">127°</text><text x="47" y="133" class="cg-t" text-anchor="middle">J</text><text x="211.4" y="51.5" class="cg-t" text-anchor="middle">L</text><text x="234.4" y="192.1" class="cg-t" text-anchor="middle">M</text><text x="154" y="151" class="cg-t" text-anchor="middle">K</text></svg>`,
+     parts:[{t:`m<span class="arcn">JL</span> =`, b:true, o:[`127°`, `233°`, `53°`, `254°`], a:0, ans:127},
+       {t:`m<span class="arcn">JML</span> =`, b:true, o:[`233°`, `127°`, `53°`, `180°`], a:0, ans:233}],
+     hint:`A central angle has the same measure as the arc it cuts off. All the way around the circle is 360°.`},
+    {n:"E2", type:"dd", side:true, free:true,
+     q:`Find each arc measure.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center D. Segment A B is a vertical diameter through D, and C is a point on the circle just to the right of B. Segment D C is drawn. The angle at D between D A and D C is labeled 164 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="150" y1="40" x2="150" y2="216" class="cg-l"/><line x1="150" y1="128" x2="174.3" y2="212.6" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="166" y="131" class="cg-t n" text-anchor="start">164°</text><text x="150" y="31" class="cg-t" text-anchor="middle">A</text><text x="139.1" y="236.4" class="cg-t" text-anchor="middle">B</text><text x="187.3" y="230.1" class="cg-t" text-anchor="middle">C</text><text x="138" y="137" class="cg-t" text-anchor="end">D</text></svg>`,
+     parts:[{t:`m<span class="arcn">BC</span> =`, b:true, o:[`16°`, `164°`, `196°`, `74°`], a:0, ans:16},
+       {t:`m<span class="arcn">ABC</span> =`, b:true, o:[`196°`, `164°`, `16°`, `344°`], a:0, ans:196}],
+     hint:`A diameter splits the circle into two arcs of 180°. Use the 164° angle to find arc <i>BC</i>. Then arc <i>ABC</i> goes from <i>A</i> to <i>B</i> and on to <i>C</i>.`},
+    {n:"E3", type:"dd", side:true, free:true,
+     q:`Find each arc measure.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center G. Two segments cross at G: D F and C E. The angle at G between G D and G E is labeled 104 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="157.7" y1="40.3" x2="142.3" y2="215.7" class="cg-l"/><line x1="66.8" y1="99.4" x2="233.2" y2="156.6" class="cg-l"/><path d="M172.7 135.8 A24 24 0 0 0 152.1 104.1" class="cg-arc"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="191.9" y="105.8" class="cg-t n" text-anchor="start">104°</text><text x="158.9" y="31.4" class="cg-t" text-anchor="middle">D</text><text x="247.4" y="166.5" class="cg-t" text-anchor="start">E</text><text x="140.9" y="236.6" class="cg-t" text-anchor="middle">F</text><text x="52.6" y="99.5" class="cg-t" text-anchor="end">C</text><text x="139" y="149" class="cg-t" text-anchor="middle">G</text></svg>`,
+     parts:[{t:`m<span class="arcn">DE</span> =`, b:true, o:[`104°`, `76°`, `256°`, `52°`], a:0, ans:104},
+       {t:`m<span class="arcn">FE</span> =`, b:true, o:[`76°`, `104°`, `284°`, `38°`], a:0, ans:76},
+       {t:`m<span class="arcn">DEF</span> =`, b:true, o:[`180°`, `104°`, `76°`, `360°`], a:0, ans:180},
+       {t:`m<span class="arcn">CFD</span> =`, b:true, o:[`284°`, `76°`, `104°`, `256°`], a:0, ans:284},
+       {t:`m<span class="arcn">DFE</span> =`, b:true, o:[`256°`, `104°`, `76°`, `284°`], a:0, ans:256}],
+     hint:`Both segments go through the center, so a half circle is 180°. Angles next to each other on a straight line add up to 180°. All the way around the circle is 360°.`},
+    {n:"E4", type:"dd", side:true, free:true,
+     q:`Find each arc measure.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center V. Two diameters, Q S and U R, cross at V, and a radius V T is drawn. The arc from U to T is labeled 44 degrees, and the arc from R to S is labeled 25 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="87.8" y1="65.8" x2="212.2" y2="190.2" class="cg-l"/><line x1="67.3" y1="97.9" x2="232.7" y2="158.1" class="cg-l"/><line x1="150" y1="128" x2="69.6" y2="163.8" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="45.1" y="136.7" class="cg-t n" text-anchor="end">44°</text><text x="238.6" y="189.4" class="cg-t n" text-anchor="start">25°</text><text x="77.9" y="60.9" class="cg-t" text-anchor="middle">Q</text><text x="52" y="104.9" class="cg-t" text-anchor="end">U</text><text x="57.4" y="178.2" class="cg-t" text-anchor="end">T</text><text x="221.5" y="207.1" class="cg-t" text-anchor="start">S</text><text x="247.5" y="162.8" class="cg-t" text-anchor="start">R</text><text x="154" y="153" class="cg-t" text-anchor="middle">V</text></svg>`,
+     parts:[{t:`m<span class="arcn">TQ</span> =`, b:true, o:[`69°`, `111°`, `44°`, `25°`], a:0, ans:69},
+       {t:`m<span class="arcn">QR</span> =`, b:true, o:[`155°`, `205°`, `25°`, `135°`], a:0, ans:155},
+       {t:`m<span class="arcn">TS</span> =`, b:true, o:[`111°`, `69°`, `44°`, `291°`], a:0, ans:111},
+       {t:`m<span class="arcn">SQR</span> =`, b:true, o:[`335°`, `25°`, `155°`, `205°`], a:0, ans:335},
+       {t:`m<span class="arcn">RQT</span> =`, b:true, o:[`224°`, `136°`, `69°`, `156°`], a:0, ans:224}],
+     hint:`Lines through the center are diameters, and a half circle is 180°. Vertical angles are equal, so the arcs they cut off are equal. An arc that goes the long way around is more than 180°.`},
+    {n:"E5", type:"dd", side:true, free:true, freeTip:`Type each answer as a number.`,
+     q:`Solve for <i>x</i> and find the missing measurement.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center N. Two diameters, J L and K M, cross at N. The arc from J to K is labeled 31 degrees, and the arc from K to L is labeled 9 x plus 23 degrees."><circle cx="108" cy="128" r="88" class="cg-circle"/><line x1="100.3" y1="40.3" x2="115.7" y2="215.7" class="cg-l"/><line x1="146.6" y1="48.9" x2="69.4" y2="207.1" class="cg-l"/><circle cx="108" cy="128" r="3.4" class="cg-dot"/><text x="126.8" y="31.7" class="cg-t n" text-anchor="middle">31°</text><text x="208.3" y="151.6" class="cg-t n" text-anchor="start">(9<tspan class="v">x</tspan> + 23)°</text><text x="92" y="32.3" class="cg-t" text-anchor="end">J</text><text x="157.9" y="42.9" class="cg-t" text-anchor="start">K</text><text x="62.8" y="225.6" class="cg-t" text-anchor="end">M</text><text x="117" y="235.6" class="cg-t" text-anchor="middle">L</text><text x="96" y="128" class="cg-t" text-anchor="end">N</text></svg>`,
+     parts:[{t:`<i>x</i> =`, b:true, o:[`14`, `17`, `13`, `20`], a:0, ans:14, unit:``},
+       {t:`m<span class="arcn">MJ</span> =`, b:true, o:[`149°`, `31°`, `211°`, `180°`], a:0, ans:149}],
+     hint:`Both lines go through the center. Vertical angles are equal, and a half circle is 180°, so you can find the measure of the arc marked (9<i>x</i> + 23)°. Then solve for <i>x</i>.`},
+    {n:"E6", type:"dd", side:true, free:true, freeTip:`Type each answer as a number.`,
+     q:`Solve for <i>x</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center T. Two diameters, P R and S Q, cross at T. The arc from S to P is labeled 16 x minus 13 degrees, and the angle at T between T R and T Q is labeled 83 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="169.8" y1="42.3" x2="130.2" y2="213.7" class="cg-l"/><line x1="67.3" y1="97.9" x2="232.7" y2="158.1" class="cg-l"/><path d="M145.1 149.4 A22 22 0 0 0 170.7 135.5" class="cg-arc"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="101.3" y="43.4" class="cg-t n" text-anchor="end">(16<tspan class="v">x</tspan> &#8722; 13)°</text><text x="171.9" y="173.4" class="cg-t n" text-anchor="middle">83°</text><text x="178.1" y="35" class="cg-t" text-anchor="start">P</text><text x="53.2" y="97.8" class="cg-t" text-anchor="end">S</text><text x="246.8" y="168.2" class="cg-t" text-anchor="start">Q</text><text x="126.8" y="233.4" class="cg-t" text-anchor="middle">R</text><text x="138" y="137" class="cg-t" text-anchor="end">T</text></svg>`,
+     parts:[{t:`<i>x</i> =`, b:true, o:[`6`, `7`, `5`, `4`], a:0, ans:6, unit:``}],
+     hint:`Vertical angles are equal, so the arc marked (16<i>x</i> − 13)° is the same size as the 83° angle at the center. Then solve for <i>x</i>.`},
+    {n:"E7", type:"dd", side:true, free:true,
+     q:`Find the measure of the angle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center Z. Points W, Y, and X are on the circle. Segments W X and X Y are drawn. The arc from W to Y is labeled 62 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="134.7" y1="41.3" x2="80.7" y2="182.2" class="cg-l"/><line x1="80.7" y1="182.2" x2="219.3" y2="73.8" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="186.9" y="36.8" class="cg-t n" text-anchor="start">62°</text><text x="123.6" y="34.5" class="cg-t" text-anchor="end">W</text><text x="231.2" y="69.6" class="cg-t" text-anchor="start">Y</text><text x="68.8" y="196.4" class="cg-t" text-anchor="end">X</text><text x="161" y="137" class="cg-t" text-anchor="start">Z</text></svg>`,
+     parts:[{t:`m∠WXY =`, b:true, o:[`31°`, `62°`, `124°`, `59°`], a:0, ans:31}],
+     hint:`An inscribed angle is half of the arc it cuts off.`},
+    {n:"E8", type:"dd", side:true, free:true,
+     q:`Find the measure of the angle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center N. Points K, L, J, and M are on the circle. Segments K L and K J are drawn. The arc from L to K is labeled 65 degrees, and the arc from K to J is labeled 53 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="73.8" y1="84" x2="157.7" y2="40.3" class="cg-l"/><line x1="73.8" y1="84" x2="69" y2="162.4" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><circle cx="206.6" cy="195.4" r="3.4" class="cg-dot"/><text x="102.4" y="41.6" class="cg-t n" text-anchor="end">65°</text><text x="47.2" y="126.7" class="cg-t n" text-anchor="end">53°</text><text x="162.4" y="31.8" class="cg-t" text-anchor="start">L</text><text x="59.1" y="86.7" class="cg-t" text-anchor="end">K</text><text x="58.2" y="179.8" class="cg-t" text-anchor="end">J</text><text x="216.2" y="211.9" class="cg-t" text-anchor="start">M</text><text x="161" y="137" class="cg-t" text-anchor="start">N</text></svg>`,
+     parts:[{t:`m∠JKL =`, b:true, o:[`121°`, `242°`, `59°`, `118°`], a:0, ans:121}],
+     hint:`Angle <i>JKL</i> cuts off the arc from <i>J</i> to <i>L</i> that does not include <i>K</i>. The arcs around the whole circle add up to 360°. Then take half.`},
+    {n:"E9", type:"dd", side:true, free:true,
+     q:`Find the measure of each angle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center V. Points R, T, U, and S are on the circle. Segments R U, T S, R S, and T U are drawn. The arc from T to U is labeled 75 degrees, the arc from R to S is labeled 64 degrees, and the arc from S to U is labeled 139 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="62.1" y1="123.4" x2="232.7" y2="97.9" class="cg-l"/><line x1="142.3" y1="40.3" x2="107.3" y2="205" class="cg-l"/><line x1="62.1" y1="123.4" x2="107.3" y2="205" class="cg-l"/><line x1="142.3" y1="40.3" x2="232.7" y2="97.9" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="205.3" y="46.1" class="cg-t n" text-anchor="start">75°</text><text x="59.9" y="182.9" class="cg-t n" text-anchor="end">64°</text><text x="218.2" y="212.8" class="cg-t n" text-anchor="start">139°</text><text x="48" y="133" class="cg-t" text-anchor="end">R</text><text x="141.1" y="31.4" class="cg-t" text-anchor="middle">T</text><text x="246.8" y="97.8" class="cg-t" text-anchor="start">U</text><text x="103.2" y="224.8" class="cg-t" text-anchor="end">S</text><text x="161" y="137" class="cg-t" text-anchor="start">V</text></svg>`,
+     parts:[{t:`m∠RST =`, b:true, o:[`41°`, `82°`, `139°`, `32°`], a:0, ans:41},
+       {t:`m∠RUT =`, b:true, o:[`41°`, `82°`, `75°`, `64°`], a:0, ans:41}],
+     hint:`Both angles cut off the same arc, the one from <i>R</i> to <i>T</i>. The arcs around the whole circle add up to 360°, so find that arc first. An inscribed angle is half of its arc.`},
+    {n:"E10", type:"dd", side:true, free:true,
+     q:`Find the measure of each angle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A quadrilateral J K L M is inscribed in a circle. The angle at L is labeled 92 degrees, and the angle at M is labeled 45 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="134.7" y1="41.3" x2="194" y2="51.8" class="cg-l"/><line x1="194" y1="51.8" x2="236.7" y2="112.7" class="cg-l"/><line x1="236.7" y1="112.7" x2="111.4" y2="207.1" class="cg-l"/><line x1="111.4" y1="207.1" x2="134.7" y2="41.3" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="202.7" y="132.7" class="cg-t n" text-anchor="middle">92°</text><text x="141.4" y="200.1" class="cg-t n" text-anchor="middle">45°</text><text x="125.3" y="34" class="cg-t" text-anchor="middle">J</text><text x="204.1" y="46.5" class="cg-t" text-anchor="start">K</text><text x="251.4" y="115.1" class="cg-t" text-anchor="start">L</text><text x="104.8" y="225.6" class="cg-t" text-anchor="end">M</text></svg>`,
+     parts:[{t:`m∠J =`, b:true, o:[`88°`, `92°`, `135°`, `45°`], a:0, ans:88},
+       {t:`m∠K =`, b:true, o:[`135°`, `45°`, `88°`, `92°`], a:0, ans:135}],
+     hint:`In a four-sided shape inscribed in a circle, opposite angles add up to 180°.`},
+    {n:"E11", type:"dd", side:true, free:true,
+     q:`Find the measure of each angle.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A quadrilateral A B C D is inscribed in a circle with center E. The arc from A to B is labeled 39 degrees, the arc from B to C is labeled 61 degrees, and the arc from C to D is labeled 147 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="67.3" y1="97.9" x2="104.7" y2="52.6" class="cg-l"/><line x1="104.7" y1="52.6" x2="194" y2="51.8" class="cg-l"/><line x1="194" y1="51.8" x2="154.6" y2="215.9" class="cg-l"/><line x1="154.6" y1="215.9" x2="67.3" y2="97.9" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="70.5" y="67.5" class="cg-t n" text-anchor="end">39°</text><text x="149.1" y="30" class="cg-t n" text-anchor="middle">61°</text><text x="253.1" y="157.7" class="cg-t n" text-anchor="start">147°</text><text x="52.5" y="103.2" class="cg-t" text-anchor="end">A</text><text x="93" y="48.4" class="cg-t" text-anchor="middle">B</text><text x="204.6" y="45.7" class="cg-t" text-anchor="start">C</text><text x="155.4" y="235.9" class="cg-t" text-anchor="middle">D</text><text x="154" y="151" class="cg-t" text-anchor="middle">E</text></svg>`,
+     parts:[{t:`m∠A =`, b:true, o:[`104°`, `208°`, `76°`, `52°`], a:0, ans:104},
+       {t:`m∠B =`, b:true, o:[`130°`, `260°`, `50°`, `65°`], a:0, ans:130},
+       {t:`m∠C =`, b:true, o:[`76°`, `152°`, `104°`, `38°`], a:0, ans:76},
+       {t:`m∠D =`, b:true, o:[`50°`, `100°`, `130°`, `25°`], a:0, ans:50}],
+     hint:`The arcs around the circle add up to 360°, so find the missing arc first. Each angle is half of the arc on the opposite side of it. You can check that opposite angles add up to 180°.`},
+    {n:"E12", type:"dd", side:true, free:true,
+     q:`Find the measure of the arc.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center G. Segment D E is a diameter through G. Point F is on the circle, and segments D F and F E are drawn. The angle at E between E F and E D is labeled 63 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="134.7" y1="41.3" x2="165.3" y2="214.7" class="cg-l"/><line x1="134.7" y1="41.3" x2="88.9" y2="191.3" class="cg-l"/><line x1="88.9" y1="191.3" x2="165.3" y2="214.7" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="129.3" y="197.7" class="cg-t n" text-anchor="middle">63°</text><text x="132.3" y="32.5" class="cg-t" text-anchor="middle">D</text><text x="78.5" y="207.1" class="cg-t" text-anchor="end">F</text><text x="171.4" y="233.7" class="cg-t" text-anchor="start">E</text><text x="161" y="135" class="cg-t" text-anchor="start">G</text></svg>`,
+     parts:[{t:`m<span class="arcn">FE</span> =`, b:true, o:[`54°`, `27°`, `126°`, `63°`], a:0, ans:54}],
+     hint:`An angle inscribed in a half circle is a right angle, and the angles of a triangle add up to 180°. Then the arc is twice the angle across from it.`},
+    {n:"E13", type:"dd", side:true, free:true, freeTip:`Type each answer as a number.`,
+     q:`Solve for <i>x</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center P. Points L, M, and N are on the circle. Segments L M and M N are drawn. The angle at M is labeled 67 degrees, and the arc from L to N is labeled 4 x plus 58 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="66.8" y1="99.4" x2="112.8" y2="48.2" class="cg-l"/><line x1="112.8" y1="48.2" x2="187.2" y2="207.8" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="100.8" y="89.2" class="cg-t n" text-anchor="middle">67°</text><text x="81.7" y="208.8" class="cg-t n" text-anchor="end">(4<tspan class="v">x</tspan> + 58)°</text><text x="102.1" y="42.9" class="cg-t" text-anchor="middle">M</text><text x="51" y="104.6" class="cg-t" text-anchor="end">L</text><text x="193.5" y="226.3" class="cg-t" text-anchor="start">N</text><text x="161" y="137" class="cg-t" text-anchor="start">P</text></svg>`,
+     parts:[{t:`<i>x</i> =`, b:true, o:[`19`, `8`, `14`, `24`], a:0, ans:19, unit:``}],
+     hint:`Angle <i>LMN</i> is an inscribed angle, so the arc it cuts off is twice the angle. That arc is the one marked (4<i>x</i> + 58)°. Then solve for <i>x</i>.`},
+    {n:"E14", type:"dd", side:true, free:true, freeTip:`Type each answer as a number.`,
+     q:`Solve for <i>x</i>.`,
+     html:`<svg class="ngraph static cgfig" viewBox="0 0 300 262" role="img" aria-label="A circle with center D. Points A, B, and C are on the circle. Segments A B and B C are drawn. The arc from A to B is labeled 92 degrees, the arc from B to C is labeled 162 degrees, and the angle at B between B A and B C is labeled 7 x minus 10 degrees."><circle cx="150" cy="128" r="88" class="cg-circle"/><line x1="83.6" y1="70.3" x2="94.6" y2="196.4" class="cg-l"/><line x1="94.6" y1="196.4" x2="223.8" y2="80.1" class="cg-l"/><circle cx="150" cy="128" r="3.4" class="cg-dot"/><text x="47.4" y="142" class="cg-t n" text-anchor="end">92°</text><text x="220.9" y="211.8" class="cg-t n" text-anchor="start">162°</text><path d="M112.3 187 A20 20 0 0 0 104.6 179.1" class="cg-arc"/><text x="6" y="251" class="cg-t n" text-anchor="start">(7<tspan class="v">x</tspan> &#8722; 10)°</text><line x1="72" y1="240" x2="98.6" y2="203.4" class="cg-l"/><polygon points="98.6,203.4 96.5,211.7 91.3,208" class="cg-head"/><text x="73" y="66.1" class="cg-t" text-anchor="middle">A</text><text x="103.6" y="220.4" class="cg-t" text-anchor="middle">B</text><text x="236.4" y="76.9" class="cg-t" text-anchor="start">C</text><text x="139" y="127" class="cg-t" text-anchor="end">D</text></svg>`,
+     parts:[{t:`<i>x</i> =`, b:true, o:[`9`, `12`, `17`, `13`], a:0, ans:9, unit:``}],
+     hint:`The three arcs around the circle add up to 360°. Find the arc that angle <i>ABC</i> cuts off, then take half of it and set that equal to (7<i>x</i> − 10)°.`}
+]}};
 
 // Draws the graph of y = 3^x used in Lesson 3, Problem 4.
 function expGraph(){
@@ -2198,6 +2441,10 @@ const MIS_MAP = {
     if(p.type === "mc" && p.c.length > 2){ const m = mix(p.c, p.a, key, p.cm); p.c = m.o; p.a = m.a; if(m.m) p.cm = m.m; }
     if(p.type === "dd") p.parts.forEach((pt, j) => { if(pt.b && pt.o.length > 2){ const m = mix(pt.o, pt.a, key + "-" + j, pt.m); pt.o = m.o; pt.a = m.a; if(m.m) pt.m = m.m; } });
   })));
+  Object.keys(EXTRA).forEach(u => Object.keys(EXTRA[u]).forEach(lid => EXTRA[u][lid].forEach(p => {
+    const key = `${u}-X${lid}-${p.n}`;
+    p.parts.forEach((pt, j) => { if(pt.b && pt.o.length > 2){ const m = mix(pt.o, pt.a, key + "-" + j, pt.m); pt.o = m.o; pt.a = m.a; } });
+  })));
 })();
 
 // Draws a simple graph: grid, axes, up to two curves (clipped to the window), and labeled points.
@@ -2252,7 +2499,7 @@ function migrateAliases(){
   });
   if(moved){ try{ localStorage.setItem(storeKey(), JSON.stringify(progress)); }catch(e){} }
 }
-function resetLive(){ [draft, lastWrong, selChip].forEach(o => Object.keys(o).forEach(k => delete o[k])); }
+function resetLive(){ [draft, lastWrong, selChip, freeText, freeDup].forEach(o => Object.keys(o).forEach(k => delete o[k])); }
 const draftKey = () => "mph4d:" + S.student.h;
 function loadDrafts(){
   if(S.student && S.student.preview) return;
@@ -2281,14 +2528,14 @@ function hintCosts(ps, prog){
   const out = {}; used.forEach((p, i) => { out[p.id] = i ? HINT_COST : 0; }); return out;
 }
 const lessonOfId = id => { const [u, l] = id.split("-"); return (CONTENT[u] || []).concat(typeof CHALLENGE !== "undefined" ? (CHALLENGE[u] || []) : []).find(x => String(x.id) === l); };
-function hintCostOf(p){ const r = progress[p.id]; if(!(r && r.d && r.h)) return 0; const ls = lessonOfId(p.id); return ls ? (hintCosts(problemsFor(ls), progress)[p.id] || 0) : 0; }
-const hintStillFree = p => { const ls = lessonOfId(p.id); return !(ls && problemsFor(ls).some(q => q.id !== p.id && progress[q.id] && progress[q.id].d && progress[q.id].h)); };
+function hintCostOf(p){ const r = progress[p.id]; if(!(r && r.d && r.h)) return 0; const ls = lessonOfId(p.id); return ls ? (hintCosts(problemsFor(ls).filter(inWindow), progress)[p.id] || 0) : 0; }
+const hintStillFree = p => { const ls = lessonOfId(p.id); return !(ls && problemsFor(ls).some(q => q.id !== p.id && progress[q.id] && progress[q.id].d && progress[q.id].h && inWindow(q))); };
 function pts(p){ const r = progress[p.id]; if(!(r && r.d)) return null; const [u, l] = p.id.split("-"); return Math.max(0, 100 - PENALTY * r.w.length - (isLate(u, l, r) ? LATE_PENALTY : 0) - hintCostOf(p)); }
 function summary(lesson){
   const ps = problemsFor(lesson);
-  const done = ps.filter(p => progress[p.id] && progress[p.id].d);
-  const total = done.reduce((s,p) => s + pts(p), 0);
-  return {n:ps.length, done:done.length, acc: done.length ? Math.round(total/done.length) : null};
+  const done = ps.filter(p => progress[p.id] && progress[p.id].d), cr = done.filter(inWindow);          // finished, and finished in time to count
+  const total = cr.reduce((s,p) => s + pts(p), 0);
+  return {n:ps.length, done:done.length, credited:cr.length, acc: cr.length ? Math.round(total/cr.length) : null};
 }
 function pstate(p){
   const r = progress[p.id];
@@ -2313,7 +2560,7 @@ function statusRow(lesson, mode, idx){
     `<span class="pill acc">Accuracy ${s.acc!==null ? s.acc + "%" : "—"}</span>`;
 }
 
-// ---- DEADLINES: a countdown per part; problems stay open forever and late work is marked ----
+// ---- DEADLINES: a countdown per part; problems stay open forever. Late work earns LATE_PENALTY% less, and work finished more than LATE_WINDOW_DAYS days late no longer counts toward the unit grade. ----
 const pad2 = n => String(n).padStart(2, "0");
 const unitWord = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 let DUE_TID = null;      // set while the teacher pages are built student by student (the monitor sees four teachers at once)
@@ -2330,6 +2577,10 @@ const dueDay = part => { const day = d => new Date(d.getFullYear(), d.getMonth()
 const dueWhen = (part, s) => part.note
   ? (s.cal === 0 ? `today ${part.note} (${dueTime(part)})` : s.cal === 1 ? `tomorrow, ${dueDate(part)}, ${part.note} (${dueTime(part)})` : `${part.note} on ${dueDate(part)} (${dueTime(part)})`)
   : (s.cal === 0 ? `today at ${dueTime(part)}` : s.cal === 1 ? `tomorrow at ${dueTime(part)}` : dueLabel(part));
+const lateAgo = ms => { const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
+  return d ? unitWord(d, "day") + (h ? " " + unitWord(h, "hr") : "") : h ? unitWord(h, "hr") + (m ? " " + m + " min" : "") : Math.max(1, m) + " min"; };
+// the hover message for a student's lesson: each late problem and how long after the due date it was finished
+const lateTip = s => !(s && s.lateInfo && s.lateInfo.length) ? "" : `Finished late (due ${s.dueTxt}):\n` + s.lateInfo.slice(0, 8).map(x => `Problem ${x.n} · ${lateAgo(x.ms)} after the due date${x.closed ? " · no credit" : ""}`).join("\n") + (s.lateInfo.length > 8 ? `\n…and ${s.lateInfo.length - 8} more` : "");
 const lateFor = s => s.days ? unitWord(s.days, "day") : s.hrs ? unitWord(s.hrs, "hr") : s.min + " min";
 function dueState(part){
   const ms = part.due - Date.now(), a = Math.abs(ms);
@@ -2337,12 +2588,16 @@ function dueState(part){
 }
 // was this finished problem completed after its part's deadline?
 const isLate = (unit, lessonId, r) => { const pt = partFor(unit, lessonId); return !!(pt && r && r.d && r.t && r.t > pt.due.getTime()); };
+// A problem finished more than LATE_WINDOW_DAYS after its deadline still shows as finished, but it does not count toward the unit grade.
+const closeTime = pt => pt.due.getTime() + LATE_WINDOW_DAYS * 86400000;
+const pastWindow = (unit, lessonId, r) => { const pt = partFor(unit, lessonId); return !!(pt && r && r.d && r.t && r.t > closeTime(pt)); };
+const inWindow = q => { const [u, l] = q.id.split("-"); return !pastWindow(u, l, progress[q.id]); };
 // a small tag in the problem's title bar once the deadline has passed
 function lateTag(p){
   const [u, l] = p.id.split("-"), pt = partFor(u, l); if(!pt) return "";
-  const r = progress[p.id];
-  if(r && r.d) return isLate(u, l, r) ? ` <span class="pill sm latetag">Finished late</span>` : "";
-  return Date.now() > pt.due.getTime() ? ` <span class="pill sm latetag">Past due</span>` : "";
+  const r = progress[p.id], now = Date.now();
+  if(r && r.d) return pastWindow(u, l, r) ? ` <span class="pill sm latetag">No credit · over ${LATE_WINDOW_DAYS} days late</span>` : isLate(u, l, r) ? ` <span class="pill sm latetag">Finished late · −${LATE_PENALTY}%</span>` : "";
+  return now > closeTime(pt) ? ` <span class="pill sm latetag">Window closed · no credit</span>` : now > pt.due.getTime() ? ` <span class="pill sm latetag">Past due · −${LATE_PENALTY}%</span>` : "";
 }
 function dueText(part){
   const s = dueState(part), lab = dueLabel(part);
@@ -2451,7 +2706,7 @@ const NOTES_SUPP_TEACHERS = ["t1", "t2", "t3"];      // the other teachers: thei
 const DESMOS_URL = "https://www.desmos.com/calculator";
 const PLANNED = {6: [
   {id: "1", title: "Distances and Circles", part: 1}, {id: "2", title: "Lines, Angles, and Arcs", part: 1}, {id: "3", title: "Tangent Lines", part: 1},
-  {id: "4", title: "Relationships of Intersecting Lines", part: 1}, {id: "5", title: "Special Points", part: 1},
+  {id: "4", title: "Relationships of Intersecting Lines", part: 1}, {id: "5", title: "Special Points", part: 2},
   {id: "7", title: "Arcs and Sectors", part: 2}, {id: "8", title: "A New Way to Measure Angles", part: 2}, {id: "9", title: "Using Radians", part: 2}]};
 const unitOpen = u => u !== 6 || UNIT6_OPEN || !!(S.student && S.student.preview);
 const notesTeacher = list => !!S.student && (S.student.preview ? list.includes(S.tId) : !!(S.teacher && list.includes(S.teacher.id)));
@@ -3394,6 +3649,21 @@ function renderUnit(){
   app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("lesson",{lesson:+b.dataset.lesson, jump:b.dataset.open}));
 }
 
+// ---- EXTRA PRACTICE on a lesson page ----
+const extraOpen = {};          // in-memory: which lessons have their extra practice showing
+const extraFor = l => ((EXTRA[S.unit] || {})[l.id] || []).map((p, i) => ({...p, id: S.unit + "-X" + l.id + "-" + i, _pos: i}));
+const extraDone = l => extraFor(l).filter(p => progress[p.id] && progress[p.id].d).length;
+const extraTouched = l => extraFor(l).some(p => { const r = progress[p.id]; return r && (r.d || (r.w && r.w.length) || r.h); });
+function extraPanel(l){
+  const ex = extraFor(l); if(!ex.length) return "";
+  if(!(extraOpen[S.unit + "-" + l.id] || extraTouched(l))) return `<section class="extrabox" id="extra"><div class="extracard"><h3>Want extra practice?</h3><p>Try ${ex.length} more problems about arcs and angles. They are optional, and they do not change your grade.</p><button class="pill unit" id="extraGo">Yes, show me</button></div></section>`;
+  return `<section class="extrabox" id="extra"><h3 class="chsub extrahead">Extra practice <small class="pgrange">Optional · does not change your grade · <span id="excount">${extraDone(l)}</span> of ${ex.length} done</small></h3><div id="exqs">${ex.map(p => qHtml(p)).join("")}</div></section>`;
+}
+function bindExtra(l){
+  const go = document.getElementById("extraGo");
+  if(go) go.onclick = () => { extraOpen[S.unit + "-" + l.id] = true; document.getElementById("extra").outerHTML = extraPanel(l); bindExtra(l); const x = document.getElementById("exqs"); if(x) x.scrollIntoView({behavior: "smooth", block: "start"}); };
+  extraFor(l).forEach(p => { if(document.getElementById("q-" + p.id)) bind(p, l); });
+}
 function renderLesson(){
   const l = CONTENT[S.unit][S.lesson];
   const ps = problemsFor(l);
@@ -3411,11 +3681,12 @@ function renderLesson(){
         ${notesHere ? notesPanel() + `<h3 class="chsub pr">Practice problems <small class="pgrange">Workbook pages ${wbRange(6, "1")}</small></h3>` : ""}
         <div id="banner"></div>
         <div id="qs">${ps.map(p => qHtml(p)).join("")}</div>
+        ${extraPanel(l)}
       </section>
     </div>`;
   document.getElementById("out").onclick = logout; bindStudentNav();
   banner(l); bindJump(); if(notesHere) bindNotesPanel();
-  ps.forEach(p => bind(p, l));
+  ps.forEach(p => bind(p, l)); bindExtra(l);
 }
 function bindJump(){
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
@@ -3426,6 +3697,7 @@ function bindJump(){
 function refreshStats(l){
   document.getElementById("stats").innerHTML = statusRow(l,"jump");
   bindJump(); banner(l);
+  const ec = document.getElementById("excount"); if(ec) ec.textContent = extraDone(l);
   const ps = problemsFor(l);                                   // the other hint buttons say whether the lesson's free hint is still available
   document.querySelectorAll("[data-hint]").forEach(b => { const q = b.closest(".q"), pr = q && ps.find(x => "q-" + x.id === q.id); if(pr) b.textContent = hintStillFree(pr) ? "💡 Use my hint (free once per lesson)" : `💡 Use my hint (−${HINT_COST}% on this problem)`; });
 }
@@ -3434,6 +3706,8 @@ const draft = {};      // in-memory current selections (not saved)
 const lastWrong = {};  // in-memory: how each part did on the last check (true = wrong, false = right, null = changed since)
 function neutralize(pid, i){ const lw = lastWrong[pid]; if(!lw) return; lw[i] = null; lw.stale = true; if(lw.every(v => v === null)) delete lastWrong[pid]; }
 const selChip = {};    // in-memory: chip currently selected in a matching problem
+const freeText = {};   // in-memory: what the student has typed so far in a typed-answer problem, by problem id
+const freeDup = {};    // in-memory: the student just typed an answer they had already tried
 
 function mcHtml(p, r, done){
   return `<div class="choices">` + p.c.map((c,ci) => {
@@ -3449,7 +3723,13 @@ function ddHtml(p, r, done){
   if(!d || d.length !== p.parts.length) d = draft[p.id] = p.parts.map(() => -1);
   p.parts.forEach((pt, i) => { if(!(d[i] >= -1 && d[i] < pt.o.length)) d[i] = -1; });
   const lw = lastWrong[p.id] || [];
+  const xi = p.fx ? p.fx.part : -1, fxTyped = !!p.fx && fxWrongN(p, r, false) < FREE_TRIES;             // the x step is a typed box (standard students)
+  let tx = null; if(fxTyped){ tx = freeText[p.id]; if(!tx || tx.length !== 1) tx = freeText[p.id] = [""]; }
   const rows = p.parts.map((pt,i) => {
+    if(fxTyped && i === xi){
+      const c2 = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
+      return `<div class="part freepart ${c2}"><span class="plabel">${pt.t}</span><div class="freerow">${fxInput("data-fxin", done ? String(p.fx.ans) : tx[0], done, pt.t)}</div></div>`;
+    }
     const val = done ? pt.a : d[i];
     const cls = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
     if(pt.b) return `<div class="part pb ${cls} ${pt.span ? "span2" : ""}"><span class="plabel">${pt.t}</span><div class="optrow" role="group" aria-label="Answer for part ${i+1}">${pt.o.map((o,oi) => `<button class="optb ${val===oi?"on":""}" data-part="${i}" data-opt="${oi}" aria-pressed="${val===oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div></div>`;
@@ -3459,8 +3739,10 @@ function ddHtml(p, r, done){
         ${pt.o.map((o,oi) => `<option value="${oi}" ${val===oi?"selected":""}>${esc(o)}</option>`).join("")}
       </select></div>`;
   }).join("");
-  const btn = done ? "" : `<button class="pill unit checkbtn" data-check ${d.every(v=>v>-1)?"":"disabled"}>Check answer</button>`;
-  return `<div class="parts ${p.cols === 2 ? "two" : ""}">${rows}</div>${btn}`;
+  const ready = fxTyped ? (p.parts.every((pt, i) => i === xi || d[i] > -1) && !isNaN(parseX(tx[0]))) : d.every(v => v > -1);
+  const btn = done ? "" : `<button class="pill unit checkbtn" ${fxTyped ? "data-fxcheck" : "data-check"} ${ready ? "" : "disabled"}>Check answer</button>`;
+  const tip = fxTyped && !done ? `<p class="tip">Choose your answers, and type your answer for <i>x</i>. A number is all you need.</p>` : "";
+  return `${tip}<div class="parts ${p.cols === 2 ? "two" : ""}">${rows}</div>${btn}`;
 }
 function matchHtml(p, r, done){
   let d = draft[p.id];
@@ -3486,19 +3768,138 @@ function wbPageTag(p){
   const pg = (WB_PAGES[u] && WB_PAGES[u][l] || {})[parseInt(p.n, 10)];
   return pg ? ` <span class="pill sm wbpg">Workbook page ${pg}</span>` : "";
 }
+// ---- TYPED ANSWERS FIRST ----------------------------------------------------------------------------------------------
+// A problem with  free:{ans, label}  (multiple choice) or  free:true  plus  ans  on each part (steps) first asks for a number.
+// Each wrong check is kept in the problem's list of wrong tries as "F:" plus the numbers typed, so it costs PENALTY% like any wrong try.
+// After FREE_TRIES wrong tries the problem turns into its usual answer choices. What stage a problem is in is worked out from that list,
+// so it survives a reload and the backup. A problem finished by typing shows the typed answers; one finished with choices shows choices.
+const FREE_TRIES = 2;
+const freeWrongN = r => (r && r.w ? r.w.filter(x => typeof x === "string" && x.startsWith("F:")).length : 0);
+const freeStage = (p, r) => !!p.free && !(r && r.d) && freeWrongN(r) < FREE_TRIES;          // still typing
+const freeSolved = (p, r) => !!p.free && !!(r && r.d) && freeWrongN(r) < FREE_TRIES;        // finished by typing
+const freeAns = p => p.fx ? [p.fx.ans] : p.type === "dd" ? p.parts.map(x => x.ans) : [p.free.ans];
+const parseDeg = s => { const m = String(s == null ? "" : s).replace(/−/g, "-").replace(/,/g, ".").match(/^\s*(-?\d{1,5}(?:\.\d{1,3})?)\s*(?:°|degrees?|deg)?\s*$/i); return m ? +m[1] : NaN; };
+function freeHtml(p, r, done){
+  const ans = freeAns(p), lw = lastWrong[p.id] || [];
+  let tx = freeText[p.id]; if(!tx || tx.length !== ans.length) tx = freeText[p.id] = ans.map(() => "");
+  const row = (i, label) => {
+    const u0 = p.type === "dd" ? p.parts[i].unit : p.free.unit, unit = u0 === undefined ? "°" : u0;
+    const cls = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "", val = done ? String(ans[i]) : tx[i];
+    return `<div class="part freepart ${cls}">${label ? `<span class="plabel">${label}</span>` : ""}<div class="freerow"><input class="freein" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-free="${i}" value="${esc(val)}" ${done ? "disabled" : ""} aria-label="${esc(String(label || "Your answer").replace(/<[^>]*>/g, ""))}${unit ? ", in degrees" : ""}">${unit ? `<span class="frunit">${unit}</span>` : `<span class="frunit frpad" aria-hidden="true">°</span>`}</div></div>`;
+  };
+  const rows = p.type === "dd" ? p.parts.map((pt, i) => row(i, pt.t)).join("") : row(0, p.free.label || "");
+  const tip = done ? "" : `<p class="tip">${p.freeTip || "Type your answer in degrees. A number is all you need."}</p>`;
+  const btn = done ? "" : `<button class="pill unit checkbtn" data-freecheck ${tx.every(v => !isNaN(parseDeg(v))) ? "" : "disabled"}>Check answer</button>`;
+  return `${tip}<div class="parts">${rows}</div>${btn}`;
+}
+function checkFree(p, l){
+  const r = recordRow(p), tx = freeText[p.id] || [], vals = tx.map(parseDeg); if(!vals.length || vals.some(isNaN)) return;
+  const ans = freeAns(p), ok = vals.map((v, i) => Math.abs(v - ans[i]) < 1e-9);
+  delete freeDup[p.id];
+  if(ok.every(Boolean)){ r.d = 1; r.t = Date.now(); delete lastWrong[p.id]; }
+  else {
+    const key = "F:" + JSON.stringify(vals);
+    if(r.w.includes(key)) freeDup[p.id] = true; else r.w.push(key);
+    lastWrong[p.id] = ok.map(x => !x);
+    if(!freeDup[p.id] && p.type === "dd" && freeWrongN(r) >= FREE_TRIES){                 // turning into choices: keep the parts that were typed correctly
+      draft[p.id] = p.parts.map((pt, j) => ok[j] ? pt.a : -1); saveDrafts();
+    }
+  }
+  save(); rerender(p, l);
+  const q = document.getElementById("q-" + p.id), f = q && (q.querySelector(".part.bad input") || q.querySelector("input[data-free]:not([disabled])")); if(f && !progress[p.id].d) f.focus();
+}
+
+// ---- FIND x: TYPED FIRST (Lesson 4) ------------------------------------------------------------------------------------
+// A problem with  fx:{part, eq, ans}  names the step that asks for x (part), the step that sets up the equation (eq), and the answer.
+// STANDARD students keep every step, but the x step is a typed number. After FREE_TRIES wrong x answers it turns into choices.
+//   A wrong check is saved as "G:" plus the choices made in the other steps and the number typed (so the teacher can see it).
+// HONORS students see only a typed x. After a wrong answer they are asked which equation would work, then try x again.
+//   After a second wrong answer they get choices for x.  Saved wrong tries: "F:[x]" (typed x), "E:n" (an equation choice), "X:n" (an x choice).
+// The stage is worked out from those saved tries, so it survives a reload. (That the equation was answered right is kept in the drafts.)
+const fxIsHonors = () => !!(S.student && S.student.level === "honors");
+const fxOk = (p, v) => Math.abs(v - p.fx.ans) <= (p.fx.tol || 1e-6) + 1e-9;
+const parseX = s => { const t = String(s == null ? "" : s).replace(/−/g, "-").replace(/,/g, ".").trim().replace(/^x\s*=\s*/i, ""); let m = t.match(/^(-?\d{1,5}(?:\.\d{1,3})?)$/); if(m) return +m[1]; m = t.match(/^(-?\d{1,4})\s*\/\s*(\d{1,4})$/); return m && +m[2] ? Math.round(+m[1] / +m[2] * 1e6) / 1e6 : NaN; };
+function fxWrongN(p, r, honors){                                      // how many wrong x answers have been typed
+  if(!r || !r.w) return 0;
+  if(honors) return r.w.filter(x => typeof x === "string" && x.startsWith("F:")).length;
+  return r.w.filter(x => { if(typeof x !== "string" || !x.startsWith("G:")) return false; try{ const a = JSON.parse(x.slice(2)); return !fxOk(p, a[a.length > p.fx.part ? p.fx.part : a.length - 1]); }catch(e){ return false; } }).length;
+}
+const fxEqOk = p => !!(draft[p.id + "#eq"] && draft[p.id + "#eq"][0] > -1);
+const fxInput = (attr, val, dis, label) => `<input class="freein" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" ${attr} value="${esc(val)}" ${dis ? "disabled" : ""} aria-label="${esc(String(label).replace(/<[^>]*>/g, ""))}">`;
+function fxHonorsHtml(p, r, done){
+  const xi = p.fx.part, ei = p.fx.eq, xp = p.parts[xi], ep = p.parts[ei], fw = fxWrongN(p, r, true), eqOk = fxEqOk(p) || (done && fw >= 1);
+  const tag = pre => new Set((r.w || []).filter(x => typeof x === "string" && x.startsWith(pre)).map(x => +x.slice(2)));
+  const wrongE = tag("E:"), wrongX = tag("X:"); let out = "";
+  if(fw >= 1) out += `<div class="part pb fxeq ${eqOk ? "good" : ""}"><span class="plabel">Which equation would work for this problem?</span><div class="optrow" role="group" aria-label="Equation choices">${ep.o.map((o, oi) => `<button class="optb ${eqOk && oi === ep.a ? "on" : ""} ${wrongE.has(oi) ? "wrong" : ""}" data-fxeq="${oi}" ${(eqOk || wrongE.has(oi) || done) ? "disabled" : ""}>${o}</button>`).join("")}</div></div>`;
+  if(fw < 2){
+    if(fw === 0 || eqOk){
+      let tx = freeText[p.id]; if(!tx || tx.length !== 1) tx = freeText[p.id] = [""];
+      const lab = p.fx.label || "<i>x</i> =";
+      out += (done ? "" : `<p class="tip">Type your answer for <i>x</i>. A number is all you need.</p>`) + `<div class="parts"><div class="part freepart ${done ? "good" : ""}"><span class="plabel">${lab}</span><div class="freerow">${fxInput("data-fxin", done ? String(p.fx.ans) : tx[0], done, lab)}</div></div></div>`
+        + (done ? "" : `<button class="pill unit checkbtn" data-fxcheck ${isNaN(parseX(tx[0])) ? "disabled" : ""}>Check answer</button>`);
+    }
+  } else {
+    out += `<div class="part pb ${done ? "good" : ""}"><span class="plabel">Choose the value of <i>x</i>.</span></div><div class="choices">${xp.o.map((o, oi) => `<button class="choice ${wrongX.has(oi) ? "wrong" : done && oi === xp.a ? "right" : done ? "locked" : ""}" data-fxx="${oi}" ${(wrongX.has(oi) || done) ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  }
+  return out;
+}
+function checkFxH(p, l){
+  const r = recordRow(p), v = parseX((freeText[p.id] || [])[0]); if(isNaN(v)) return;
+  delete freeDup[p.id];
+  if(fxOk(p, v)){ r.d = 1; r.t = Date.now(); }
+  else { const key = "F:" + JSON.stringify([v]); if(r.w.includes(key)) freeDup[p.id] = true; else r.w.push(key); freeText[p.id] = [""]; }
+  save(); rerender(p, l);
+  const f = document.querySelector("#q-" + p.id + " input[data-fxin]:not([disabled])"); if(f) f.focus();
+}
+function checkFx(p, l){                                                // a standard student's check, with x typed
+  const r = recordRow(p), xi = p.fx.part, v = parseX((freeText[p.id] || [])[0]); if(isNaN(v)) return;
+  const d = draft[p.id] || (draft[p.id] = p.parts.map(() => -1)); if(p.parts.some((pt, i) => i !== xi && !(d[i] > -1))) return;
+  const ok = p.parts.map((pt, i) => i === xi ? fxOk(p, v) : d[i] === pt.a);
+  delete freeDup[p.id];
+  if(ok.every(Boolean)){ r.d = 1; r.t = Date.now(); delete lastWrong[p.id]; }
+  else { const key = "G:" + JSON.stringify(p.parts.map((pt, i) => i === xi ? v : d[i])); if(r.w.includes(key)) freeDup[p.id] = true; else r.w.push(key); lastWrong[p.id] = ok.map(x => !x); }
+  save(); rerender(p, l);
+  const q = document.getElementById("q-" + p.id), f = q && q.querySelector("input[data-fxin]:not([disabled])"); if(f && !progress[p.id].d && /bad/.test(f.closest(".part").className)) f.focus();
+}
+function fxFb(p, r, lw){
+  const honors = fxIsHonors(), fw = fxWrongN(p, r, honors), L = PENALTY;
+  if(freeDup[p.id]) return `<div class="fb">You already tried that answer. Try a different one.</div>`;
+  const cnt = pre => (r.w || []).filter(x => typeof x === "string" && x.startsWith(pre)).length;
+  if(honors){
+    const eqOk = fxEqOk(p);
+    if(fw === 0) return "";
+    if(fw === 1 && !eqOk) return cnt("E:") ? `<div class="fb">❌ That equation does not work. Try another one (−${L}% for each wrong answer).</div>` : `<div class="fb">❌ Not quite (−${L}% for each wrong answer). Which equation would work for this problem? Choose one, then try finding <i>x</i> again.</div>`;
+    if(fw === 1) return `<div class="fb">✅ That equation works. Now try finding <i>x</i> again. If it is not right, you will see answer choices for <i>x</i>.</div>`;
+    return cnt("X:") ? `<div class="fb">❌ Not quite. Try another choice (−${L}% for each wrong answer).</div>` : `<div class="fb">❌ Not quite (−${L}% for each wrong answer). Here are some answer choices for <i>x</i>.</div>`;
+  }
+  if(fw === 0 || !(lw && lw.length && !lw.stale)) return "";
+  const good = lw.filter(x => x === false).length;
+  if(fw === 1) return `<div class="fb">❌ ${good} of ${lw.length} parts are correct (green). Fix the red ones and check again (−${L}% for each wrong check). After ${FREE_TRIES} wrong tries on <i>x</i>, you will see answer choices for <i>x</i>.</div>`;
+  if((r.w || []).every(x => typeof x === "string" && x.startsWith("G:"))) return `<div class="fb">❌ ${good} of ${lw.length} parts are correct (green). Here are answer choices for <i>x</i> to help you (−${L}% for each wrong check).</div>`;
+  return "";
+}
+
 function qHtml(p){
   const r = progress[p.id] || {w:[],d:0,h:0};
   const done = !!r.d;
   const multi = p.type === "dd" || p.type === "match";
   const extra = p.html ? `<div class="qextra ${p.side ? "qgraph" : ""}">${p.html}</div>` : "";
-  const body = p.type==="dd" ? ddHtml(p,r,done) : p.type==="match" ? matchHtml(p,r,done) : mcHtml(p,r,done);
+  const typing = freeStage(p, r) || freeSolved(p, r);
+  const body = p.fx ? (fxIsHonors() ? fxHonorsHtml(p, r, done) : ddHtml(p, r, done)) : typing ? freeHtml(p, r, done) : p.type==="dd" ? ddHtml(p,r,done) : p.type==="match" ? matchHtml(p,r,done) : mcHtml(p,r,done);
   let fb = "";
   const lw = lastWrong[p.id];
-  if(done) fb = `<div class="fb">✅ Correct! You earned ${pts(p)}% on this one.${r.h ? (hintCostOf(p) ? ` (−${HINT_COST}% for using a hint after your free one in this lesson.)` : ` (Your free hint for this lesson was on this one.)`) : ""}${isLate(...p.id.split("-").slice(0, 2), progress[p.id]) ? ` <b>It was finished after the due date, so it is marked late.</b>` : ""}</div>`;
+  const fw = freeWrongN(r), fstage = freeStage(p, r), conv = !!p.free && !done && fw >= FREE_TRIES && r.w.length === fw;      // conv: it has just turned into choices
+  const freeNote = ` After ${FREE_TRIES} wrong tries, you will see answer choices to help.`;
+  if(done) fb = `<div class="fb">✅ Correct! You earned ${pts(p)}% on this one.${r.h ? (hintCostOf(p) ? ` (−${HINT_COST}% for using a hint after your free one in this lesson.)` : ` (Your free hint for this lesson was on this one.)`) : ""}${(() => { const [bu, bl] = p.id.split("-"); return pastWindow(bu, bl, progress[p.id]) ? ` <b>It was finished more than ${LATE_WINDOW_DAYS} days after the due date, so it will not count toward your unit grade.</b>` : isLate(bu, bl, progress[p.id]) ? ` <b>It was finished after the due date, so it is marked late (−${LATE_PENALTY}%).</b>` : ""; })()}</div>`;
+  else if(fstage && fw > 0 && freeDup[p.id]) fb = `<div class="fb">You already tried that answer. Try a different one.</div>`;
+  else if(fstage && fw > 0) fb = multi && lw && lw.length && !lw.stale ? `<div class="fb">❌ ${lw.filter(x => x === false).length} of ${lw.length} parts are correct (green). Fix the red ones and check again (−${PENALTY}% for each wrong check).${fw === 1 ? freeNote : ""}</div>` : `<div class="fb">❌ Not quite. Try again (−${PENALTY}% for each wrong answer).${fw === 1 ? freeNote : ""}</div>`;
+  else if(conv) fb = multi && lw && lw.length && !lw.stale ? `<div class="fb">❌ ${lw.filter(x => x === false).length} of ${lw.length} parts are correct (green). Here are answer choices to help you with the rest (−${PENALTY}% for each wrong check).</div>` : `<div class="fb">❌ Not quite. Here are some answer choices to help you (−${PENALTY}% for each wrong ${multi ? "check" : "answer"}).</div>`;
   else if(multi && lw && lw.length && !lw.stale) fb = `<div class="fb">❌ ${lw.filter(x => x === false).length} of ${lw.length} parts are correct (green). Fix the red ones and check again (−${PENALTY}% for each wrong check).</div>`;
   else if(!multi && r.w.length) fb = `<div class="fb">❌ Not quite. Try again (−${PENALTY}% for each wrong answer).</div>`;
+  if(p.fx && !done){ const f = fxFb(p, r, lw); if(f) fb = f; }
+  if(isExtraKey(p.id)) fb = done ? `<div class="fb">✅ Correct!</div>` : fb.replace(/ \(−\d+% for each wrong (?:check|answer)\)/g, "");
   const hint = r.h ? `<div class="hintbox"><b>Hint:</b> ${p.hint}</div>` : "";
-  const hbtn = (!r.h && !done) ? `<button class="pill sm hintbtn" data-hint>${hintStillFree(p) ? "💡 Use my hint (free once per lesson)" : `💡 Use my hint (−${HINT_COST}% on this problem)`}</button>` : "";
+  const hbtn = (!r.h && !done) ? `<button class="pill sm hintbtn" data-hint>${isExtraKey(p.id) ? "💡 Use my hint" : hintStillFree(p) ? "💡 Use my hint (free once per lesson)" : `💡 Use my hint (−${HINT_COST}% on this problem)`}</button>` : "";
   return `<div class="q ${p.side ? "withside" : ""} ${p.wide ? "wide" : ""}" id="q-${p.id}">
     <div class="num"><span class="ptitle">Problem ${esc(p.n)}</span> ${p.honors?`<span class="pill sm">Honors</span>`:""}${p.sample?` <span class="pill sm">Sample</span>`:""}${wbPageTag(p)}${lateTag(p)}</div>
     <div class="text">${p.q}</div>${extra}<div class="qbody">${body}${fb}${hint}${hbtn}</div></div>`;
@@ -3574,6 +3975,43 @@ function bind(p, l){
   });
   const cb = el.querySelector("[data-check]");
   if(cb) cb.onclick = () => checkMulti(p, l);
+  // typed answers
+  el.querySelectorAll("input[data-free]").forEach(inp => {
+    inp.oninput = () => {
+      const tx = freeText[p.id], i = +inp.dataset.free; tx[i] = inp.value; neutralize(p.id, i); delete freeDup[p.id];
+      const pe = inp.closest(".part"); if(pe) pe.classList.remove("bad", "right");
+      const f = el.querySelector(".fb"); if(f) f.remove();
+      const fc = el.querySelector("[data-freecheck]"); if(fc) fc.disabled = !tx.every(v => !isNaN(parseDeg(v)));
+    };
+    inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const fc = el.querySelector("[data-freecheck]"); if(fc && !fc.disabled) checkFree(p, l); } };
+  });
+  const fcb = el.querySelector("[data-freecheck]");
+  if(fcb) fcb.onclick = () => checkFree(p, l);
+  // find x, typed first (Lesson 4)
+  if(p.fx){
+    const honors = fxIsHonors(), xi = p.fx.part;
+    el.querySelectorAll("input[data-fxin]").forEach(inp => {
+      const ready = () => { const tx = freeText[p.id]; return !isNaN(parseX(tx[0])) && (honors || p.parts.every((pt, i) => i === xi || (draft[p.id] && draft[p.id][i] > -1))); };
+      inp.oninput = () => {
+        freeText[p.id][0] = inp.value; if(!honors) neutralize(p.id, xi); delete freeDup[p.id];
+        const pe = inp.closest(".part"); if(pe) pe.classList.remove("bad", "right");
+        const f = el.querySelector(".fb"); if(f) f.remove();
+        const fc = el.querySelector("[data-fxcheck]"); if(fc) fc.disabled = !ready();
+      };
+      inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const fc = el.querySelector("[data-fxcheck]"); if(fc && !fc.disabled) honors ? checkFxH(p, l) : checkFx(p, l); } };
+    });
+    const xc = el.querySelector("[data-fxcheck]"); if(xc) xc.onclick = () => honors ? checkFxH(p, l) : checkFx(p, l);
+    el.querySelectorAll("[data-fxeq]").forEach(b => b.onclick = () => {
+      const r = recordRow(p); if(r.d) return; const oi = +b.dataset.fxeq;
+      if(oi === p.parts[p.fx.eq].a){ draft[p.id + "#eq"] = [1]; saveDrafts(); } else if(!r.w.includes("E:" + oi)) r.w.push("E:" + oi);
+      save(); rerender(p, l);
+    });
+    el.querySelectorAll("[data-fxx]").forEach(b => b.onclick = () => {
+      const r = recordRow(p); if(r.d) return; const oi = +b.dataset.fxx;
+      if(oi === p.parts[xi].a){ r.d = 1; r.t = Date.now(); } else if(!r.w.includes("X:" + oi)) r.w.push("X:" + oi);
+      save(); rerender(p, l);
+    });
+  }
   // hint
   const hb = el.querySelector("[data-hint]");
   if(hb) hb.onclick = () => { recordRow(p).h = 1; save(); rerender(p, l); };
@@ -3615,6 +4053,7 @@ function bkRel(local, server){
 }
 function bkProblem(id){
   const [u, l, i] = id.split("-");
+  if(/^X\d+$/.test(l)) return ((EXTRA[u] || {})[l.slice(1)] || [])[+i] || null;                       // extra practice
   if(u === "6" && typeof NOTE_ITEMS !== "undefined" && NOTE_ITEMS[l] !== undefined) return +i < NOTE_ITEMS[l] ? {n: String(+i + 1), note: 1} : null;     // the Unit 6 notes are saved and backed up like homework
   const les = (CONTENT[u] || []).concat(CHALLENGE[u] || []).find(x => String(x.id) === l);
   return les && les.problems[+i] ? les.problems[+i] : null;
@@ -4415,6 +4854,7 @@ const CHALLENGE = {
 };
 
 const isChallengeKey = k => /^\d+-C\d+-\d+$/.test(k);
+const isExtraKey = k => /^\d+-X\d+-\d+$/.test(k);       // extra practice: saved and backed up, but never part of a grade
 const challengeOn = () => !!(S.student && CHALLENGE[S.unit] && (CHALLENGE_OPEN || CHALLENGE_PREVIEW_IDS.includes(S.student.id)));
 
 // ---- the panel at the bottom of the unit page ----
@@ -4637,17 +5077,24 @@ const lvIcon = k => `<span class="lvic">${LV_ICON[k]}</span>`;
 const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a6.6 6.6 0 0 0-3.9 11.9c.6.5.9 1.1.9 1.8V17h6v-.9c0-.7.3-1.3.9-1.8A6.6 6.6 0 0 0 12 2.4z" fill="#F9D48B" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 19.8h4.8M10.4 22h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M10.2 8.8c.4-1 1.2-1.6 2.2-1.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg>';
 
 // GRADING BASIS: Standard classes are graded on completion. Honors classes are graded on accuracy.
-const gradeFor = (level, done, n, acc) => level === "honors" ? (acc === null ? 0 : acc) : Math.round(done / n * 100);
+//   Standard: each finished problem counts as one whole problem, minus LATE_PENALTY% if it was finished late, and minus HINT_COST% if it used a hint after the free one in its lesson.
+//   Honors: each problem's score is 100, minus PENALTY% per wrong answer, minus LATE_PENALTY% if late, minus HINT_COST% for a hint after the free one.
+//   A problem finished more than LATE_WINDOW_DAYS after its deadline does not count toward the grade at all.
+const gradeFor = (level, done, n, acc, credit) => level === "honors" ? (acc === null ? 0 : acc) : Math.round((credit === undefined ? done : credit) / n * 100);
 
 function lessonStatsFromProgress(lesson, unit, level, prog){
   const ps = lesson.problems.map((p,i) => ({...p, id: unit + "-" + lesson.id + "-" + i}))
     .filter(p => !p.retired && (level === "honors" || !p.honors));
-  const late = p => isLate(unit, lesson.id, prog[p.id]);
-  const hc = hintCosts(ps, prog);
-  const pts = p => prog[p.id] && prog[p.id].d ? Math.max(0, 100 - PENALTY * prog[p.id].w.length - (late(p) ? LATE_PENALTY : 0) - (hc[p.id] || 0)) : null;
-  const doneP = ps.filter(p => pts(p) !== null);
-  const acc = doneP.length ? Math.round(mean(doneP.map(pts))) : null;
-  return {n: ps.length, done: doneP.length, acc, late: doneP.filter(late).length, hints: ps.filter(p => prog[p.id] && prog[p.id].h).length, score: gradeFor(level, doneP.length, ps.length, acc)};
+  const late = p => isLate(unit, lesson.id, prog[p.id]), closed = p => pastWindow(unit, lesson.id, prog[p.id]);
+  const finished = p => !!(prog[p.id] && prog[p.id].d), counts = p => finished(p) && !closed(p);          // finished, and finished in time to count
+  const hc = hintCosts(ps.filter(counts), prog);
+  const pts = p => counts(p) ? Math.max(0, 100 - PENALTY * prog[p.id].w.length - (late(p) ? LATE_PENALTY : 0) - (hc[p.id] || 0)) : null;
+  const credit = p => counts(p) ? Math.max(0, 100 - (late(p) ? LATE_PENALTY : 0) - (hc[p.id] || 0)) / 100 : 0;
+  const doneP = ps.filter(counts), sum = doneP.reduce((s, p) => s + pts(p), 0);
+  const acc = doneP.length ? Math.round(sum / doneP.length) : null;
+  const pt = partFor(unit, lesson.id), lateInfo = pt ? ps.filter(p => finished(p) && late(p) && prog[p.id].t).map(p => ({n: p.n, ms: prog[p.id].t - pt.due.getTime(), closed: closed(p)})) : [];
+  return {n: ps.length, done: doneP.length, finished: ps.filter(finished).length, acc, ptsSum: sum, late: doneP.filter(late).length, closed: ps.filter(p => finished(p) && closed(p)).length, lateInfo, dueTxt: pt ? dueLabel(pt) : "",
+    hints: ps.filter(p => prog[p.id] && prog[p.id].h).length, score: gradeFor(level, doneP.length, ps.length, acc, ps.reduce((s, p) => s + credit(p), 0))};
 }
 
 // STANDARDS: every problem tagged with a standard counts toward it. Only finished problems are scored
@@ -4725,12 +5172,25 @@ function closeStd(){
 // ---- the answers pop-up on the teacher's Lesson data analysis page: every problem, and each answer the student checked ----
 const attLessonProblems = (lesson, unit, level) => lesson.problems.map((p, i) => ({...p, id: unit + "-" + lesson.id + "-" + i})).filter(p => !p.retired && (level === "honors" || !p.honors));
 function attDecode(p, k){                                   // a saved wrong answer: a choice number, or a list of selections
+  if(typeof k === "string" && /^[EX]:\d+$/.test(k)) return k[0] === "E" ? {eq: +k.slice(2)} : {xch: +k.slice(2)};      // an equation choice, or an x choice (honors, Lesson 4)
+  if(typeof k === "string" && k.startsWith("G:")){ try{ const v = JSON.parse(k.slice(2)); return Array.isArray(v) ? {g: v} : null; }catch(e){ return null; } }      // the steps plus a typed x (standard, Lesson 4)
+  if(typeof k === "string" && k.startsWith("F:")){ try{ const v = JSON.parse(k.slice(2)); return Array.isArray(v) ? {free: v} : null; }catch(e){ return null; } }      // a typed answer
   if(p.type === "mc") return typeof k === "number" ? k : (Number.isInteger(+k) ? +k : null);
   try{ const v = typeof k === "string" ? JSON.parse(k) : k; return Array.isArray(v) ? v : null; }catch(e){ return null; }
 }
 function attAnswer(p, sel){
   const blank = `<i class="muted">left blank</i>`;
   if(sel === null || sel === undefined) return `<p class="muted small">This answer was not saved in a readable form.</p>`;
+  if(sel && (sel.eq !== undefined || sel.xch !== undefined)){ const it = p.parts[sel.eq !== undefined ? p.fx.eq : p.fx.part], oi = sel.eq !== undefined ? sel.eq : sel.xch; return `<div class="attchoice">${sel.eq !== undefined ? "Chose an equation" : "Chose a value for <i>x</i>"}: ${it.o[oi] !== undefined ? it.o[oi] : blank}</div>`; }
+  if(sel && sel.g){
+    const xi = p.fx.part;
+    return `<div class="attparts">` + p.parts.map((it, j) => { const v = sel.g[j], right = j === xi ? fxOk(p, v) : v === it.a, val = j === xi ? `typed ${esc(String(v))}` : !(v >= 0) ? blank : (it.b ? it.o[v] : esc(it.o[v]));
+      return `<div class="attpart ${right ? "ok" : "no"}"><span class="attlab">${it.t}</span><span class="attval">${val === undefined ? blank : val}</span><span class="attmark" aria-label="${right ? "correct" : "wrong"}">${right ? "✓" : "✗"}</span></div>`; }).join("") + `</div>`;
+  }
+  if(sel && sel.free){
+    const keys = freeAns(p), items = p.fx ? [{t: p.fx.label || "<i>x</i> ="}] : p.type === "dd" ? p.parts : [{t: p.free.label || "Typed answer"}], suf = p.fx ? "" : "°";
+    return `<div class="attparts">` + items.map((it, j) => { const v = sel.free[j], right = p.fx ? fxOk(p, v) : v === keys[j]; return `<div class="attpart ${right ? "ok" : "no"}"><span class="attlab">${it.t}</span><span class="attval">typed ${esc(String(v))}${suf}</span><span class="attmark" aria-label="${right ? "correct" : "wrong"}">${right ? "✓" : "✗"}</span></div>`; }).join("") + `</div>`;
+  }
   if(p.type === "mc") return `<div class="attchoice">${p.c[sel] !== undefined ? p.c[sel] : blank}</div>`;
   const items = p.type === "dd" ? p.parts : p.rows;
   return `<div class="attparts">` + items.map((it, j) => {
@@ -4742,14 +5202,14 @@ function attAnswer(p, sel){
 function attKeyed(p){ return p.type === "mc" ? p.a : (p.type === "dd" ? p.parts : p.rows).map(x => x.a); }
 const attWhen = t => { try{ return new Date(t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}); }catch(e){ return ""; } };
 function attCard(p, rec, unit, lesson, hc){
-  const w = rec && rec.w ? rec.w : [], done = !!(rec && rec.d), late = done && isLate(unit, lesson.id, rec);
+  const w = rec && rec.w ? rec.w : [], done = !!(rec && rec.d), late = done && isLate(unit, lesson.id, rec), closed = done && pastWindow(unit, lesson.id, rec), pt0 = partFor(unit, lesson.id), howLate = (late || closed) && pt0 && rec.t ? lateAgo(rec.t - pt0.due.getTime()) : "";
   const score = done ? Math.max(0, 100 - PENALTY * w.length - (late ? LATE_PENALTY : 0) - (hc || 0)) : null;
   const touched = rec && (done || w.length || rec.h);
-  const status = !touched ? `<span class="pill sm attst none">Not attempted</span>` : done ? `<span class="pill sm attst good">Finished · ${score}%</span>` : `<span class="pill sm attst todo">Not finished</span>`;
+  const status = !touched ? `<span class="pill sm attst none">Not attempted</span>` : done ? (closed ? `<span class="pill sm attst todo">Finished · no credit</span>` : `<span class="pill sm attst good">Finished · ${score}%</span>`) : `<span class="pill sm attst todo">Not finished</span>`;
   const attempts = w.map((k, n) => `<li class="att bad"><div class="atthd"><b>Wrong answer ${n + 1}</b></div>${attAnswer(p, attDecode(p, k))}</li>`).join("")
-    + (done ? `<li class="att good"><div class="atthd"><b>${w.length ? "Then the correct answer" : "Correct on the first try"}</b> · earned ${score}%${rec.h ? (hc ? ` · hint −${HINT_COST}%` : " · hint was free") : ""}${rec.t ? " · " + esc(attWhen(rec.t)) : ""}${late ? " · <b>finished after the due date</b>" : ""}</div>${attAnswer(p, attKeyed(p))}</li>` : "");
+    + (done ? `<li class="att good"><div class="atthd"><b>${w.length ? "Then the correct answer" : "Correct on the first try"}</b> · earned ${score}%${rec.h ? (hc ? ` · hint −${HINT_COST}%` : " · hint was free") : ""}${rec.t ? " · " + esc(attWhen(rec.t)) : ""}${closed ? ` · <b>finished ${howLate} after the due date: no credit</b>` : late ? ` · <b>finished ${howLate} after the due date (−${LATE_PENALTY}%)</b>` : ""}</div>${attAnswer(p, attKeyed(p))}</li>` : "");
   const extra = p.html ? `<div class="qextra ${p.side ? "qgraph" : ""}">${p.html}</div>` : "";
-  return `<div class="q attq"><div class="num"><span class="ptitle">Problem ${esc(p.n)}</span> ${p.honors ? `<span class="pill sm">Honors</span>` : ""}${rec && rec.h ? `<span class="pill sm">💡 Used the hint</span>` : ""}${late ? `<span class="pill sm">Finished late</span>` : ""} ${status}</div>
+  return `<div class="q attq"><div class="num"><span class="ptitle">Problem ${esc(p.n)}</span> ${p.honors ? `<span class="pill sm">Honors</span>` : ""}${rec && rec.h ? `<span class="pill sm">💡 Used the hint</span>` : ""}${closed ? `<span class="pill sm">No credit (over ${LATE_WINDOW_DAYS} days late)</span>` : late ? `<span class="pill sm">Finished late</span>` : ""} ${status}</div>
     <div class="text">${p.q}</div>${extra}
     <div class="qbody">${touched ? `<ol class="attlist">${attempts}</ol>` : `<p class="muted">The student has not tried this problem.</p>`}
       ${touched && !done ? `<p class="muted small">Not finished yet.</p>` : ""}${rec && rec.h ? `<div class="hintbox"><b>Hint the student saw:</b> ${p.hint}</div>` : ""}</div></div>`;
@@ -4761,9 +5221,9 @@ function openAtt(r, unit, lesson, opener){
   m.dataset.opener = opener || ""; S.attOpen = true;
   m.innerHTML = `<div class="attcard" role="dialog" aria-modal="true" aria-label="Answers and attempts for ${esc(r.id)}">
     <div class="atthead"><div><h3>${esc(r.id)}${r.test ? " (test student)" : ""} · ${S.mon ? esc(r.tname) + " · " : ""}Block ${esc(r.period)}</h3><p class="attsub">Lesson ${esc(lesson.id)}: ${esc(lesson.title)}</p>
-      <p class="attsum">${s ? `${s.done}/${s.n} finished${s.acc !== null ? ` · ${s.acc}% accuracy` : ""}` : ""}${hints ? ` · 💡 ${hints} hint${hints === 1 ? "" : "s"}` : ""}${s && s.late ? ` · ${s.late} finished late` : ""}</p></div>
+      <p class="attsum">${s ? `${s.done}/${s.n} finished${s.acc !== null ? ` · ${s.acc}% accuracy` : ""}` : ""}${hints ? ` · 💡 ${hints} hint${hints === 1 ? "" : "s"}` : ""}${s && s.lateInfo && s.lateInfo.length ? ` · ${s.lateInfo.length} finished late (the latest ${lateAgo(Math.max(...s.lateInfo.map(x => x.ms)))} after the due date)` : ""}</p></div>
       <button class="pill unit" id="attclose">Close</button></div>
-    <div class="attall">${(hc => ps.map(p => attCard(p, prog[p.id], unit, lesson, hc[p.id] || 0)).join(""))(hintCosts(ps, prog))}</div>
+    <div class="attall">${(hc => ps.map(p => attCard(p, prog[p.id], unit, lesson, hc[p.id] || 0)).join(""))(hintCosts(ps.filter(p => !(prog[p.id] && prog[p.id].d && pastWindow(unit, lesson.id, prog[p.id]))), prog))}</div>
     <p class="muted small attfoot">Wrong answers are shown in the order they were checked. A wrong answer that was checked twice is saved once. Using the hint is not an attempt. The correct answer is shown in green.</p></div>`;
   m.hidden = false; document.body.classList.add("noscroll");
   const c = document.getElementById("attclose"); c.onclick = closeAtt; c.focus();
@@ -4871,7 +5331,7 @@ async function loadClassData(unit){
       take(old); take(TR.data && TR.data[dk(a)]);
     }
     DUE_TID = st.t;                                                              // this student's own teacher decides which deadline applies
-    const live = !!saved && Object.keys(saved).some(k => k.startsWith(unit + "-") && !isChallengeKey(k));
+    const live = !!saved && Object.keys(saved).some(k => k.startsWith(unit + "-") && !isChallengeKey(k) && !isExtraKey(k));
     const known = !st.test && !!TR.data && TR.state === "ok";                // the backup has answered for the whole class
     const prog = live ? saved : (S.sample && !st.test ? sampleProgress(S.mon ? st.t + ":" + st.id : st.id, st.level, unit) : {});   // the test student never gets made-up work   // made-up work only in sample mode
     const per = {};
@@ -4880,14 +5340,16 @@ async function loadClassData(unit){
       // With no backup, no saved work on this device means "unknown" (a dash). Once the backup has answered, no work in it means "not started" (0 of n).
       per[l.id] = (!n || (!live && !known && (!S.sample || st.test))) ? null : lessonStatsFromProgress(l, unit, st.level, prog);
     });
-    const started = Object.values(per).some(x => x && x.done > 0);                // a student who has finished nothing yet has no grade yet (the Not started card counts them)
+    const started = Object.values(per).some(x => x && x.finished > 0);                // a student who has finished nothing yet has no grade yet (the Not started card counts them)
     const partGrade = ids => { if(!started) return null; const v = ids.map(i => per[i]).filter(Boolean).map(x => x.score); return v.length ? mean(v) : null; };
     const p1 = partGrade(parts.p1), p2 = partGrade(parts.p2);
     const halves = [p1, p2].filter(v => v !== null);
+    const accN = Object.values(per).reduce((s, x) => s + (x ? x.done : 0), 0), accS = Object.values(per).reduce((s, x) => s + (x ? x.ptsSum : 0), 0);
+    const accAvg = started && accN ? rnd(accS / accN) : null;                      // the student's overall accuracy: the average score of every problem that counts
     const stdS = standardStats(unit, st.level, prog);
     const chSrc = saved && Object.keys(saved).some(isChallengeKey) ? saved : (S.sample && !st.test ? sampleChallenge(S.mon ? st.t + ":" + st.id : st.id, unit, st.level) : null);
     rows.push({...st, key: st.t + ":" + st.id, tname: ((TEACHERS.find(t => t.id === st.t)) || {}).name || "", period: st.id[0], live, per, std: stdS, mastery: masteryAvg(stdS, unit), misc: misconceptionHits(unit, st.level, prog), ch: challengeStats(unit, st.level, chSrc), prog,
-               p1: rnd(p1), p2: rnd(p2), unit: rnd(halves.length ? mean(halves) : null)});
+               p1: rnd(p1), p2: rnd(p2), unit: rnd(halves.length ? mean(halves) : null), accAvg});
     DUE_TID = null;
   }
   rows.sort((a,b) => (S.mon ? a.t.localeCompare(b.t) : 0) || rosterCmp(a, b));
@@ -4977,7 +5439,7 @@ function unitOverview(rows, unit){
   const comps = [], accs = [], nsRows = []; let notStarted = 0, workedN = 0;
   rows.forEach(r => {
     const ps = ls.map(l => r.per[l.id]).filter(Boolean);
-    const n = ps.reduce((s, x) => s + x.n, 0), d = ps.reduce((s, x) => s + x.done, 0);
+    const n = ps.reduce((s, x) => s + x.n, 0), d = ps.reduce((s, x) => s + x.finished, 0);
     if(!n) return;
     comps.push(d / n * 100); if(d === 0){ notStarted++; nsRows.push(r); } else workedN++;
     const w = ps.filter(x => x.acc !== null), dw = w.reduce((s, x) => s + x.done, 0);
@@ -5300,7 +5762,7 @@ async function renderTeacher(){
       const cls = s.done === s.n ? "done" : s.done > 0 ? "prog" : "todo", byComp = r.level !== "honors";
       const canOpen = lv && attLessonProblems(lv, unit, r.level).some(p => { const q = r.prog && r.prog[p.id]; return q && (q.d || (q.w && q.w.length) || q.h); });
       const pill = `${s.done}/${s.n} · ${compOf(s)}%`;
-      return `<tr>${blk}${idCell(r)}<td class="${byComp ? "basis" : ""}">${canOpen ? `<button type="button" class="cell ${cls} attbtn" data-att="${esc(r.key)}" title="See ${esc(r.id)}’s answers and every attempt">${pill}</button>` : `<span class="cell ${cls}">${pill}</span>`}${s.late ? `<span class="latecount" title="${s.late} finished after the due date">${s.late} late</span>` : ""}</td><td class="${byComp ? "" : "basis"}">${fmt(s.acc)}</td><td>${bulbs(s.hints)}</td></tr>`;
+      return `<tr>${blk}${idCell(r)}<td class="${byComp ? "basis" : ""}">${canOpen ? `<button type="button" class="cell ${cls} attbtn" data-att="${esc(r.key)}" title="See ${esc(r.id)}’s answers and every attempt">${pill}</button>` : `<span class="cell ${cls}">${pill}</span>`}${s.late ? `<span class="latecount" title="${esc(lateTip(s))}">${s.late} late</span>` : ""}</td><td class="${byComp ? "" : "basis"}">${fmt(s.acc)}</td><td>${bulbs(s.hints)}</td></tr>`;
     };
     const testRows = isAll ? all.filter(r => r.test) : [];      // shown last, set apart, and never exported or averaged
     const body = shown.map(rowHtml).join("") + (testRows.length ? `<tr class="testsep"><td colspan="5">Test student · not counted in any class numbers</td></tr>` + testRows.map(rowHtml).join("") : "");
@@ -5323,18 +5785,18 @@ async function renderTeacher(){
     const lessonScore = (r, l) => r.per[l.id] ? r.per[l.id].score : null;
     title = isAll ? `All blocks · Unit ${unit} grade` : `Block ${esc(S.tBlock)} · Unit ${unit} grade`;
     chips = LEVELS.map((L, i) => `<span class="lvl ${L.key}">${lvIcon(L.key)}${L.label} <b>${levelCounts(shown)[i]}</b></span>`).join("") + (noLevelCount(shown) ? `<span class="lvl none" title="These students have not finished a problem that counts toward a standard yet">No level yet <b>${noLevelCount(shown)}</b></span>` : "");
-    const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th>${lessons.map(l => `<th>L${esc(l.id)}</th>`).join("")}<th>Part 1</th><th>Part 2</th><th>Unit</th><th title="The average of the student's standard levels, 1 to 5">Mastery</th>`;
-    const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}${idCell(r)}${lessons.map(l => { const s = r.per[l.id]; return `<td>${fmt(s ? s.score : null)}${s && s.late ? `<span class="latemark" title="${s.late} finished after the due date" aria-label="${s.late} finished late">●</span>` : ""}</td>`; }).join("")}` +
-      `<td><b>${fmt(r.p1)}</b></td><td><b>${fmt(r.p2)}</b></td><td class="ucell"><b>${fmt(r.unit)}</b></td>${masteryCell(r.mastery, r.level)}</tr>`).join("");
-    const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${lessons.map(l => `<td>${fmt(avg(r => lessonScore(r, l)))}</td>`).join("")}<td>${fmt(avg(r => r.p1))}</td><td>${fmt(avg(r => r.p2))}</td><td>${fmt(avg(r => r.unit))}</td>${(m => m.length ? `<td class="stdcell mscore ${masteryKey(Math.round(mean(m) * 10) / 10)}"><b>${(Math.round(mean(m) * 10) / 10).toFixed(1)}</b></td>` : `<td>—</td>`)(shown.map(r => r.mastery).filter(v => v !== null))}</tr></tfoot>`;
+    const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th>${lessons.map(l => `<th>L${esc(l.id)}</th>`).join("")}<th>Part 1</th><th>Part 2</th><th>Unit</th><th title="The average score of every problem that counts toward the grade (100% minus 5% for each wrong answer, 5% if it was late, and 5% for a hint after the free one)">Accuracy</th><th title="The average of the student's standard levels, 1 to 5">Mastery</th>`;
+    const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}${idCell(r)}${lessons.map(l => { const s = r.per[l.id]; const tip = s && s.lateInfo && s.lateInfo.length ? ` title="${esc(lateTip(s))}"` : ""; return `<td${tip}>${fmt(s ? s.score : null)}${s && s.late ? `<span class="latemark"${tip} aria-label="${s.late} finished late">●</span>` : ""}${s && s.closed ? `<span class="nocredit"${tip} aria-label="${s.closed} finished with no credit">✕</span>` : ""}</td>`; }).join("")}` +
+      `<td><b>${fmt(r.p1)}</b></td><td><b>${fmt(r.p2)}</b></td><td class="ucell"><b>${fmt(r.unit)}</b></td><td>${fmt(r.accAvg)}</td>${masteryCell(r.mastery, r.level)}</tr>`).join("");
+    const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${lessons.map(l => `<td>${fmt(avg(r => lessonScore(r, l)))}</td>`).join("")}<td>${fmt(avg(r => r.p1))}</td><td>${fmt(avg(r => r.p2))}</td><td>${fmt(avg(r => r.unit))}</td><td>${fmt(avg(r => r.accAvg))}</td>${(m => m.length ? `<td class="stdcell mscore ${masteryKey(Math.round(mean(m) * 10) / 10)}"><b>${(Math.round(mean(m) * 10) / 10).toFixed(1)}</b></td>` : `<td>—</td>`)(shown.map(r => r.mastery).filter(v => v !== null))}</tr></tfoot>`;
     const lw = (42 / lessons.length).toFixed(2);
-    table = `<table class="ttable fit unitgrid">${cgroup(isAll ? [7, 9, ...lessons.map(() => (41 / lessons.length).toFixed(2)), 10, 10, 12, 11] : [11, ...lessons.map(() => (44 / lessons.length).toFixed(2)), 10, 10, 13, 12])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
-    grid = [["Block","HW ID",...lessons.map(l => `Lesson ${l.id} %`),"Part 1 %","Part 2 %","Unit %","Mastery level","Mastery score"],
+    table = `<table class="ttable fit unitgrid">${cgroup(isAll ? [6, 8, ...lessons.map(() => (36 / lessons.length).toFixed(2)), 9, 9, 10, 10, 12] : [10, ...lessons.map(() => (38 / lessons.length).toFixed(2)), 9, 9, 12, 10, 12])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+    grid = [["Block","HW ID",...lessons.map(l => `Lesson ${l.id} %`),"Part 1 %","Part 2 %","Unit %","Accuracy average %","Mastery level","Mastery score"],
       ...shown.map(r => [r.period, r.id, ...lessons.map(l => { const v = lessonScore(r, l); return v === null ? "" : v; }),
-        r.p1 === null ? "" : r.p1, r.p2 === null ? "" : r.p2, r.unit === null ? "" : r.unit, r.mastery === null ? "" : masteryName(r.mastery), r.mastery === null ? "" : r.mastery])];
+        r.p1 === null ? "" : r.p1, r.p2 === null ? "" : r.p2, r.unit === null ? "" : r.unit, r.accAvg === null ? "" : r.accAvg, r.mastery === null ? "" : masteryName(r.mastery), r.mastery === null ? "" : r.mastery])];
     fname = `math3-unit${unit}-grades-${bTag}.csv`;
-    extra = `<p class="tnote2">A red <span class="latemark">●</span> beside a lesson score means some of that lesson was finished after its due date.</p>
-      <p class="tnote2">Grades follow the grading basis: standard classes are graded on completion, honors on accuracy. The <b>Mastery</b> column and the level counts above use only the work a student has <b>finished</b>, so an unfinished lesson never lowers a mastery level.</p>`;
+    extra = `<p class="tnote2">A red <span class="latemark">●</span> beside a lesson score means some of that lesson was finished after its due date, so those problems earned ${LATE_PENALTY}% less. A gray <span class="nocredit">✕</span> means some was finished more than ${LATE_WINDOW_DAYS} days after the due date: it still shows as finished, but it does not count toward the unit grade.</p>
+      <p class="tnote2">Grades follow the grading basis. <b>Standard</b> classes are graded on completion: a finished problem counts as one whole problem, minus ${LATE_PENALTY}% if it was late, and minus ${HINT_COST}% if it used a hint after the free one in its lesson. <b>Honors</b> classes are graded on accuracy. The <b>Accuracy</b> column is each student's overall average: the score of every problem that counts (100% minus ${PENALTY}% for each wrong answer, ${LATE_PENALTY}% if late, and ${HINT_COST}% for an extra hint), for standard and honors alike. The <b>Mastery</b> column and the level counts above use only the work a student has <b>finished</b>, so an unfinished lesson never lowers a mastery level.</p>`;
     if(isAll) extra += `<h2 class="vtitle" style="margin-top:22px">By block</h2>
       <div class="tscroll"><table class="ttable fit"><thead><tr><th>Block</th><th>Students</th><th>Average unit grade</th>${LEVELS.map(L => `<th>${lvIcon(L.key)}${L.label}</th>`).join("")}<th>No level yet</th></tr></thead><tbody>${classGroups(realAll).map(g => {
         const rs = g.rows, grades = rs.filter(r => r.unit !== null).map(r => r.unit);
@@ -5428,10 +5890,17 @@ async function renderTeacher(){
   };
 }
 
+function windowNote(l){                         // what lateness means for this part (shown at the top of the lesson once the deadline has passed)
+  const pt = partFor(S.unit, l.id); if(!pt) return "";
+  const now = Date.now(), c = new Date(closeTime(pt)), when = c.toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}) + " at " + c.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"});
+  if(now > closeTime(pt)) return `<div class="banner late">🔒 The ${LATE_WINDOW_DAYS}-day window for this part closed ${when}. You can still work on these problems, but new work will not count toward your unit grade.</div>`;
+  if(now > pt.due.getTime()) return `<div class="banner late">⏰ This part was due ${dueLabel(pt)}. Work you finish now earns ${LATE_PENALTY}% less. You can still earn credit until ${when}. After that, new work will not count toward your unit grade.</div>`;
+  return "";
+}
 function banner(l){
   const s = summary(l);
-  document.getElementById("banner").innerHTML = s.n && s.done===s.n
-    ? `<div class="banner">🎉 ${String(l.id).startsWith("C") ? "Challenge topic" : "Lesson"} complete! You finished ${s.n} problems with ${s.acc}% accuracy.</div>` : "";
+  document.getElementById("banner").innerHTML = windowNote(l) + (s.n && s.done===s.n
+    ? `<div class="banner">🎉 ${String(l.id).startsWith("C") ? "Challenge topic" : "Lesson"} complete! You finished ${s.n} problems${s.acc === null ? "" : ` with ${s.acc}% accuracy`}.</div>` : "");
 }
 
 render();
