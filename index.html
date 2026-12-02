@@ -2363,10 +2363,13 @@ CONTENT[6] = [
        {t:`b. What is the measure of <span class="arcn">AB</span>, the arc from <i>A</i> to <i>B</i> that does not pass through <i>C</i>?`, b:true, o:[`56°`, `28°`, `112°`, `304°`], a:0, ans:56}],
      hint:`Try finding m∠<i>ACB</i> using the Inscribed Angle Theorem: it is half of the central angle ∠<i>AOB</i> that cuts off the same arc. Try finding the measure of <span class="arcn">AB</span> using the Central Angle property: a central angle has the same measure as its arc.`},
 
-    {std:[S_GPE1], n:"13", type:"mc",
-     q:`Write an equation of a circle that is centered at ${u6c(1,-4)} with a radius of 10.`,
-     c:[u6e(1,-4,100), u6e(1,-4,10), u6e(-1,4,100), u6e(-1,4,10)], a:0,
-     hint:`Try writing the equation with the circle formula (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>. The center ${u6c(1,-4)} gives <i>h</i> = 1 and <i>k</i> = −4, so use the opposite signs inside the parentheses, and the number on the right is the radius squared.`}
+    {std:[S_GPE1], n:"13", type:"dd", free:true, wide:true,
+     q:`Write an equation of a circle that is centered at ${u6c(1,-4)} with a radius of 10. Fill in the blanks in (<i>x</i> ___)<sup>2</sup> + (<i>y</i> ___)<sup>2</sup> = ___ with each number and its sign.`,
+     freeTip:`Type the sign and the number, for example −3 or +5. For the right side of the equation, type just the number.`,
+     parts:[{t:`a. In the <i>x</i> part, (<i>x</i> ___)<sup>2</sup>, the blank is`, b:true, o:[`−1`, `+1`, `−4`, `+4`], a:0, ans:-1, unit:""},
+       {t:`b. In the <i>y</i> part, (<i>y</i> ___)<sup>2</sup>, the blank is`, b:true, o:[`+4`, `−4`, `+1`, `−1`], a:0, ans:4, unit:""},
+       {t:`c. The number on the right side of the equals sign is`, b:true, o:[`100`, `10`, `20`, `1`], a:0, ans:100, unit:""}],
+     hint:`Try writing the equation with the circle formula (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>. The center ${u6c(1,-4)} gives <i>h</i> = 1 and <i>k</i> = −4, so use the opposite sign of each center number inside the parentheses. The number on the right side is the radius squared.`}
   ]}
 ];
 
@@ -4049,7 +4052,7 @@ const freeWrongN = r => (r && r.w ? r.w.filter(x => typeof x === "string" && x.s
 const freeStage = (p, r) => !!p.free && !(r && r.d) && freeWrongN(r) < FREE_TRIES;          // still typing
 const freeSolved = (p, r) => !!p.free && !!(r && r.d) && freeWrongN(r) < FREE_TRIES;        // finished by typing
 const freeAns = p => p.fx ? [p.fx.ans] : p.type === "dd" ? p.parts.map(x => x.ans) : [p.free.ans];
-const parseDeg = s => { const m = String(s == null ? "" : s).replace(/−/g, "-").replace(/,/g, ".").match(/^\s*(-?\d{1,5}(?:\.\d{1,3})?)\s*(?:°|degrees?|deg)?\s*$/i); return m ? +m[1] : NaN; };
+const parseDeg = s => { const m = String(s == null ? "" : s).replace(/−/g, "-").replace(/,/g, ".").match(/^\s*([+-]?\d{1,5}(?:\.\d{1,3})?)\s*(?:°|degrees?|deg)?\s*$/i); return m ? +m[1] : NaN; };
 const freeReady = p => { const tx = freeText[p.id] || [], d = draft[p.id] || []; return p.type === "dd" ? p.parts.every((pt, j) => pt.ans === undefined ? d[j] > -1 : !isNaN(parseDeg(tx[j]))) : tx.every(v => !isNaN(parseDeg(v))); };
 function freeHtml(p, r, done){
   const ans = freeAns(p), lw = lastWrong[p.id] || [];
