@@ -1350,7 +1350,7 @@ body[data-view="unit"] .due.hasnote .dnote{display:block !important}
 .cg-note{margin:6px 0 0;font-size:.82rem;line-height:1.35;color:var(--muted);text-align:center}
 
 .ovfig{margin:12px 0;text-align:center}.ovcap{font-size:.88rem;color:var(--muted);margin:2px 0 0;text-align:center}.u6pair.ovfig{justify-content:center;gap:10px 14px}.u6pair.ovfig figure{max-width:none;flex:1 1 170px}.u6pair.ovfig figcaption{font-weight:500;font-size:.8rem;color:var(--muted)}
-.pikey{font:700 1.15rem/1 "Times New Roman",Georgia,serif;min-width:44px;min-height:40px;padding:4px 14px;margin-right:6px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}.pikey:hover,.pikey:focus-visible{background:#d8c8fb}.pitip{display:flex;align-items:center;flex-wrap:wrap}
+.pikey{font:700 1.15rem/1 "Times New Roman",Georgia,serif;min-width:44px;min-height:40px;padding:4px 14px;margin-right:6px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}.pikey:hover,.pikey:focus-visible{background:#d8c8fb}.pitip{display:flex;align-items:center;flex-wrap:wrap}.pikey1{margin:0 0 0 8px;flex:none}.pigap{visibility:hidden;border-color:transparent}
 /* Lesson 5: clickable points and segments on a picture, and the standard-only reminder */
 .pk{cursor:pointer;outline:none}.pk-hit{fill:transparent;stroke:transparent}.pk-hitl{stroke:transparent;stroke-width:22px;stroke-linecap:round}
 .pk-dot{fill:var(--bg);stroke:#7c3aed;stroke-width:2.6}.pk:hover .pk-dot,.pk:focus .pk-dot{fill:#d8c8fb}
@@ -1685,6 +1685,15 @@ body[data-view="unit"] .due.hasnote .dnote{display:block !important}
 .qside{overflow:auto}
 .qside .qsv .pill.unit{padding:5px 10px;font-size:.85rem;min-height:0;height:auto;border-radius:999px}
 .qside #mclose,.qside #qrev{font-size:.8rem;height:32px;line-height:1;padding:0 10px;margin:0;transform:none}
+
+.tmcell{white-space:nowrap}.tmcell b{font-weight:800}
+.tmper{display:block;font-size:.72rem;color:var(--muted,#6b6f7a)}
+.tmcell.fast{background:#fff1c9}.tmflag{font-size:.72rem;font-weight:800;color:#8a4b00}
+
+/* Desmos buttons: strong green with white text so they are easy to read */
+.pill.eocdes,.pill.go.eocdes{background:#1f7a3a;border-color:#0f4d22;color:#fff;font-weight:700;font-size:1rem}
+.pill.eocdes:hover{background:#176130;color:#fff}
+.wbbtn:disabled{opacity:.6;cursor:not-allowed}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -2727,7 +2736,7 @@ CONTENT[6] = [
      freeTip:`Type an answer for each part that asks for one. The units are already shown. Use the π button for parts with π.`,
      parts:[{t:`a. What is the area of Jada's paper?`, b:true, o:[`20 square inches`,`9 square inches`,`18 square inches`,`40 square inches`], a:0, ans:20, unit:" square inches"},
        {t:`b. What is the measure of the central angle of Han's sector?`, b:true, o:[`72°`,`36°`,`144°`,`2°`], a:0, ans:72, unit:"°"},
-       {t:`c. What is the area of Han's sector?`, b:true, o:[`5π square inches`,`10π square inches`,`25π square inches`,`2π square inches`], a:0, ans:5, pi:true, unit:" square inches"},
+       {t:`c. What is the area of Han's sector?`, b:true, o:[`5π square inches`,`10π square inches`,`25π square inches`,`2π square inches`], a:0, ans:5, pi:true, dec:true, unit:" square inches"},
        {t:`d. Whose paper is larger?`, b:true, o:[`Jada's paper`,`Han's paper`,`They are the same size`], a:0}],
      hint:`For part b, try finding the central angle by setting (angle ÷ 360) × 2π<i>r</i> equal to the arc length 2π, with <i>r</i> = 5. For part c, try using (angle ÷ 360) × π<i>r</i><sup>2</sup>. For part d, try comparing 20 with 5π, which is about 15.7.`},
 
@@ -2747,9 +2756,9 @@ CONTENT[6] = [
     {std:[S_GC5], n:"7", type:"dd", free:true, wide:true,
      q:`A circle has radius 6 units. For each arc length, find the area of a sector of this circle that has that arc length.`,
      sup:`The sector is the same fraction of the circle as the arc is of the circumference. The circumference is 2π(6) = 12π, and the whole circle has area 36π.`,
-     freeTip:`Type an answer for parts a, b, and c. The units are already shown.`,
-     parts:[{t:`a. The arc length is 4π units. The sector area is`, b:true, o:[`12π square units`,`24π square units`,`4π square units`,`36π square units`], a:0, ans:12, pi:true, unit:" square units"},
-       {t:`b. The arc length is 5π units. The sector area is`, b:true, o:[`15π square units`,`30π square units`,`5π square units`,`36π square units`], a:0, ans:15, pi:true, unit:" square units"},
+     freeTip:`Type an answer for parts a, b, and c. For a and b you can type π (like 12π) or a decimal rounded to the nearest tenth. The units are already shown.`,
+     parts:[{t:`a. The arc length is 4π units. The sector area is`, b:true, o:[`12π square units`,`24π square units`,`4π square units`,`36π square units`], a:0, ans:12, pi:true, dec:true, unit:" square units"},
+       {t:`b. The arc length is 5π units. The sector area is`, b:true, o:[`15π square units`,`30π square units`,`5π square units`,`36π square units`], a:0, ans:15, pi:true, dec:true, unit:" square units"},
        {t:`c. The arc length is 10 units. The sector area is`, b:true, o:[`30 square units`,`60 square units`,`10 square units`,`15 square units`], a:0, ans:30, unit:" square units"},
        {t:`d. The arc length is <i>ℓ</i> units. The sector area is`, b:true, o:[`3<i>ℓ</i> square units`,`6<i>ℓ</i> square units`,`<i>ℓ</i>/3 square units`,`18<i>ℓ</i> square units`], a:0}],
      hint:`Try finding the fraction of the circle first: arc length ÷ circumference. For part a that is 4π ÷ 12π = 1/3. Then multiply by the area of the whole circle, 36π. You can also use this shortcut for the pattern in part d: sector area = ½ × radius × arc length.`},
@@ -2760,15 +2769,15 @@ CONTENT[6] = [
      sup:`Area of a sector = (angle ÷ 360) × π<i>r</i><sup>2</sup>. A dilation with scale factor <i>k</i> multiplies every length by <i>k</i>.`,
      freeTip:`Type your answer to parts b and c with π, like 2π/3. The units are already shown.`,
      parts:[{t:`a. What is the scale factor?`, b:true, o:[`1/2`,`2`,`1/4`,`4`], a:0},
-       {t:`b. What is the area of the 15-degree sector in circle A?`, b:true, o:[`2π/3 square units`,`π/6 square units`,`4π/3 square units`,`16π/3 square units`], a:0, ans:0.666667, pi:true, unit:" square units"},
-       {t:`c. What is the area of the 15-degree sector in circle B?`, b:true, o:[`π/6 square units`,`2π/3 square units`,`π/12 square units`,`π/3 square units`], a:0, ans:0.166667, pi:true, unit:" square units"},
+       {t:`b. What is the area of the 15-degree sector in circle A?`, b:true, o:[`2π/3 square units`,`π/6 square units`,`4π/3 square units`,`16π/3 square units`], a:0, ans:2/3, pi:true, unit:" square units"},
+       {t:`c. What is the area of the 15-degree sector in circle B?`, b:true, o:[`π/6 square units`,`2π/3 square units`,`π/12 square units`,`π/3 square units`], a:0, ans:1/6, pi:true, unit:" square units"},
        {t:`d. What is the ratio of the areas of the sectors (circle B to circle A)?`, b:true, o:[`1/4`,`1/2`,`2`,`4`], a:0},
        {t:`e. How does the ratio of the areas of the sectors compare to the scale factor?`, b:true, o:[`The ratio of the areas is the square of the scale factor.`,`The ratio of the areas is the same as the scale factor.`,`The ratio of the areas is twice the scale factor.`,`There is no relationship.`], a:0}],
      hint:`Try finding the scale factor by comparing the radii of the circles, 2 and 4. For parts b and c, try using (15 ÷ 360) × π<i>r</i><sup>2</sup>, where 15 ÷ 360 is 1/24. For part d, try dividing your answer to part c by your answer to part b.`},
 
     {std:[S_GC2], n:"15", type:"dd", free:true, wide:true, side:true,
      q:`Solve for <i>a</i>, <i>b</i>, and <i>c</i>. Segment <i>CB</i> is a diameter, and the line through <i>B</i> and <i>E</i> is tangent to the circle at <i>B</i>.`,
-     html:"<svg class=\"ngraph static cgfig\" viewBox=\"0 0 330 300\" role=\"img\" aria-label=\"A circle with center A. A tangent line touches the circle at point B at the bottom and extends to point E on the right. Segment C B is a diameter. Chords B D, B F, C D, and D F are drawn. The angle between the tangent line, on the left, and chord B D is 116 degrees. Angle b is at C, angle c is at B between B C and B D, and angle a is at F.\"><line x1=\"12\" y1=\"230\" x2=\"318\" y2=\"230\" class=\"cg-l\"/><circle cx=\"150\" cy=\"130\" r=\"100\" class=\"cg-circle\"/><line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"230\" class=\"cg-l\"/><line x1=\"150\" y1=\"230\" x2=\"228.8\" y2=\"68.4\" class=\"cg-l\"/><line x1=\"150\" y1=\"230\" x2=\"249.6\" y2=\"121.3\" class=\"cg-l\"/><line x1=\"150\" y1=\"30\" x2=\"228.8\" y2=\"68.4\" class=\"cg-l\"/><line x1=\"228.8\" y1=\"68.4\" x2=\"249.6\" y2=\"121.3\" class=\"cg-l\"/><circle cx=\"150\" cy=\"130\" r=\"3.2\" class=\"cg-dot\"/><circle cx=\"150\" cy=\"230\" r=\"3.2\" class=\"cg-dot\"/><circle cx=\"300\" cy=\"230\" r=\"3\" class=\"cg-dot\"/><text x=\"138\" y=\"135\" class=\"cg-t\" text-anchor=\"middle\">A</text><text x=\"150\" y=\"21\" class=\"cg-t\" text-anchor=\"middle\">C</text><text x=\"242.8\" y=\"67.4\" class=\"cg-t\" text-anchor=\"middle\">D</text><text x=\"263.6\" y=\"132.3\" class=\"cg-t\" text-anchor=\"middle\">F</text><text x=\"150\" y=\"251\" class=\"cg-t\" text-anchor=\"middle\">B</text><text x=\"300\" y=\"251\" class=\"cg-t\" text-anchor=\"middle\">E</text><text x=\"88\" y=\"213\" class=\"cg-t n\" text-anchor=\"middle\">116°</text><path d=\"M164.9 199.4 A34 34 0 0 0 116 230\" class=\"cg-arc\" fill=\"none\"/><text x=\"158\" y=\"191\" class=\"cg-t n\" text-anchor=\"middle\">c</text><text x=\"164\" y=\"63\" class=\"cg-t n\" text-anchor=\"middle\">b</text><text x=\"231.6\" y=\"112.3\" class=\"cg-t n\" text-anchor=\"middle\">a</text></svg>",
+     html:"<svg class=\"ngraph static cgfig\" viewBox=\"0 0 330 300\" role=\"img\" aria-label=\"A circle with center A. A tangent line touches the circle at point B at the bottom and extends to point E on the right. Segment C B is a diameter. Chords B D, B F, C D, and D F are drawn. The angle between the tangent line, on the left, and chord B D is 116 degrees. Each angle is marked with an arc: angle b is the arc at C between C B and C D, angle c is the arc at B between B C and B D, and angle a is the arc at F between F D and F B. The 116 degree arc at B goes from the tangent line on the left to chord B D.\"><line x1=\"12\" y1=\"230\" x2=\"318\" y2=\"230\" class=\"cg-l\"/><circle cx=\"150\" cy=\"130\" r=\"100\" class=\"cg-circle\"/><line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"230\" class=\"cg-l\"/><line x1=\"150\" y1=\"230\" x2=\"228.8\" y2=\"68.4\" class=\"cg-l\"/><line x1=\"150\" y1=\"230\" x2=\"249.6\" y2=\"121.3\" class=\"cg-l\"/><line x1=\"150\" y1=\"30\" x2=\"228.8\" y2=\"68.4\" class=\"cg-l\"/><line x1=\"228.8\" y1=\"68.4\" x2=\"249.6\" y2=\"121.3\" class=\"cg-l\"/><circle cx=\"150\" cy=\"130\" r=\"3.2\" class=\"cg-dot\"/><circle cx=\"150\" cy=\"230\" r=\"3.2\" class=\"cg-dot\"/><circle cx=\"300\" cy=\"230\" r=\"3\" class=\"cg-dot\"/><text x=\"138\" y=\"135\" class=\"cg-t\" text-anchor=\"middle\">A</text><text x=\"150\" y=\"21\" class=\"cg-t\" text-anchor=\"middle\">C</text><text x=\"242.8\" y=\"67.4\" class=\"cg-t\" text-anchor=\"middle\">D</text><text x=\"263.6\" y=\"132.3\" class=\"cg-t\" text-anchor=\"middle\">F</text><text x=\"150\" y=\"251\" class=\"cg-t\" text-anchor=\"middle\">B</text><text x=\"300\" y=\"251\" class=\"cg-t\" text-anchor=\"middle\">E</text><path d=\"M178.9 170.7 A66 66 0 0 0 84 230\" class=\"cg-arc\" fill=\"none\"/><text x=\"108.4\" y=\"211\" class=\"cg-t n\" text-anchor=\"middle\">116°</text><path d=\"M163.2 203 A30 30 0 0 0 150 200\" class=\"cg-arc\" fill=\"none\"/><text x=\"157.6\" y=\"191.7\" class=\"cg-t n\" text-anchor=\"middle\">c</text><path d=\"M150 62 A32 32 0 0 0 178.8 44\" class=\"cg-arc\" fill=\"none\"/><text x=\"174.4\" y=\"74\" class=\"cg-t n\" text-anchor=\"middle\">b</text><path d=\"M239.4 95.2 A28 28 0 0 0 230.7 141.9\" class=\"cg-arc\" fill=\"none\"/><text x=\"212.3\" y=\"119.4\" class=\"cg-t n\" text-anchor=\"middle\">a</text></svg>",
      sup:`A tangent line is perpendicular to the radius at the point of tangency. An angle that is inscribed in a semicircle is a right angle. The angle between a tangent and a chord is half of the arc it cuts off.`,
      freeTip:`Type the measure of each angle. The units are already shown.`,
      parts:[{t:`a. <i>a</i> =`, b:true, o:[`116°`,`64°`,`26°`,`128°`], a:0, ans:116, unit:"°"},
@@ -2847,9 +2856,9 @@ CONTENT[6] = [
 
     {std:[S_TF1], n:"8", type:"match",
      q:`Match each arc length <i>ℓ</i> and radius <i>r</i> with the measure of the central angle of the arc in radians.`,
-     instr:`Drag each measure onto its arc length and radius, or tap a measure and then tap the arc length and radius.`,
-     rows:[{t:`a. <i>r</i> = 2, <i>ℓ</i> = π/2`,a:3},{t:`b. <i>r</i> = 3, <i>ℓ</i> = 2`,a:1},{t:`c. <i>r</i> = 3.5, <i>ℓ</i> = 2.8`,a:4},{t:`d. <i>r</i> = 4, <i>ℓ</i> = 3`,a:2},{t:`e. <i>r</i> = 5, <i>ℓ</i> = π`,a:0},{t:`f. <i>r</i> = 6, <i>ℓ</i> = π`,a:5}],
-     chips:[`π/5 radians`,`2/3 radians`,`0.75 radians`,`π/4 radians`,`0.8 radians`,`π/6 radians`],
+     instr:`Drag each measure onto its arc length and radius, or tap a measure and then tap the arc length and radius. Two of the rows have the same answer.`,
+     rows:[{t:`a. <i>r</i> = 2, <i>ℓ</i> = π/2`,a:3},{t:`b. <i>r</i> = 3, <i>ℓ</i> = 2`,a:1},{t:`c. <i>r</i> = 3.5, <i>ℓ</i> = 2.8`,a:4},{t:`d. <i>r</i> = 4, <i>ℓ</i> = 3`,a:2},{t:`e. <i>r</i> = 5, <i>ℓ</i> = π`,a:0},{t:`f. <i>r</i> = 6, <i>ℓ</i> = 4`,a:5}],
+     chips:[`π/5 radians`,`2/3 radians`,`0.75 radians`,`π/4 radians`,`0.8 radians`,`2/3 radians`],
      hint:`Try finding each angle using the radian formula: angle (in radians) = arc length ÷ radius. For row a that is (π/2) ÷ 2 = π/4. Do the same division for each row.`},
 
     {std:[S_GC5, S_TF1], n:"9H", type:"dd", honors:true, free:true, side:true, wide:true,
@@ -2887,10 +2896,10 @@ CONTENT[6] = [
      hint:`For part a, try using angle (in radians) = arc length ÷ radius, which is 2π ÷ 12. For part b, subtract: angle <i>BOC</i> is angle <i>AOC</i> minus angle <i>AOB</i>. For part c, try the sector formula, area = ½ × radius<sup>2</sup> × angle, with radius 12 and your answer to part b.`},
 
     {std:[S_TF1], n:"5", type:"dd", free:true, wide:true,
-     q:`Answer each question. Give each answer as a number.`,
+     q:`Answer each question.`,
      sup:`Arc length = radius × angle (in radians). The circumference of a circle is 2π<i>r</i>, so you can find the radius from the circumference.`,
-     freeTip:`Type a number for each part. The units are already shown.`,
-     parts:[{t:`a. Find the length of an arc with a central angle of 2π/3 radians and a radius of 6 units.`, b:true, o:[`4π units`,`2π units`,`12π units`,`π units`], a:0, ans:4, pi:true, unit:" units"},
+     freeTip:`Type each answer with π (like 4π) or as a decimal rounded to the nearest tenth. The units are already shown.`,
+     parts:[{t:`a. Find the length of an arc with a central angle of 2π/3 radians and a radius of 6 units.`, b:true, o:[`4π units`,`2π units`,`12π units`,`π units`], a:0, ans:4, pi:true, dec:true, unit:" units"},
        {t:`b. Find the length of an arc with a central angle of 5π/6 radians and a circumference of 12 units.`, b:true, o:[`5 units`,`10 units`,`2.5 units`,`12 units`], a:0, ans:5, unit:" units"}],
      hint:`For part a, try using Arc Length = radius × angle (in radians): 6 × 2π/3. For part b, try finding the arc as a fraction of the circumference: the angle 5π/6 is (5π/6) ÷ (2π) = 5/12 of a full turn, so the arc is 5/12 of 12.`},
 
@@ -2902,9 +2911,9 @@ CONTENT[6] = [
     {std:[S_GC5, S_TF1], n:"6", type:"dd", free:true, wide:true,
      q:`A circle has radius 10 units. For each angle measure, find the area of a sector of this circle with that central angle.`,
      sup:`Sector area = ½ × radius<sup>2</sup> × angle (in radians). With radius 10, that is ½ × 100 × angle = 50 × angle.`,
-     freeTip:`Type a number for each part. The units are already shown.`,
-     parts:[{t:`a. π/8 radians`, b:true, o:[`6.25π square units`,`12.5π square units`,`25π square units`,`50π square units`], a:0, ans:6.25, pi:true, unit:" square units"},
-       {t:`b. 3π/4 radians`, b:true, o:[`37.5π square units`,`75π square units`,`7.5π square units`,`25π square units`], a:0, ans:37.5, pi:true, unit:" square units"},
+     freeTip:`Type each answer with π (like 6.25π) or as a decimal rounded to the nearest tenth. The units are already shown.`,
+     parts:[{t:`a. π/8 radians`, b:true, o:[`6.25π square units`,`12.5π square units`,`25π square units`,`50π square units`], a:0, ans:6.25, pi:true, dec:true, unit:" square units"},
+       {t:`b. 3π/4 radians`, b:true, o:[`37.5π square units`,`75π square units`,`7.5π square units`,`25π square units`], a:0, ans:37.5, pi:true, dec:true, unit:" square units"},
        {t:`c. 1 radian`, b:true, o:[`50 square units`,`100 square units`,`10 square units`,`25 square units`], a:0, ans:50, unit:" square units"},
        {t:`d. 2 radians`, b:true, o:[`100 square units`,`50 square units`,`200 square units`,`20 square units`], a:0, ans:100, unit:" square units"}],
      hint:`Try using the sector area formula, area = ½ × radius<sup>2</sup> × angle, with the angle in radians. The radius squared is 100, so the area is 50 times the angle. For part a, 50 × π/8.`},
@@ -4608,7 +4617,7 @@ function renderEoc(){
       <div class="sidetop">${studentNav()}</div>
       ${stu ? `<div class="stdytitle"><b>Practice</b><span>${esc(S.study.title)}</span></div>` : `<div class="eoctitle"><img src="${EOC_IMG}" alt="EOC Review"></div>`}
       ${stu ? "" : `<div class="eocstats"><button class="pill sm stat ${EOCS.stat === "done" ? "on" : ""}" data-stat="done" aria-expanded="${EOCS.stat === "done"}">Completed ${ok}/50</button><button class="pill sm stat ${EOCS.stat === "acc" ? "on" : ""}" data-stat="acc" aria-expanded="${EOCS.stat === "acc"}">Accuracy ${sx.acc === null ? "--" : sx.acc + "%"}</button><button class="pill sm stat flagstat ${EOCS.stat === "flag" ? "on" : ""}" data-stat="flag" aria-expanded="${EOCS.stat === "flag"}">${FLAG_SVG} Flagged ${EOC.filter(x => eocFlagged(x.n)).length}</button></div>${statPanel}`}
-      <div class="eocside">${desmosBtn("go", "Open NC Desmos ↗")}${S.preview ? `<button class="pill sm" id="wbopen">Whiteboard</button>` : ""}${stu ? `<button class="pill sm" id="sback2">Back to What should I study?</button>` : `<button class="pill sm" data-guide="1">Desmos guide</button>`}</div>
+      <div class="eocside">${desmosBtn("go", "Open NC Desmos ↗")}${stu ? `<button class="pill sm" id="sback2">Back to What should I study?</button>` : `<button class="pill sm" data-guide="1">Desmos guide</button>`}</div>
       <p class="eocnote" style="text-align:center"><b>Always use the NC Desmos calculator.</b></p>
       ${nav}
       ${stu ? "" : `<button class="pill studybtn" id="studygo">Results<br><small>What should I study?</small></button>`}
@@ -4973,12 +4982,17 @@ const WBX = {
   }
 };
 function wbMissed(n){ try{ const p = progress[EOC_KEY(n)]; return !!(p && p.w && p.w.length); }catch(e){ return false; } }
-function wbBtn(n){ return WBN && WBN.includes(n) && wbMissed(n) ? `<button class="pill sm wbbtn" data-wbv="${n}">Watch my teacher's explanation</button>` : ""; }
+function wbWrongN(n){ try{ const p = progress[EOC_KEY(n)]; return p && p.w ? p.w.length : 0; }catch(e){ return 0; } }
+function wbBtn(n){
+  const shared = !!(WBN && WBN.includes(n));
+  if(shared && (S.preview || wbWrongN(n) >= 2)) return `<button class="pill sm wbbtn" data-wbv="${n}">Show teacher work</button>`;
+  return S.preview ? `<button class="pill sm wbbtn" disabled title="Your teacher work for this question is not shared with students yet. Turn on sharing from the teacher page.">Show teacher work (not shared yet)</button>` : "";
+}
 let WBT = null;
 function wbStart(){ const t = S.teacher && S.teacher.id; if(WBT !== t){ WBT = t; WBN = null; } if(WBN !== null || !S.student) return; WBN = []; WBX.list().then(l => { WBN = l; if(l.length && S.view === "eoc") renderEoc(); }).catch(() => { WBN = null; }); }
 async function wbView(n){
   const old = document.getElementById("eocink"); if(old) old.remove();
-  const d = document.createElement("div"); d.id = "eocink"; d.innerHTML = `<div class="inkbar"><b>Teacher's explanation: Question ${EOC_POS[n]}</b><button class="pill unit sm" id="inkx">Close</button></div><div class="inkscroll" id="inkscroll"><p class="muted" style="padding:20px">Loading...</p></div>`;
+  const d = document.createElement("div"); d.id = "eocink"; d.innerHTML = `<div class="inkbar"><b>Teacher's work: Question ${EOC_POS[n]}</b><button class="pill unit sm" id="inkx">Close</button></div><div class="inkscroll" id="inkscroll"><p class="muted" style="padding:20px">Loading...</p></div>`;
   document.body.appendChild(d); document.getElementById("inkx").onclick = () => d.remove();
   const box = document.getElementById("inkscroll");
   try{
@@ -5989,7 +6003,7 @@ const parsePi = s => {
   m = t.match(/^\(?(-?\d*\.?\d+)\/(\d*\.?\d+)\)?π$/); if(m){ return +m[2] ? +m[1] / +m[2] : NaN; }
   return NaN;
 };
-const partVal = (pt, v) => { if(!(pt && pt.pi)) return parseDeg(v); const c = parsePi(v); if(!isNaN(c)) return c; const n = parseDeg(v); return isNaN(n) ? NaN : String(n); };   // a plain number (no π) is kept as text so it is never counted right
+const partVal = (pt, v) => { if(!(pt && pt.pi)) return parseDeg(v); const c = parsePi(v); if(!isNaN(c)) return c; const n = parseDeg(v); if(isNaN(n)) return NaN; if(pt.dec && pt.ans !== undefined && Math.abs(n - pt.ans * Math.PI) <= Math.max(0.06, 0.005 * Math.abs(pt.ans * Math.PI))) return pt.ans; return String(n); };   // a plain number (no π) is kept as text so it is never counted right
 const piShow = c => { if(Number.isInteger(c)) return c === 1 ? "π" : c + "π"; for(let d = 2; d <= 36; d++){ const n = c * d; if(Math.abs(n - Math.round(n)) < 1e-9) return (Math.round(n) === 1 ? "" : Math.round(n)) + "π/" + d; } return c + "π"; };
 const freeReady = p => { const tx = freeText[p.id] || [], d = draft[p.id] || []; return p.type === "dd" ? p.parts.every((pt, j) => pt.ans === undefined ? d[j] > -1 : !isNaN(partVal(pt, tx[j]))) : tx.every(v => !isNaN(parseDeg(v))); };
 function freeHtml(p, r, done){
@@ -6000,7 +6014,7 @@ function freeHtml(p, r, done){
   const row = (i, label) => {
     const u0 = p.type === "dd" ? p.parts[i].unit : p.free.unit, unit = u0 === undefined ? "°" : u0;
     const cls = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "", val = done ? (p.type === "dd" && p.parts[i].pi ? piShow(ans[i]) : String(ans[i])) : tx[i], isPi = p.type === "dd" && p.parts[i].pi;
-    return `<div class="part freepart ${cls}">${label ? `<span class="plabel">${label}</span>` : ""}<div class="freerow"><input class="freein" type="text" inputmode="${isPi ? "text" : "decimal"}" autocomplete="off" autocapitalize="off" spellcheck="false" data-free="${i}" value="${esc(val)}" ${done ? "disabled" : ""} aria-label="${esc(String(label || "Your answer").replace(/<[^>]*>/g, ""))}${unit === "°" ? ", in degrees" : ""}">${unit ? `<span class="frunit">${unit}</span>` : `<span class="frunit frpad" aria-hidden="true">°</span>`}</div></div>`;
+    return `<div class="part freepart ${cls}">${label ? `<span class="plabel">${label}</span>` : ""}<div class="freerow"><input class="freein" type="text" inputmode="${isPi ? "text" : "decimal"}" autocomplete="off" autocapitalize="off" spellcheck="false" data-free="${i}" value="${esc(val)}" ${done ? "disabled" : ""} aria-label="${esc(String(label || "Your answer").replace(/<[^>]*>/g, ""))}${unit === "°" ? ", in degrees" : ""}">${unit ? `<span class="frunit">${unit}</span>` : `<span class="frunit frpad" aria-hidden="true">°</span>`}${isPi && !done ? `<button type="button" class="pikey pikey1" data-pikey="${i}" aria-label="Type the pi symbol into this box">π</button>` : (!done && p.type === "dd" && p.parts.some(q => q.pi) ? `<span class="pikey pikey1 pigap" aria-hidden="true"></span>` : "")}</div></div>`;
   };
   const crow = (pt, i) => {                                              // a part that is always a choice, shown next to the typed parts
     const val = done ? pt.a : d[i], cls = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
@@ -6008,7 +6022,7 @@ function freeHtml(p, r, done){
   };
   const rows = p.type === "dd" ? p.parts.map((pt, i) => pt.ans === undefined ? crow(pt, i) : row(i, pt.t)).join("") : row(0, p.free.label || "");
   const hasPi = p.type === "dd" && p.parts.some(pt => pt.pi && pt.ans !== undefined);
-  const tip = done ? "" : `<p class="tip">${p.freeTip || "Type your answer in degrees. A number is all you need."}</p>${hasPi ? `<p class="tip pitip"><button type="button" class="pikey" data-pikey aria-label="Type the pi symbol">π</button> Press the π button to type π. Fractions are fine, like 3π/2.</p>` : ""}`;
+  const tip = done ? "" : `<p class="tip">${p.freeTip || "Type your answer in degrees. A number is all you need."}</p>${hasPi ? `<p class="tip pitip">Each box that needs π has its own π button next to it. Fractions are fine, like 3π/2.</p>` : ""}`;
   const btn = done ? "" : `<button class="pill unit checkbtn" data-freecheck ${freeReady(p) ? "" : "disabled"}>Check answer</button>`;
   return `${tip}<div class="parts">${rows}</div>${btn}`;
 }
@@ -6149,7 +6163,7 @@ function checkMulti(p, l){
   const r = recordRow(p);
   const d = draft[p.id];
   const answers = (p.type==="dd" ? p.parts : p.rows).map(x => x.a);
-  const ok = d.map((v,i) => v === answers[i]);
+  const ok = d.map((v,i) => v === answers[i] || (p.chips && v > -1 && p.chips[v] === p.chips[answers[i]]));       // two chips that say the same thing are interchangeable
   if(ok.every(Boolean)){ r.d = 1; r.t = Date.now(); delete lastWrong[p.id]; }
   else {
     const key = JSON.stringify(d);
@@ -6231,18 +6245,16 @@ function bind(p, l){
   });
   const fcb = el.querySelector("[data-freecheck]");
   if(fcb) fcb.onclick = () => checkFree(p, l);
-  const pk = el.querySelector("[data-pikey]");                                  // the π button: types π into the box you were last in
-  if(pk){
-    let last = null; el.querySelectorAll("input[data-free]").forEach(inp => inp.addEventListener("focus", () => { last = inp; }));
-    pk.onmousedown = e => e.preventDefault();                                      // keep the cursor in the box
+  el.querySelectorAll("[data-pikey]").forEach(pk => {                           // each π button types π into its own box
+    const inp = el.querySelector(`input[data-free="${pk.dataset.pikey}"]`);
+    pk.onmousedown = e => e.preventDefault();
     pk.onclick = () => {
-      const ins = Array.from(el.querySelectorAll("input[data-free]:not([disabled])")).filter(i => p.parts[+i.dataset.free].pi);
-      const inp = (last && !last.disabled && p.parts[+last.dataset.free].pi) ? last : ins[0]; if(!inp) return;
+      if(!inp || inp.disabled) return;
       const a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, b = inp.selectionEnd == null ? a : inp.selectionEnd;
       inp.value = inp.value.slice(0, a) + "π" + inp.value.slice(b); inp.focus(); try{ inp.setSelectionRange(a + 1, a + 1); }catch(e){}
       inp.dispatchEvent(new Event("input", {bubbles: true}));
     };
-  }
+  });
   // find x, typed first (Lesson 4)
   if(p.fx){
     const honors = fxIsHonors(), xi = p.fx.part;
@@ -6418,6 +6430,7 @@ async function bkSbStudent(c, id){
   const r = await sbRpc(c, "hw_get", {p_teacher: S.tId || S.teacher.id, p_id: id});
   return {ok: true, recs: r.recs || {}};
 }
+const TMD = {ok: null, d: {}};            // active seconds on each lesson, by student: {HW ID: {"6-7": seconds}}
 async function bkSbClass(c, full){                // the whole class. After the first load, only what changed since (with a minute of overlap).
   if(full || !TR.data){ TR.data = {}; TR.since = null; }
   const r = S.mon ? await sbRpc(c, "hw_all", {p_code: S.tCode, p_since: TR.since || null}) : await sbRpc(c, "hw_class", {p_teacher: S.tId, p_code: S.tCode, p_since: TR.since || null});
@@ -6429,6 +6442,7 @@ async function bkSbClass(c, full){                // the whole class. After the 
     Object.keys(recs).forEach(k => { const rec = recs[k]; if(!into[k] || bkAhead(rec, into[k])) into[k] = {d: rec.d ? 1 : 0, h: rec.h ? 1 : 0, w: rec.w || [], t: rec.t || 0}; });
   });
   const now = Date.parse(r.now); TR.since = isNaN(now) ? null : new Date(now - 60000).toISOString();
+  if(!S.mon){ try{ const tr = await sbRpc(c, "time_class", {p_teacher: S.tId, p_code: S.tCode}); TMD.ok = true; TMD.d = tr.times || {}; }catch(e){ TMD.ok = false; } }
   return TR.data;
 }
 async function bkGetStudent(c, id){ return c.sb ? bkSbStudent(c, id) : c.form ? bkFormStudent(c, id) : bkJsonp(c, {a: "get", id, t: S.teacher.id}); }
@@ -6533,6 +6547,43 @@ function bkBeacon(){          // the tab is closing: one last try, which the bro
 }
 addEventListener("pagehide", bkBeacon);
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") bkBeacon(); });
+
+// ---- ACTIVE TIME ON A LESSON ----
+// Counts a second only while the student is really using the hub: this tab is showing, they are on a lesson page, and they touched the screen, clicked, or typed in the last 30 seconds.
+// Every login starts counting from zero again; the seconds are sent to the backup in small pieces and added up on the teacher page.
+const TMK = "mph4tm", TM_IDLE = 30000;
+const TM = {last: 0, unsent: {}, n: 0};
+try{ TM.unsent = JSON.parse(localStorage.getItem(TMK)) || {}; }catch(e){}
+const tmSave = () => { try{ localStorage.setItem(TMK, JSON.stringify(TM.unsent)); }catch(e){} };
+const tmKey = () => {
+  if(!(S.student && S.teacher) || S.student.preview || S.view !== "lesson") return null;
+  const l = (CONTENT[S.unit] || [])[S.lesson]; return l ? S.unit + "-" + l.id : null;
+};
+["pointerdown", "keydown", "input", "wheel", "touchstart", "scroll", "click"].forEach(ev => addEventListener(ev, () => { TM.last = Date.now(); }, {passive: true, capture: true}));
+let tmMove = 0; addEventListener("pointermove", () => { const n = Date.now(); if(n - tmMove > 2000){ tmMove = n; TM.last = n; } }, {passive: true, capture: true});
+async function tmFlush(keepalive){
+  const c = bkCfg(); if(!c || !c.sb) return;
+  const parts = Object.keys(TM.unsent).filter(k => TM.unsent[k] > 0);
+  for(const full of parts){
+    const [t, id, k] = full.split("|"), n = TM.unsent[full];
+    try{
+      await sbRpc(c, "time_put", {p_teacher: t, p_id: id, p_k: k, p_delta: n}, keepalive);
+      TM.unsent[full] = Math.max(0, (TM.unsent[full] || 0) - n); if(!TM.unsent[full]) delete TM.unsent[full];
+      tmSave();
+    }catch(e){}
+  }
+}
+setInterval(() => {
+  const k = tmKey(); TM.n++;
+  if(k && document.visibilityState === "visible" && Date.now() - TM.last < TM_IDLE){
+    const full = S.teacher.id + "|" + S.student.id + "|" + k;
+    TM.unsent[full] = (TM.unsent[full] || 0) + 1;
+    if(TM.n % 5 === 0) tmSave();
+  }
+  if(TM.n % 30 === 0) tmFlush(false);
+}, 1000);
+addEventListener("pagehide", () => { tmSave(); tmFlush(true); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden"){ tmSave(); tmFlush(true); } });
 addEventListener("online", () => { if(bkCfg()) bkFlush(); });
 
 
@@ -7839,6 +7890,9 @@ try{
 const mean = a => a.length ? a.reduce((x,y) => x + y, 0) / a.length : null;
 const rnd = v => v === null ? null : Math.round(v);
 const fmt = v => v === null ? "—" : v + "%";
+const fmtTime = sec => sec === null || sec === undefined ? "—" : sec < 60 ? sec + " sec" : sec < 3600 ? Math.round(sec / 60) + " min" : Math.floor(sec / 3600) + " h " + Math.round(sec % 3600 / 60) + " min";
+const FAST_SEC = 20;       // under this many seconds per finished problem is flagged as very fast
+
 const levelOf = score => LEVELS.find(L => score >= L.min);
 const classOf = r => r.level === "honors" ? "Honors" : "Standard";
 const LV_ICON = {
@@ -8126,7 +8180,7 @@ async function loadClassData(unit){
     const compVals = Object.values(per).filter(x => x).map(x => x.comp), compAvg = started && compVals.length ? rnd(mean(compVals)) : null;       // the unit's completion average (an unstarted lesson counts as 0%)                      // the student's overall accuracy: the average score of every problem that counts
     const stdS = standardStats(unit, st.level, prog);
     const chSrc = saved && Object.keys(saved).some(isChallengeKey) ? saved : (S.sample && !st.test ? sampleChallenge(S.mon ? st.t + ":" + st.id : st.id, unit, st.level) : null);
-    rows.push({...st, key: st.t + ":" + st.id, tname: ((TEACHERS.find(t => t.id === st.t)) || {}).name || "", period: st.id[0], live, per, std: stdS, mastery: masteryAvg(stdS, unit), misc: misconceptionHits(unit, st.level, prog), ch: challengeStats(unit, st.level, chSrc), prog, eoc: eocRowStats(saved, st, S.sample || EOC_DEMO),
+    rows.push({...st, tm: TMD.d[st.id] || null, key: st.t + ":" + st.id, tname: ((TEACHERS.find(t => t.id === st.t)) || {}).name || "", period: st.id[0], live, per, std: stdS, mastery: masteryAvg(stdS, unit), misc: misconceptionHits(unit, st.level, prog), ch: challengeStats(unit, st.level, chSrc), prog, eoc: eocRowStats(saved, st, S.sample || EOC_DEMO),
                p1: rnd(p1), p2: rnd(p2), unit: rnd(halves.length ? mean(halves) : null), accAvg, compAvg});
     DUE_TID = null;
   }
@@ -8533,33 +8587,45 @@ async function renderTeacher(){
   if(sec === "lesson"){
     // ---------- LESSON DATA ANALYSIS ----------
     const x = r => r.per[lv.id];
+    const tmKeyL = unit + "-" + lv.id;
+    const secsOf = r => {      // active seconds this student spent on the lesson (sample data makes up believable numbers so the column can be previewed)
+      const real = r.tm && r.tm[tmKeyL]; if(real) return real;
+      const s0 = x(r); if(!S.sample || r.test || !s0 || !s0.finished) return null;
+      const sid = hash32(r.id + "|time"), fast = rand01(sid, 3) < 0.12;
+      return Math.round(s0.finished * (fast ? 6 + rand01(sid, 4) * 9 : 28 + rand01(sid, 5) * 110));
+    };
     const compOf = s => Math.round(s.done / s.n * 100);
     title = `${isAll ? "All blocks" : "Block " + esc(S.tBlock)} · Lesson ${esc(lv.id)}${lv.title ? ": " + esc(lv.title) : ""}`;
     const bulbs = n => !n ? `<span class="muted">—</span>` : `<span class="hintcell" title="${n} hint${n === 1 ? "" : "s"} used">${"💡".repeat(Math.min(n, 12))}</span>`;
-    const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th><th>Completed</th><th>Accuracy</th><th title="Problems where the student used the hint">Hints</th>`;
+    const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th><th>Completed</th><th>Accuracy</th><th title="Problems where the student used the hint">Hints</th><th title="How long the student was actively working on this lesson. A second only counts while the tab is showing and they tapped, clicked, or typed in the last 30 seconds. Every login starts again from zero.">Active time</th>`;
     const rowHtml = r => {
       const s = x(r), blk = isAll ? `<td>${esc(r.period)}</td>` : "";
-      if(!s) return `<tr>${blk}${idCell(r)}<td colspan="3" class="muted">—</td></tr>`;
+      if(!s) return `<tr>${blk}${idCell(r)}<td colspan="4" class="muted">—</td></tr>`;
       const cls = s.done === s.n ? "done" : s.done > 0 ? "prog" : "todo", byComp = r.level !== "honors";
       const canOpen = lv && attLessonProblems(lv, unit, r.level).some(p => { const q = r.prog && r.prog[p.id]; return q && (q.d || (q.w && q.w.length) || q.h); });
       const pill = `${s.done}/${s.n} · ${compOf(s)}%`;
-      return `<tr>${blk}${idCell(r)}<td class="${byComp ? "basis" : ""}">${canOpen ? `<button type="button" class="cell ${cls} attbtn" data-att="${esc(r.key)}" title="See ${esc(r.id)}’s answers and every attempt">${pill}</button>` : `<span class="cell ${cls}">${pill}</span>`}${s.late ? `<span class="latecount" title="${esc(lateTip(s))}">${s.late} late</span>` : ""}</td><td class="${byComp ? "" : "basis"}">${fmt(s.acc)}</td><td>${bulbs(s.hints)}</td></tr>`;
+      return `<tr>${blk}${idCell(r)}<td class="${byComp ? "basis" : ""}">${canOpen ? `<button type="button" class="cell ${cls} attbtn" data-att="${esc(r.key)}" title="See ${esc(r.id)}’s answers and every attempt">${pill}</button>` : `<span class="cell ${cls}">${pill}</span>`}${s.late ? `<span class="latecount" title="${esc(lateTip(s))}">${s.late} late</span>` : ""}</td><td class="${byComp ? "" : "basis"}">${fmt(s.acc)}</td><td>${bulbs(s.hints)}</td>${timeCell(secsOf(r), s)}</tr>`;
+    };
+    const timeCell = (sec, s) => {
+      if(sec === null) return `<td class="tmcell muted" title="${TMD.ok === false ? "Time tracking is not set up in Supabase yet" : "No time recorded yet"}">—</td>`;
+      const per = s.finished ? Math.round(sec / s.finished) : null, fast = per !== null && s.finished >= 3 && per < FAST_SEC;
+      return `<td class="tmcell${fast ? " fast" : ""}" title="${per !== null ? "About " + per + " seconds for each problem finished" + (fast ? ". That is very fast, so look at whether they worked it out." : "") : "No problem finished yet"}"><b>${fmtTime(sec)}</b>${per !== null ? `<span class="tmper">${per}s per problem</span>` : ""}${fast ? ` <span class="tmflag">⚡ fast</span>` : ""}</td>`;
     };
     const testRows = isAll ? all.filter(r => r.test) : [];      // shown last, set apart, and never exported or averaged
-    const body = shown.map(rowHtml).join("") + (testRows.length ? `<tr class="testsep"><td colspan="5">Test student · not counted in any class numbers</td></tr>` + testRows.map(rowHtml).join("") : "");
-    const foot = isAll ? "" : `<tfoot><tr class="avg"><td class="idc">Avg</td><td>${fmt(avg(r => x(r) ? compOf(x(r)) : null))}</td><td>${fmt(avg(r => x(r) ? x(r).acc : null))}</td><td title="Average number of problems with a hint, per student">${(m => m === null ? "—" : "💡 " + m.toFixed(1))(mean(shown.map(x).filter(Boolean).map(s => s.hints)))}</td></tr></tfoot>`;
-    table = `<table class="ttable fit">${cgroup(isAll ? [12,14,30,24,20] : [18,34,28,20])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+    const body = shown.map(rowHtml).join("") + (testRows.length ? `<tr class="testsep"><td colspan="6">Test student · not counted in any class numbers</td></tr>` + testRows.map(rowHtml).join("") : "");
+    const foot = isAll ? "" : `<tfoot><tr class="avg"><td class="idc">Avg</td><td>${fmt(avg(r => x(r) ? compOf(x(r)) : null))}</td><td>${fmt(avg(r => x(r) ? x(r).acc : null))}</td><td title="Average number of problems with a hint, per student">${(m => m === null ? "—" : "💡 " + m.toFixed(1))(mean(shown.map(x).filter(Boolean).map(s => s.hints)))}</td><td class="tmcell" title="Average active time, for students with time recorded">${(m => m === null ? "—" : fmtTime(Math.round(m)))(mean(shown.map(secsOf).filter(v => v !== null)))}</td></tr></tfoot>`;
+    table = `<table class="ttable fit">${cgroup(isAll ? [9,11,25,18,14,23] : [14,26,23,15,22])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
     if(isAll) extra = `<h2 class="vtitle" style="margin-top:22px">By block</h2>
-      <div class="tscroll"><table class="ttable fit"><thead><tr><th>Block</th><th>Students</th><th>Completed</th><th>Accuracy</th><th title="Average problems with a hint, per student">Hints (avg)</th></tr></thead><tbody>${classGroups(realAll).map(g => {
-        const rs = g.rows.map(x).filter(Boolean);
-        return `<tr><td class="idc"><b>${S.mon ? esc(g.tname) + " · " : ""}${esc(g.bk)}</b></td><td>${g.rows.length}</td><td>${fmt(rnd(mean(rs.map(compOf))))}</td><td>${fmt(rnd(mean(rs.filter(s => s.acc !== null).map(s => s.acc))))}</td><td>${rs.length ? "💡 " + mean(rs.map(s => s.hints)).toFixed(1) : "—"}</td></tr>`;
+      <div class="tscroll"><table class="ttable fit"><thead><tr><th>Block</th><th>Students</th><th>Completed</th><th>Accuracy</th><th title="Average problems with a hint, per student">Hints (avg)</th><th title="Average active time on this lesson">Active time (avg)</th></tr></thead><tbody>${classGroups(realAll).map(g => {
+        const rs = g.rows.map(x).filter(Boolean), tms = g.rows.map(secsOf).filter(v => v !== null);
+        return `<tr><td class="idc"><b>${S.mon ? esc(g.tname) + " · " : ""}${esc(g.bk)}</b></td><td>${g.rows.length}</td><td>${fmt(rnd(mean(rs.map(compOf))))}</td><td>${fmt(rnd(mean(rs.filter(s => s.acc !== null).map(s => s.acc))))}</td><td>${rs.length ? "💡 " + mean(rs.map(s => s.hints)).toFixed(1) : "—"}</td><td>${tms.length ? fmtTime(Math.round(mean(tms))) : "—"}</td></tr>`;
       }).join("")}</tbody></table></div>`;
-    grid = [["Block","HW ID","Class","Completed","Total","Completion %","Accuracy %","Grade %","Finished late","Hints used","Challenge finished","Challenge %"],
+    grid = [["Block","HW ID","Class","Completed","Total","Completion %","Accuracy %","Grade %","Finished late","Hints used","Active minutes","Seconds per finished problem","Challenge finished","Challenge %"],
       ...shown.map(r => { const s = x(r);
-        return s ? [r.period, r.id, classOf(r), s.done, s.n, compOf(s), s.acc === null ? "" : s.acc, s.score, s.late, s.hints, ...chCsv(r)] : [r.period, r.id, classOf(r), "", "", "", "", "", "", "", ...chCsv(r)]; })];
+        return s ? [r.period, r.id, classOf(r), s.done, s.n, compOf(s), s.acc === null ? "" : s.acc, s.score, s.late, s.hints, ...(v => [v === null ? "" : Math.round(v / 6) / 10, v !== null && s.finished ? Math.round(v / s.finished) : ""])(secsOf(r)), ...chCsv(r)] : [r.period, r.id, classOf(r), "", "", "", "", "", "", "", "", "", ...chCsv(r)]; })];
     fname = `math3-unit${unit}-lesson${lv.id}-${bTag}.csv`;
     extra += challengeCard(unit, shown, isAll, testRows);
-    note = `<p class="tnote2">Accuracy takes off ${PENALTY}% for each wrong answer. The first hint a student uses in a lesson is free, and each later hint takes off ${HINT_COST}% on that problem. 💡 shows how many problems used a hint.</p>`;
+    note = `<p class="tnote2">Accuracy takes off ${PENALTY}% for each wrong answer. The first hint a student uses in a lesson is free, and each later hint takes off ${HINT_COST}% on that problem. 💡 shows how many problems used a hint.</p><p class="tnote2"><b>Active time</b> only counts while a student is really using the hub: the tab is showing and they tapped, clicked, or typed within the last 30 seconds. Every login starts again from zero, so an open tab left alone does not add up. A ⚡ <b>fast</b> flag means less than ${FAST_SEC} seconds for each finished problem (after at least 3), which is worth a look.${TMD.ok === false ? " <b>Time tracking is not turned on in Supabase yet.</b> Run time_setup.sql once and it will start filling in." : ""}</p>`;
 
   } else if(sec === "unit"){
     // ---------- UNIT GRADE CALCULATION (one block at a time) ----------
