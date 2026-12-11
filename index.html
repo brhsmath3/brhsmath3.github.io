@@ -1906,6 +1906,41 @@ body[data-view="ucpractice"] .wrap{max-width:1500px}
 .uctitle{text-align:left}.uctitle img{width:min(580px,92%);margin:0}
 @media(max-width:1000px){.uctitle img{width:min(460px,92%)}}
 .sband.sbl{justify-content:flex-start}
+
+.sidbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.sidbtn:hover{text-decoration:underline}
+.fit.unitgrid td{white-space:nowrap}
+.fit.unitgrid .latemark,.fit.unitgrid .nocredit{margin-left:2px}
+@media (min-width:900px){body[data-view="teacher"] .wrap{max-width:1480px}}
+.stulesson{border:2px solid var(--blueborder);border-radius:16px;margin:10px 0;padding:6px 12px;background:var(--surface);text-align:left}
+.stulesson>summary{cursor:pointer;padding:8px 2px;font-size:1rem}
+@media (min-width:900px){.tview .tscroll:has(.unitgrid){max-width:1300px}}
+.fit.unitgrid th,.fit.unitgrid td{font-size:.82rem}
+.uctitle{text-align:center}.uctitle img{width:min(720px,92%);margin:0 auto}
+@media(max-width:1000px){.uctitle img{width:min(560px,92%)}}
+
+.u7grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,36vw,520px);gap:24px;align-items:center}
+.u7rows .lrow{margin-bottom:10px}.u7fig{min-width:0}.u7fig svg{width:100%;height:auto;display:block}
+@media(max-width:800px){.u7grid{grid-template-columns:1fr}}
+
+.u7grid{grid-template-columns:minmax(0,1fr) clamp(260px,28vw,400px)}
+.u7opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 6px}.u7opt b{font-size:.95rem}.u7opt svg{width:150px;max-width:100%}
+
+.u7grid{grid-template-columns:minmax(0,1fr) clamp(200px,19vw,290px);gap:14px}
+.u7rows .lrow{flex-wrap:nowrap}
+body[data-view="unit"] .u7rows .lrow .pill.lesson{padding-left:18px;padding-right:18px;font-size:.95rem}
+.u7grid{grid-template-columns:minmax(0,1fr) clamp(190px,19vw,260px);gap:10px}
+.u7rows .bubs{flex-wrap:nowrap;gap:6px}.u7rows .bub{flex:0 0 auto;min-width:0;width:38px;height:38px;padding:0;font-size:.8rem}
+.u7rows .lrow{gap:8px}.u7rows .pill{white-space:nowrap;font-size:.82rem;padding:9px 14px}
+body[data-view="unit"] .u7rows .lrow .pill.lesson{width:172px;padding-left:8px;padding-right:8px;font-size:.84rem}
+.u7grid{grid-template-columns:minmax(0,1fr) clamp(260px,29vw,390px);gap:8px}
+.u7rows .bubs{gap:5px}.u7rows .bub{width:34px;height:34px;font-size:.74rem}
+.u7rows .pill{font-size:.76rem;padding:8px 10px}
+body[data-view="unit"] .u7rows .lrow .pill.lesson{width:150px;font-size:.78rem}
+.u7rows .lrow{gap:6px}
+
+.freerow .sym{margin-left:8px;min-width:44px;font-size:1.1rem;background:var(--lg,#C9E4BC)}
+.txans{font-weight:700}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -2022,7 +2057,7 @@ const BACKUP = {"*": {"sb": "https://xmvfnhikyqrqjorrmapj.supabase.co", "key": "
 const ID_ALIASES = {"t4:1GB": ["1GG"], "t2:4PE": ["41PE"]};
 const LATE_PENALTY = 5;   // percent: a problem finished after its deadline (inside the window below) earns this much less. In a standard class it counts as this much less than a finished problem.
 const LATE_WINDOW_DAYS = 5;   // work finished more than this many days after the deadline still shows as finished, but it no longer counts toward the unit grade
-const PARTS = { 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4"], p2: ["5","7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
+const PARTS = { 7: { p1: ["1","2","3"], p2: ["4","6","7","8"] }, 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4"], p2: ["5","7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
 
 // STANDARDS addressed in each unit (official NC wording). Each homework problem lists the codes it
 // addresses in its own "std" field, so adding a new lesson only means tagging its problems.
@@ -3162,6 +3197,255 @@ CONTENT[6] = [
 
 // ---- EXTRA PRACTICE (optional, not graded): problems a lesson page offers under "Want extra practice?" ----
 // Saved like homework (keys such as 6-X2-0) but never counted in grades, mastery, or the teacher's pages.
+// ============================ UNIT 7 · LESSON 2 · THE UNIT CIRCLE ============================
+const U7F = (n, d) => `<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+function u7Fig(o){                                         // a still picture of a unit circle: axes, the point P at (1, 0), and any labeled points or rays
+  const S = o.size || 260, c = S / 2, R = S * 0.34, rad = a => a * Math.PI / 180;
+  const X = (a, k) => c + (k || 1) * R * Math.cos(rad(a)), Y = (a, k) => c - (k || 1) * R * Math.sin(rad(a));
+  let g = "";
+  if(o.grid) for(let i = -4; i <= 4; i++){ g += `<line x1="${c + i * R / 2.5}" y1="${c - 1.5 * R}" x2="${c + i * R / 2.5}" y2="${c + 1.5 * R}" class="ng-grid"/><line x1="${c - 1.5 * R}" y1="${c + i * R / 2.5}" x2="${c + 1.5 * R}" y2="${c + i * R / 2.5}" class="ng-grid"/>`; }
+  g += `<line x1="${c - 1.25 * R}" y1="${c}" x2="${c + 1.3 * R}" y2="${c}" class="ng-axis"/><line x1="${c}" y1="${c + 1.25 * R}" x2="${c}" y2="${c - 1.3 * R}" class="ng-axis"/>`;
+  g += `<circle cx="${c}" cy="${c}" r="${R}" class="ng-circle"/>`;
+  g += `<text x="${c + 1.3 * R + 4}" y="${c + 14}" class="ng-t" font-style="italic">x</text><text x="${c + 8}" y="${c - 1.3 * R + 4}" class="ng-t" font-style="italic">y</text>`;
+  (o.rays || []).forEach(a => { g += `<line x1="${c}" y1="${c}" x2="${X(a)}" y2="${Y(a)}" class="ng-axis" style="stroke-width:2.5"/>`; });
+  (o.pts || []).forEach(p => { const k = p.k || 1.2; g += `<circle cx="${X(p.a)}" cy="${Y(p.a)}" r="4.5" class="ng-dot"/><text x="${X(p.a, k) + (p.dx || 0)}" y="${Y(p.a, k) + 5 + (p.dy || 0)}" class="ng-t dotlab" text-anchor="middle" style="font-size:13px">${p.t}</text>`; });
+  if(o.O) g += `<text x="${c - 12}" y="${c + 16}" class="ng-t dotlab" style="font-size:13px">O</text>`;
+  return `<svg class="ngraph static" viewBox="0 0 ${S} ${S}" role="img" aria-label="${o.alt}">${g}</svg>`;
+}
+function u7Wave(letter, cycles, sign){                    // a still graph of height h against seconds s, one second wide
+  const x0 = 34, x1 = 230, y0 = 64, A = 42, pts = [];
+  for(let i = 0; i <= 120; i++){ const t = i / 120; pts.push(`${(x0 + t * (x1 - x0)).toFixed(1)},${(y0 - sign * A * Math.sin(2 * Math.PI * cycles * t)).toFixed(1)}`); }
+  return `<span class="u7opt"><b>${letter}.</b><svg class="ngraph static" viewBox="0 0 250 130" style="width:230px" role="img" aria-label="Graph ${letter}: height h in feet against time s in seconds from 0 to 1. It shows ${cycles} cycle${cycles > 1 ? "s" : ""} and starts by going ${sign > 0 ? "up" : "down"}."><line x1="${x0}" y1="8" x2="${x0}" y2="122" class="ng-axis"/><line x1="${x0}" y1="${y0}" x2="244" y2="${y0}" class="ng-axis"/><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="${x0 - 8}" y="${y0 - A + 4}" class="ng-t" text-anchor="end">1</text><text x="${x0 - 8}" y="${y0 + A + 4}" class="ng-t" text-anchor="end">−1</text><text x="${x0 - 8}" y="${y0 + 4}" class="ng-t" text-anchor="end">0</text><text x="${x1}" y="${y0 + 16}" class="ng-t" text-anchor="middle">1</text><text x="${x0 + 6}" y="14" class="ng-t" font-style="italic">h</text><text x="240" y="${y0 + 16}" class="ng-t" font-style="italic">s</text></svg></span>`;
+}
+const u7Opt = (letter, a, alt) => `<span class="u7opt"><b>${letter}.</b>${u7Fig({size: 150, pts: [{a, t: letter, k: 1.32}], alt})}</span>`;
+CONTENT[7] = [
+  { id:"1", title:"Moving in Circles", problems:[
+    {std:[], n:"1", type:"dd", side:true,
+     q:`Here is a circle with a radius of 15 units whose center is at (0, 0). The <i>y</i>-coordinate of point <i>C</i> is 12.`,
+     html:(() => { const c = 130, R = 100, k = R / 15, cx = c + (-9) * k, cy = c - 12 * k;
+       return `<svg class="ngraph static" viewBox="0 0 260 260" role="img" aria-label="A circle with radius 15 centered at the origin. Point C is on the circle in the second quadrant. A radius of length 15 is drawn from the center to C."><line x1="10" y1="${c}" x2="250" y2="${c}" class="ng-axis"/><line x1="${c}" y1="250" x2="${c}" y2="10" class="ng-axis"/><circle cx="${c}" cy="${c}" r="${R}" class="ng-circle"/><line x1="${c}" y1="${c}" x2="${cx}" y2="${cy}" class="ng-axis" style="stroke-width:2"/><circle cx="${cx}" cy="${cy}" r="4.5" class="ng-dot"/><text x="${cx - 14}" y="${cy - 6}" class="ng-t dotlab" style="font-size:13px">C</text><text x="${(c + cx) / 2 - 22}" y="${(c + cy) / 2 + 4}" class="ng-t" style="font-size:12px">15</text></svg>`; })(),
+     parts:[
+       {t:`a. The <i>x</i>-coordinate of <i>C</i> is`, o:["−9", "9", "−3", "3"], a:0},
+       {t:`b. Another point that must be on the circle is`, b:true, o:["(0, 15)", "(0, 12)", "(9, 9)", "(15, 15)"], a:0}],
+     hint:`Draw a right triangle from the origin, along the <i>x</i>-axis, and up to <i>C</i>. The hypotenuse is the radius, 15, and the height is 12, so use the Pythagorean Theorem to find the base. <i>C</i> is to the left of the <i>y</i>-axis, so its <i>x</i>-coordinate is negative. For (b), any point 15 units from the center is on the circle.`},
+
+    {std:[], n:"4", type:"mc", side:true,
+     q:`Here is a point on a circle centered at (0, 0). Which equation defines the circle?`,
+     html:(() => { const c = 130, k = 10, px = c + 6 * k, py = c - 8 * k;
+       return `<svg class="ngraph static" viewBox="0 0 260 260" role="img" aria-label="A circle centered at the origin. The point (6, 8) is marked on the circle in the first quadrant."><line x1="10" y1="${c}" x2="250" y2="${c}" class="ng-axis"/><line x1="${c}" y1="250" x2="${c}" y2="10" class="ng-axis"/><circle cx="${c}" cy="${c}" r="${10 * k}" class="ng-circle"/><circle cx="${px}" cy="${py}" r="4.5" class="ng-dot"/><text x="${px + 8}" y="${py - 6}" class="ng-t dotlab" style="font-size:13px">(6, 8)</text></svg>`; })(),
+     c:[`<i>x</i> + <i>y</i> = 10`, `<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 10`, `<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 100`, `(<i>x</i> − 6)<sup>2</sup> + (<i>y</i> − 8)<sup>2</sup> = 100`], a:2,
+     hint:`A circle centered at the origin has the equation <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = <i>r</i><sup>2</sup>. Put the point (6, 8) into <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> to find <i>r</i><sup>2</sup>. The equation with (<i>x</i> − 6) is for a circle centered at (6, 8), which is not this circle.`},
+
+    {std:[], n:"5", type:"dd", cols:2,
+     q:`The point (3, 4) is on a circle centered at (0, 0). Is each of these points on the circle?`,
+     parts:[
+       {t:`a. (−3, −4)`, o:["On the circle", "Not on the circle"], a:0},
+       {t:`b. (4, 3)`, o:["On the circle", "Not on the circle"], a:0},
+       {t:`c. (0, 5)`, o:["On the circle", "Not on the circle"], a:0},
+       {t:`d. (0, 0)`, o:["On the circle", "Not on the circle"], a:1},
+       {t:`e. (−5, 0)`, o:["On the circle", "Not on the circle"], a:0}],
+     hint:`Find the radius first: the distance from (0, 0) to (3, 4) is 5. A point is on the circle if it is exactly 5 units from the center, which means <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 25. Test each point.`},
+
+    {std:[], n:"6", type:"mc", side:true,
+     q:`Triangle <i>ABC</i> has a right angle at <i>B</i>. Which of the following is true?`,
+     html:`<svg class="ngraph static" viewBox="0 0 260 200" role="img" aria-label="A right triangle ABC with the right angle at B in the lower right. Side AB along the bottom is 8, side BC on the right is 6, and the hypotenuse AC is 10."><polygon points="20,170 220,170 220,50" fill="rgba(159,197,232,.18)" stroke="currentColor" stroke-width="2.5"/><polyline points="206,170 206,156 220,156" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="8" y="186" class="ng-t dotlab" style="font-size:13px">A</text><text x="224" y="186" class="ng-t dotlab" style="font-size:13px">B</text><text x="222" y="44" class="ng-t dotlab" style="font-size:13px">C</text><text x="116" y="186" class="ng-t" style="font-size:13px">8</text><text x="230" y="116" class="ng-t" style="font-size:13px">6</text><text x="108" y="100" class="ng-t" style="font-size:13px">10</text></svg>`,
+     c:[`sin(<i>A</i>) = ${U7F(6, 10)}`, `cos(<i>A</i>) = ${U7F(6, 10)}`, `sin(<i>B</i>) = ${U7F(8, 10)}`, `cos(<i>B</i>) = ${U7F(6, 10)}`], a:0,
+     hint:`Sine is the side opposite the angle divided by the hypotenuse, and cosine is the side next to the angle divided by the hypotenuse. For angle <i>A</i>, the opposite side is <i>BC</i>. The hypotenuse is the longest side, 10. Angle <i>B</i> is the right angle, so check whether the statements about <i>B</i> make sense.`},
+
+    {std:[], n:"13", type:"dd", side:true,
+     q:`Estimate the lengths of sides <i>AB</i> and <i>BC</i>. Angle <i>A</i> measures 23° and <i>AC</i> = 13.`,
+     html:`<svg class="ngraph static" viewBox="0 0 260 200" role="img" aria-label="A right triangle ABC with the right angle at B. Angle A at the left measures 23 degrees. The hypotenuse AC along the bottom is 13."><polygon points="20,150 205,120 163,59" fill="rgba(159,197,232,.18)" stroke="currentColor" stroke-width="2.5"/><text x="6" y="168" class="ng-t dotlab" style="font-size:13px">A</text><text x="166" y="52" class="ng-t dotlab" style="font-size:13px">B</text><text x="208" y="126" class="ng-t dotlab" style="font-size:13px">C</text><text x="44" y="164" class="ng-t" style="font-size:12px">23°</text><text x="112" y="150" class="ng-t" style="font-size:13px">13</text><polyline points="153,60 157,70 167,66" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+     parts:[
+       {t:`a. <i>AB</i> is about`, o:["5", "12", "13", "30"], a:1},
+       {t:`b. <i>BC</i> is about`, o:["3", "5", "12", "30"], a:1}],
+     hint:`<i>AB</i> is next to the 23° angle, and <i>BC</i> is opposite it. The hypotenuse is 13. Use cos(23°) ≈ 0.92 to find <i>AB</i> and sin(23°) ≈ 0.39 to find <i>BC</i>, or notice that the 23° angle is small, so the opposite side must be short.`},
+
+    {std:[], n:"3H", type:"dd", honors:true,
+     q:`At 12:15, the end of the minute hand of a clock is 8 feet above the ground. At 12:30, it is 6.5 feet off the ground.`,
+     parts:[
+       {t:`a. How long is the minute hand of the clock?`, o:["1.5 feet", "3 feet", "6.5 feet", "8 feet"], a:0},
+       {t:`b. How high is the center of the clock above the ground?`, o:["1.5 feet", "6.5 feet", "8 feet", "9.5 feet"], a:2}],
+     hint:`At 12:15 the minute hand points straight to the right, so its tip is level with the center of the clock. At 12:30 it points straight down. The difference in height between those two positions is the length of the hand.`},
+
+    {std:[], n:"7H", type:"dd", honors:true, side:true,
+     q:`Here is triangle <i>ABC</i>, with a right angle at <i>B</i>, the hypotenuse <i>AC</i> = 1, and angle θ at <i>A</i>.`,
+     html:`<svg class="ngraph static" viewBox="0 0 260 180" role="img" aria-label="A right triangle ABC with the right angle at B in the lower right. The hypotenuse AC has length 1 and the angle at A is theta."><polygon points="20,150 220,150 220,62" fill="rgba(159,197,232,.18)" stroke="currentColor" stroke-width="2.5"/><polyline points="206,150 206,136 220,136" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="6" y="168" class="ng-t dotlab" style="font-size:13px">A</text><text x="224" y="168" class="ng-t dotlab" style="font-size:13px">B</text><text x="222" y="56" class="ng-t dotlab" style="font-size:13px">C</text><text x="108" y="96" class="ng-t" style="font-size:13px">1</text><text x="62" y="146" class="ng-t" style="font-size:13px">θ</text></svg>`,
+     parts:[
+       {t:`a. The length of segment <i>AB</i> is`, o:["cos(θ)", "sin(θ)", "tan(θ)", "1"], a:0},
+       {t:`b. The length of segment <i>BC</i> is`, o:["cos(θ)", "sin(θ)", "tan(θ)", "1"], a:1}],
+     hint:`The hypotenuse is 1, so dividing by it changes nothing. Cosine is the side next to the angle over the hypotenuse, and sine is the side opposite the angle over the hypotenuse.`},
+
+    {std:[], n:"8H", type:"dd", honors:true, side:true,
+     q:`Triangle <i>DEF</i> is similar to triangle <i>ABC</i>. In triangle <i>ABC</i>, <i>AB</i> = 12, <i>BC</i> = 5, and <i>AC</i> = 13. In triangle <i>DEF</i>, the hypotenuse <i>DF</i> = 1.`,
+     html:`<svg class="ngraph static" viewBox="0 0 260 150" role="img" aria-label="A large right triangle ABC with sides 12, 5, and 13, and a small similar triangle DEF below it with hypotenuse 1."><polygon points="10,90 240,90 240,32" fill="rgba(159,197,232,.18)" stroke="currentColor" stroke-width="2.2"/><text x="118" y="104" class="ng-t" style="font-size:12px">12</text><text x="246" y="64" class="ng-t" style="font-size:12px">5</text><text x="110" y="52" class="ng-t" style="font-size:12px">13</text><text x="2" y="104" class="ng-t dotlab">A</text><text x="238" y="104" class="ng-t dotlab">B</text><text x="238" y="26" class="ng-t dotlab">C</text><polygon points="10,138 60,138 60,128" fill="rgba(159,197,232,.18)" stroke="currentColor" stroke-width="2"/><text x="0" y="148" class="ng-t dotlab">D</text><text x="62" y="148" class="ng-t dotlab">E</text><text x="62" y="126" class="ng-t dotlab">F</text><text x="26" y="128" class="ng-t" style="font-size:11px">1</text></svg>`,
+     parts:[
+       {t:`a. The length of <i>DE</i> is`, b:true, o:[U7F(12, 13), U7F(5, 13), U7F(13, 12), U7F(1, 13)], a:0},
+       {t:`b. The length of <i>EF</i> is`, b:true, o:[U7F(5, 13), U7F(12, 13), U7F(13, 5), U7F(1, 13)], a:0},
+       {t:`c. cos(<i>D</i>) is the ratio of side <i>DE</i> to side`, o:["<i>DF</i>", "<i>EF</i>", "<i>DE</i>"], a:0},
+       {t:`d. sin(<i>D</i>) is the ratio of side <i>EF</i> to side`, o:["<i>DF</i>", "<i>DE</i>", "<i>EF</i>"], a:0}],
+     hint:`Find the scale factor from triangle <i>ABC</i> to triangle <i>DEF</i>: the hypotenuse goes from 13 to 1, so every side is multiplied by ${U7F(1, 13)}. Since <i>DF</i> = 1, dividing by <i>DF</i> changes nothing, which is why <i>DE</i> and <i>EF</i> are the cosine and sine of angle <i>D</i>.`}
+  ]},
+  { id:"2", title:"The Unit Circle", problems:[
+    {std:[], n:"1", type:"dd", side:true,
+     q:`Here is a circle with radius 1 unit. The arc <i>PQ</i> has a length of ${U7F("π", 3)}.`,
+     html:u7Fig({pts:[{a:0, t:"P", k:1.18}, {a:60, t:"Q"}], rays:[60], O:true, grid:true, alt:"A circle with radius 1 centered at O. Point P is on the positive x-axis. Point Q is on the circle in the first quadrant, about 60 degrees above the x-axis."}),
+     parts:[
+       {t:`a. The measure of ∠<i>POQ</i> in radians is`, b:true, tx:{ans:Math.PI / 3, show:U7F("π", 3)}, o:[U7F("π", 6), U7F("π", 3), U7F("2π", 3), "1"], a:1},
+       {t:`b. <i>Q</i> has approximate coordinates (0.5, 0.87). Another point on this circle that has the same <i>x</i>- or <i>y</i>-coordinate as <i>Q</i> is`, b:true, o:["(−0.5, 0.87)", "(0.87, 0.5)", "(0.5, 0.13)", "(0.87, 0.87)"], a:0},
+       {t:`c. <i>R</i> is the point on the circle so that ∠<i>POR</i> measures ${U7F("π", 2)} radians. <i>R</i> is`, b:true, o:["(1, 0)", "(0, 1)", "(−1, 0)", "(0, −1)"], a:1}],
+     hint:`On a circle with radius 1, the length of an arc is the same number as the angle in radians. For (b), the circle is symmetric: reflecting a point across an axis keeps it on the circle. For (c), start at (1, 0) and turn a quarter of the way around.`},
+
+    {std:[], n:"5", type:"dd", cols:2,
+     q:`The table shows an angle measure in radians and the amount of rotation about a circle for that angle. For example, 2π radians is 1 full rotation. Complete each row.`,
+     parts:[
+       {t:`a. An angle of ${U7F("π", 6)} is what part of a rotation?`, b:true, o:[U7F(1, 12), U7F(1, 6), U7F(1, 8), U7F(1, 3)], a:0},
+       {t:`b. A rotation of ${U7F(1, 8)} is an angle of`, b:true, o:[U7F("π", 8), U7F("π", 4), U7F("π", 2), U7F("2π", 8) + " + π"], a:1},
+       {t:`c. A rotation of ${U7F(1, 6)} is an angle of`, b:true, o:[U7F("π", 6), U7F("π", 3), U7F("2π", 3), U7F("π", 2)], a:1},
+       {t:`d. An angle of ${U7F("π", 2)} is what part of a rotation?`, b:true, o:[U7F(1, 4), U7F(1, 2), U7F(1, 8), U7F(3, 4)], a:0},
+       {t:`e. An angle of ${U7F("2π", 3)} is what part of a rotation?`, b:true, o:[U7F(1, 3), U7F(2, 3), U7F(1, 6), U7F(1, 2)], a:0},
+       {t:`f. A rotation of ${U7F(1, 2)} is an angle of`, b:true, o:["π", "2π", U7F("π", 2), U7F("3π", 2)], a:0},
+       {t:`g. An angle of ${U7F("3π", 2)} is what part of a rotation?`, b:true, o:[U7F(3, 4), U7F(1, 4), U7F(2, 3), U7F(3, 2)], a:0},
+       {t:`h. A rotation of ${U7F(7, 8)} is an angle of`, b:true, o:[U7F("7π", 4), U7F("7π", 8), U7F("7π", 2), U7F("3π", 2)], a:0},
+       {t:`i. A rotation of 1 is an angle of`, b:true, o:["π", "2π", U7F("π", 2), "1"], a:1}],
+     hint:`One full rotation is 2π radians. To turn an angle into a part of a rotation, divide the angle by 2π. To turn a part of a rotation into an angle, multiply the part by 2π.`},
+
+    {std:[], n:"6", type:"dd", side:true,
+     q:`Here are some points labeled on the unit circle. <i>P</i> is at (1, 0), and ∠<i>POQ</i> is halfway between 0 radians and ∠<i>POR</i>.`,
+     html:u7Fig({pts:[{a:0, t:"P", k:1.18}, {a:45, t:"Q"}, {a:90, t:"R", k:1.16}], rays:[45], O:true, grid:true, alt:"A unit circle with P on the positive x-axis, R at the top of the circle on the positive y-axis, and Q on the circle halfway between them."}),
+     parts:[
+       {t:`a. The measure of ∠<i>POR</i> in radians is`, b:true, tx:{ans:Math.PI / 2, show:U7F("π", 2)}, o:[U7F("π", 4), U7F("π", 2), "π", U7F("3π", 2)], a:1},
+       {t:`b. The measure of ∠<i>POQ</i> in radians is`, b:true, tx:{ans:Math.PI / 4, show:U7F("π", 4)}, o:[U7F("π", 8), U7F("π", 6), U7F("π", 4), U7F("π", 2)], a:2},
+       {t:`c. The point <i>U</i> on the circle where ∠<i>POU</i> measures ${U7F("3π", 4)} is`, b:true, o:["(0.71, 0.71)", "(−0.71, 0.71)", "(−0.71, −0.71)", "(0.71, −0.71)"], a:1},
+       {t:`d. The point <i>V</i> on the circle where ∠<i>POV</i> measures ${U7F("3π", 2)} is`, b:true, o:["(0, 1)", "(−1, 0)", "(0, −1)", "(1, 0)"], a:2}],
+     hint:`∠<i>POR</i> is a quarter turn, which is ${U7F("π", 2)}. Halfway means half of that. For (c) and (d), count how many quarter turns (${U7F("π", 2)} each) you need, then picture which quadrant or axis you land on.`},
+
+    {std:[], n:"10", type:"mc", wide:true, noMix:true,
+     q:`The pictures show points on a unit circle labeled A, B, C, and D. Which point is (cos(${U7F("π", 3)}), sin(${U7F("π", 3)}))?`,
+     c:[u7Opt("A", 30, "A unit circle with point A in the first quadrant, about 30 degrees above the x-axis."),
+        u7Opt("B", 60, "A unit circle with point B in the first quadrant, about 60 degrees above the x-axis."),
+        u7Opt("C", 315, "A unit circle with point C in the fourth quadrant, about 45 degrees below the x-axis."),
+        u7Opt("D", 300, "A unit circle with point D in the fourth quadrant, about 60 degrees below the x-axis.")], a:1,
+     hint:`The point (cos θ, sin θ) is where you land after turning θ radians counterclockwise from (1, 0). ${U7F("π", 3)} is a little less than a quarter turn (${U7F("π", 2)}), so the point is in the first quadrant, and it is closer to the top than to the right.`},
+
+    {std:[], n:"11", type:"dd", cols:2,
+     q:`Is the cosine of each angle positive, negative, or zero? Remember that cos θ is the <i>x</i>-coordinate of the point on the unit circle.`,
+     parts:[
+       {t:`a. cos(0) is`, o:["positive", "negative", "zero"], a:0},
+       {t:`b. cos(${U7F("5π", 12)}) is`, o:["positive", "negative", "zero"], a:0},
+       {t:`c. cos(${U7F("5π", 6)}) is`, o:["positive", "negative", "zero"], a:1},
+       {t:`d. cos(${U7F("3π", 4)}) is`, o:["positive", "negative", "zero"], a:1},
+       {t:`e. cos(${U7F("5π", 3)}) is`, o:["positive", "negative", "zero"], a:0}],
+     hint:`Cosine is the <i>x</i>-coordinate, so it is positive on the right side of the circle and negative on the left side. A full turn is 2π, and a half turn is π. Decide whether each angle lands on the right half or the left half.`},
+
+    {std:[], n:"12", type:"dd", side:true,
+     q:`Two angles on the unit circle have a measure θ that satisfies sin(θ) = −0.4.`,
+     html:u7Fig({grid:true, alt:"A blank unit circle on a grid with the x-axis and y-axis."}),
+     parts:[
+       {t:`a. Sine is the <i>y</i>-coordinate, so both points are at height`, b:true, o:["0.4", "−0.4", "−1", "0"], a:1},
+       {t:`b. Those two points are in quadrants`, o:["I and II", "II and III", "III and IV", "I and IV"], a:2},
+       {t:`c. Two angles between 0 and 2π that work are about`, b:true, o:["3.55 and 5.87 radians", "0.41 and 2.73 radians", "2.73 and 3.55 radians", "0.41 and 5.87 radians"], a:0}],
+     hint:`Draw a horizontal line at <i>y</i> = −0.4. It crosses the circle twice, once on each side of the <i>y</i>-axis, below the <i>x</i>-axis. Use technology to find sin⁻¹(−0.4), then use the circle’s symmetry to find the other angle.`},
+
+    {std:[], n:"7H", type:"dd", honors:true,
+     q:`Give an angle of rotation, centered at the origin, that sends the point <i>P</i> = (1, 0) to a location whose (<i>x</i>, <i>y</i>) coordinates satisfy the given conditions. Angles are in radians.`,
+     parts:[
+       {t:`a. <i>x</i> > 0 and <i>y</i> < 0`, b:true, o:[U7F("π", 4), U7F("3π", 4), U7F("5π", 4), U7F("7π", 4)], a:3},
+       {t:`b. <i>x</i> < 0 and <i>y</i> > 0`, b:true, o:[U7F("π", 4), U7F("3π", 4), U7F("5π", 4), U7F("7π", 4)], a:1},
+       {t:`c. <i>y</i> < 0 and <i>x</i> < 0`, b:true, o:[U7F("π", 4), U7F("3π", 4), U7F("5π", 4), U7F("7π", 4)], a:2}],
+     hint:`Rotating counterclockwise from (1, 0): 0 to ${U7F("π", 2)} is quadrant I, ${U7F("π", 2)} to π is quadrant II, π to ${U7F("3π", 2)} is quadrant III, and ${U7F("3π", 2)} to 2π is quadrant IV. Match each pair of signs to its quadrant.`},
+
+    {std:[], n:"8H", type:"dd", honors:true,
+     q:`Lin calculates 0.97<sup>2</sup> + 0.26<sup>2</sup> and finds that it is 1.0085.`,
+     parts:[
+       {t:`a. The point (0.97, 0.26) is not on the unit circle because`, b:true, o:[`0.97<sup>2</sup> + 0.26<sup>2</sup> is not equal to 1, and every point on the unit circle has <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1`, `0.97<sup>2</sup> + 0.26<sup>2</sup> is equal to 1`, `a point on the unit circle must have <i>x</i> = <i>y</i>`, `the coordinates must add to 1`], a:0},
+       {t:`b. Is (0.97, 0.26) a good estimate for a point on the unit circle?`, b:true, o:[`Yes. 1.0085 is very close to 1, so the point is almost on the circle.`, `No. 1.0085 is not exactly 1, so it is far from the circle.`, `No. The coordinates must be whole numbers.`], a:0}],
+     hint:`Every point (<i>x</i>, <i>y</i>) on the unit circle satisfies <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1. Compare Lin’s result to 1: is it exactly 1? How far off is it?`}
+  ]},
+  { id:"3", title:"Rising and Falling", problems:[
+    {std:[], n:"1", type:"dd", side:true,
+     get html(){ return (S.student && S.student.level === "honors") ? "" : u7Fig({size: 300, pts:[{a:60, t:"12:05", k:1.28}, {a:180, t:"12:45", k:1.3}, {a:120, t:"12:55", k:1.28}], rays:[60, 180, 120], O:true, grid:true, alt:"A clock face centered at the origin of a coordinate plane. The minute hand is 10 inches long. Three positions of its tip are shown: 12:05 in the first quadrant, 12:45 on the negative x-axis, and 12:55 in the second quadrant."}); },
+     q:`The center of a clock is at (0, 0) in a coordinate system, and the minute hand is 10 inches long. Find the approximate coordinates of the tip of the minute hand at:`,
+     parts:[
+       {t:`a. 12:05 p.m.`, b:true, o:["(5, 8.7)", "(8.7, 5)", "(−5, 8.7)", "(5, −8.7)"], a:0},
+       {t:`b. 12:45 p.m.`, b:true, o:["(−10, 0)", "(0, −10)", "(10, 0)", "(0, 10)"], a:0},
+       {t:`c. 12:55 p.m.`, b:true, o:["(−8.7, 5)", "(−5, 8.7)", "(5, 8.7)", "(−5, −8.7)"], a:1}],
+     hint:`At 12:00 the minute hand points straight up, and it moves clockwise. Each 5 minutes is 30° of turning. Find the angle from the positive <i>x</i>-axis, then use (10 cos θ, 10 sin θ). The hand is 10 inches long, so the radius is 10.`},
+
+    {std:[], n:"2", type:"dd", side:true,
+     q:`The center of a Ferris wheel is 100 feet off the ground, and its radius is 85 feet. The point <i>A</i> is at the 0 radian position, <i>B</i> is rotated ${U7F("7π", 12)} radians from <i>A</i>, and <i>C</i> is rotated ${U7F("5π", 4)} radians from <i>A</i>. For each point, find how high it is off the ground.`,
+     html:(() => { const s = 1.1, gy = 238, cy = gy - 100 * s, cx = 120, R = 85 * s, P = a => [cx + R * Math.cos(a * Math.PI / 180), cy - R * Math.sin(a * Math.PI / 180)];
+       const A = P(0), B = P(105), C = P(225);
+       return `<svg class="ngraph static" viewBox="0 0 260 250" role="img" aria-label="A Ferris wheel with its center 100 feet above the ground and radius 85 feet. Point A is at the right side, level with the center. Point B is near the top, a little left of center. Point C is at the lower left."><line x1="10" y1="${gy}" x2="250" y2="${gy}" class="ng-axis"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${gy}" class="ng-axis" style="stroke-dasharray:5 4;stroke-width:1.5"/><circle cx="${cx}" cy="${cy}" r="${R}" class="ng-circle"/><circle cx="${cx}" cy="${cy}" r="3" class="ng-dot"/>
+         <circle cx="${A[0]}" cy="${A[1]}" r="4.5" class="ng-dot"/><text x="${A[0] + 8}" y="${A[1] + 5}" class="ng-t dotlab" style="font-size:13px">A</text>
+         <circle cx="${B[0]}" cy="${B[1]}" r="4.5" class="ng-dot"/><text x="${B[0] - 14}" y="${B[1] - 6}" class="ng-t dotlab" style="font-size:13px">B</text>
+         <circle cx="${C[0]}" cy="${C[1]}" r="4.5" class="ng-dot"/><text x="${C[0] - 16}" y="${C[1] + 12}" class="ng-t dotlab" style="font-size:13px">C</text>
+         <text x="${cx + 5}" y="${(cy + gy) / 2}" class="ng-t" style="font-size:11px">100 ft</text></svg>`; })(),
+     parts:[
+       {t:`a. The height of <i>A</i> is given by`, b:true, o:[`100 + 85 sin(0)`, `100 + 85 cos(0)`, `85 sin(0)`, `100 · 85 sin(0)`], a:0},
+       {t:`b. <i>A</i> is how many feet off the ground?`, o:["15", "85", "100", "185"], a:2},
+       {t:`c. The height of <i>B</i> is given by`, b:true, o:[`100 + 85 sin(${U7F("7π", 12)})`, `100 + 85 cos(${U7F("7π", 12)})`, `85 sin(${U7F("7π", 12)})`, `100 + 85 sin(${U7F("5π", 4)})`], a:0},
+       {t:`d. <i>B</i> is about how many feet off the ground?`, o:["18", "82", "182", "185"], a:2},
+       {t:`e. The height of <i>C</i> is given by`, b:true, o:[`100 + 85 sin(${U7F("5π", 4)})`, `100 + 85 cos(${U7F("5π", 4)})`, `85 sin(${U7F("5π", 4)})`, `100 + 85 sin(${U7F("7π", 12)})`], a:0},
+       {t:`f. <i>C</i> is about how many feet off the ground?`, o:["40", "60", "140", "160"], a:0}],
+     hint:`The height of a point on the wheel is the height of the center plus the vertical part of the radius: center height + radius · sin(angle). Use sine because sine is the <i>y</i>-coordinate on the unit circle. Check that the angle for <i>C</i> is in the lower half of the circle, so its sine is negative.`},
+
+    {std:[], n:"3", type:"dd",
+     q:`A Ferris wheel has a radius of 50 feet, and its center is 60 feet off the ground. How many points on the Ferris wheel are:`,
+     parts:[
+       {t:`a. 30 feet off the ground?`, o:["0", "1", "2", "4"], a:2},
+       {t:`b. 110 feet off the ground?`, o:["0", "1", "2", "4"], a:1},
+       {t:`c. 5 feet off the ground?`, o:["0", "1", "2", "4"], a:0}],
+     hint:`Find the lowest and highest points of the wheel: the lowest is the center height minus the radius, and the highest is the center height plus the radius. A height between them is reached twice, the highest or lowest height is reached once, and a height outside that range is never reached.`},
+
+    {std:[], n:"5", type:"dd", cols:2,
+     q:`Is each situation modeled accurately by a periodic function? A periodic function repeats the same values again and again.`,
+     parts:[
+       {t:`a. The distance from the earth to the sun as a function of time`, o:["Periodic", "Not periodic"], a:0},
+       {t:`b. The vertical height of a point on a rotating wheel as a function of time`, o:["Periodic", "Not periodic"], a:0},
+       {t:`c. The area of a sheet of paper as a function of the number of times it is folded in half`, o:["Periodic", "Not periodic"], a:1},
+       {t:`d. The number of centimeters in <i>x</i> inches`, o:["Periodic", "Not periodic"], a:1},
+       {t:`e. The height of a swinging pendulum as a function of time`, o:["Periodic", "Not periodic"], a:0},
+       {t:`f. The height of a ball tossed in the air as a function of time`, o:["Periodic", "Not periodic"], a:1}],
+     hint:`Ask whether the pattern repeats over and over at regular intervals. Things that go around or swing back and forth repeat. Things that happen only once, or that keep growing or shrinking, do not.`},
+
+    {std:[], n:"6", type:"mc", wide:true, noMix:true,
+     q:`A fan blade spins counterclockwise once per second. Which of these graphs best depicts the height, <i>h</i>, of the point <i>P</i> on the blade after <i>s</i> seconds? The fan blades are 1 foot long, and the height is measured in feet from the center of the fan blades. <i>P</i> starts at the 3 o’clock position, level with the center.`,
+     c:[u7Wave("A", 2, 1), u7Wave("B", 1, -1), u7Wave("C", 2, -1), u7Wave("D", 1, 1)], a:3,
+     hint:`The blade makes one full turn in 1 second, so the graph should show exactly one full cycle between 0 and 1. It starts level with the center and then rises, because counterclockwise from 3 o’clock goes up. Rule out the graphs with two cycles, and the one that starts by going down.`},
+
+    {std:[], n:"12", type:"dd", side:true,
+     q:`Start at <i>P</i>, the point (1, 0) on the unit circle, and rotate counterclockwise around the center <i>O</i>. Which labeled point is the image of <i>P</i> after each rotation?`,
+     html:u7Fig({pts:[{a:0, t:"P", k:1.18}, {a:330, t:"Q", k:1.2}, {a:270, t:"R", k:1.2}, {a:120, t:"U", k:1.2}, {a:60, t:"V", k:1.2}], O:true, grid:true, alt:"A unit circle with center O. P is on the positive x-axis. V is in the first quadrant, U is in the second quadrant, R is at the bottom of the circle, and Q is in the fourth quadrant."}),
+     parts:[
+       {t:`a. A ${U7F("11π", 6)} rotation`, o:["Q", "R", "U", "V"], a:0},
+       {t:`b. A ${U7F("3π", 2)} rotation`, o:["Q", "R", "U", "V"], a:1},
+       {t:`c. A ${U7F("2π", 3)} rotation`, o:["Q", "R", "U", "V"], a:2},
+       {t:`d. A ${U7F("π", 3)} rotation`, o:["Q", "R", "U", "V"], a:3}],
+     hint:`A full turn is 2π, and a quarter turn is ${U7F("π", 2)}. Change each angle to a part of a turn, then picture where you land. For example, ${U7F("3π", 2)} is three quarter turns, which lands at the bottom of the circle.`},
+
+    {std:[], n:"9H", type:"dd", honors:true,
+     q:`The center of a clock is the origin (0, 0) in a coordinate system. The hour hand is 4 units long. What are the coordinates of the end of the hour hand at:`,
+     parts:[
+       {t:`a. 3:00`, b:true, o:["(4, 0)", "(0, 4)", "(−4, 0)", "(0, −4)"], a:0},
+       {t:`b. 8:00`, b:true, o:["(−3.5, −2)", "(−2, −3.5)", "(3.5, −2)", "(−2, 3.5)"], a:0},
+       {t:`c. 11:00`, b:true, o:["(−2, 3.5)", "(−3.5, 2)", "(2, 3.5)", "(−2, −3.5)"], a:0}],
+     hint:`The hour hand points straight up at 12:00 and moves clockwise, 30° for every hour. Find the angle from the positive <i>x</i>-axis, then use (4 cos θ, 4 sin θ), since the hand is 4 units long. Round to the nearest tenth.`},
+
+    {std:[], n:"10H", type:"dd", honors:true, side:true,
+     q:`Is each statement true or false for the angle θ shown?`,
+     html:u7Fig({pts:[{a:205, t:"P", k:1.2}], rays:[205], O:true, grid:true, alt:"A unit circle with an angle θ measured counterclockwise from the positive x-axis to point P in the third quadrant."}),
+     parts:[
+       {t:`a. sin(θ) < 0`, o:["True", "False"], a:0},
+       {t:`b. sin(θ) > 0`, o:["True", "False"], a:1},
+       {t:`c. cos(θ) < 0`, o:["True", "False"], a:0},
+       {t:`d. cos(θ) > 0`, o:["True", "False"], a:1},
+       {t:`e. sin(θ) > cos(θ)`, o:["True", "False"], a:0},
+       {t:`f. sin(θ) < cos(θ)`, o:["True", "False"], a:1}],
+     hint:`The point <i>P</i> is in the third quadrant, so both its <i>x</i>-coordinate (cosine) and <i>y</i>-coordinate (sine) are negative. For (e) and (f), compare the two negative numbers: <i>P</i> is only a little below the <i>x</i>-axis but far to the left of the <i>y</i>-axis, so the <i>y</i>-coordinate is the negative number closer to zero. The number closer to zero is the greater one.`}
+  ]}
+
+];
+
 const EXTRA = {6: {"2": [
     {n:"E1", type:"dd", side:true, free:true,
      q:`Find each arc measure.`,
@@ -3469,7 +3753,7 @@ const MIS_MAP = {
   };
   Object.keys(CONTENT).forEach(u => CONTENT[u].forEach(l => l.problems.forEach(p => {
     const key = `${u}-${l.id}-${p.n}`;
-    if(p.type === "mc" && p.c.length > 2 && !p.pick){ const m = mix(p.c, p.a, key, p.cm); p.c = m.o; p.a = m.a; if(m.m) p.cm = m.m; }
+    if(p.type === "mc" && p.c.length > 2 && !p.pick && !p.noMix){ const m = mix(p.c, p.a, key, p.cm); p.c = m.o; p.a = m.a; if(m.m) p.cm = m.m; }
     if(p.type === "dd") p.parts.forEach((pt, j) => { if(pt.b && pt.o.length > 2){ const m = mix(pt.o, pt.a, key + "-" + j, pt.m); pt.o = m.o; pt.a = m.a; if(m.m) pt.m = m.m; } });
   })));
   Object.keys(EXTRA).forEach(u => Object.keys(EXTRA[u]).forEach(lid => EXTRA[u][lid].forEach(p => {
@@ -3613,6 +3897,10 @@ const dueWhen = (part, s) => part.note
 const lateAgo = ms => { const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
   return d ? unitWord(d, "day") + (h ? " " + unitWord(h, "hr") : "") : h ? unitWord(h, "hr") + (m ? " " + m + " min" : "") : Math.max(1, m) + " min"; };
 // the hover message for a student's lesson: each late problem and how long after the due date it was finished
+const dashWhy = (s, l, hasLate) => !s ? "No score yet: this student has no saved work for this lesson (not started, or the backup has not loaded)."
+  : s.finished === 0 ? `Not started: no problem in Lesson ${l.id} is finished yet.`
+  : s.done === 0 ? `Finished ${s.finished} problem${s.finished === 1 ? "" : "s"}, but none counts: every one was finished more than ${LATE_WINDOW_DAYS} days after the due date (${s.dueTxt}).${hasLate ? "\n" + lateTip(s) : ""}`
+  : "";
 const lateTip = s => !(s && s.lateInfo && s.lateInfo.length) ? "" : `Finished late (due ${s.dueTxt}):\n` + s.lateInfo.slice(0, 8).map(x => `Problem ${x.n} · ${lateAgo(x.ms)} after the due date${x.closed ? " · no credit" : ""}`).join("\n") + (s.lateInfo.length > 8 ? `\n…and ${s.lateInfo.length - 8} more` : "");
 const lateFor = s => s.days ? unitWord(s.days, "day") : s.hrs ? unitWord(s.hrs, "hr") : s.min + " min";
 function dueState(part){
@@ -6457,15 +6745,26 @@ function masteryBox(){
     <div class="myms-body">${avg === null ? `<div class="myms-num">—</div><div class="myms-sub">Finish problems to see it</div>` : `<div class="myms-num">${avg.toFixed(1)}<small> of 5</small></div><div class="myms-sub"><b>${esc(masteryName(avg))}</b></div>`}
       <div class="myms-goal">Goal: ${goalText(lvl)}${ok ? " ✓" : ""}</div></div></div>`;
 }
+const U7_PLAN = [
+  {id: "1", title: "Moving in Circles", part: 1}, {id: "2", title: "The Unit Circle", part: 1}, {id: "3", title: "Rising and Falling", part: 1},
+  {id: "4", title: "Introduction to Trigonometric Functions", part: 2}, {id: "6", title: "Transforming Trigonometric Functions", part: 2},
+  {id: "7", title: "Features of Trigonometric Graphs", part: 2}, {id: "8", title: "Modeling Circular Motion", part: 2},
+  {id: "QR", title: "Unit 7 Quiz Review", part: 2, label: "U7 Quiz Review"}];
 function renderUnit7(){
-  app.innerHTML = header() + `<div class="sband sbl">${studentNav()}<img class="unitpic" src="${UNIT_IMG[7]}" alt="Unit 7"></div>
-    <section class="u7wrap"><div class="u7card"><h3>Unit circle practice</h3><p>Fill in the degrees, radians, and (cos, sin) coordinates. Check your work, reset, and practice as many times as you want.</p>${ucImgBtn("big")}</div></section>`;
+  const ls = CONTENT[7] || [], built = pl => ls.findIndex(l => String(l.id) === pl.id && l.problems.length);
+  app.innerHTML = header() + `<div class="sband sbl">${studentNav()}<img class="unitpic" src="${UNIT_IMG[7]}" alt="Unit 7">${masteryBox()}</div>
+    <div class="legend"><span class="dot done"></span>Complete <span class="dot prog"></span>In progress <span class="dot todo"></span>Not started <span class="dot done latedot"></span>Finished late <span class="legend-tip">Tap a number to jump</span></div>
+    <div class="u7grid"><div class="u7rows">${U7_PLAN.map(pl => { const i = built(pl); return i < 0 ? `<div class="lrow"><button type="button" class="pill lesson p${pl.part}" disabled>${esc(pl.label || "U7 Lesson " + pl.id)}</button></div>`
+      : `<div class="lrow"><button class="pill lesson p${pl.part}" data-l="${i}">U7 Lesson ${esc(pl.id)}</button>${statusRow(ls[i], "open", i)}</div>`; }).join("")}</div>
+    <div class="u7fig ucfig">${unitCircleSvg()}${ucImgBtn("float")}</div></div>`;
   document.getElementById("out").onclick = logout; bindStudentNav();
   app.querySelector("[data-ucgo]").onclick = () => { UC.from = "unit"; UC.step = 0; go("ucpractice"); window.scrollTo(0, 0); };
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if(!problemsFor(ls[+b.dataset.l]).length) return; go("lesson", {lesson: +b.dataset.l, jump: null}); });
+  app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("lesson", {lesson: +b.dataset.lesson, jump: b.dataset.open}));
 }
 function renderUnit(){
   if(!unitOpen(S.unit)) return renderUnitClosed();
-  if(S.unit === 7 && !((CONTENT[7] || []).some(l => l.problems.length))) return renderUnit7();
+  if(S.unit === 7) return renderUnit7();
   const ls = CONTENT[S.unit] || [];
   if(PLANNED[S.unit] && !ls.some(l => l.problems.length)) return renderUnitPlanned(PLANNED[S.unit]);
   app.innerHTML = header() +
@@ -6579,6 +6878,21 @@ function refreshStats(l){
 }
 
 const draft = {};      // in-memory current selections (not saved)
+// ---- TYPED PARTS (honors): a part with tx:{ans, show} is a typed box first (with a π button). After FREE_TRIES wrong tries it turns into its usual choices. ----
+const txText = {};     // in-memory: what has been typed so far in a typed part, by problem id and part number
+const txOn = pt => !!pt.tx && !!(S.student && S.student.level === "honors");
+const txWrongN = (r, i) => (r && r.w ? r.w.filter(x => typeof x === "string" && x.startsWith("T" + i + ":")).length : 0);
+const normTx = s => String(s == null ? "" : s).toLowerCase().replace(/−/g, "-").replace(/π/g, "pi").replace(/\s+/g, "").replace(/radians?|rad/g, "").replace(/[()]/g, "");
+function parseTx(s){
+  const t = normTx(s); let m = t.match(/^(-?\d*)\*?pi(?:\/(\d+))?$/);
+  if(m){ const k = m[1] === "" ? 1 : m[1] === "-" ? -1 : +m[1]; return k * Math.PI / (m[2] ? +m[2] : 1); }
+  m = t.match(/^(-?\d+)\/(\d+)\*?pi$/); if(m && +m[2]) return +m[1] / +m[2] * Math.PI;
+  m = t.match(/^(-?\d+)$/); return m ? +m[1] : NaN;
+}
+function ddReady(p){
+  const d = draft[p.id], r = recordRow(p);
+  return !!d && d.every((v, i) => v > -1 || (txOn(p.parts[i]) && txWrongN(r, i) < FREE_TRIES && !isNaN(parseTx((txText[p.id] || {})[i]))));
+}
 const lastWrong = {};  // in-memory: how each part did on the last check (true = wrong, false = right, null = changed since)
 function neutralize(pid, i){ const lw = lastWrong[pid]; if(!lw) return; lw[i] = null; lw.stale = true; if(lw.every(v => v === null)) delete lastWrong[pid]; }
 const selChip = {};    // in-memory: chip currently selected in a matching problem
@@ -6608,6 +6922,11 @@ function ddHtml(p, r, done){
   const xi = p.fx ? p.fx.part : -1, fxTyped = !!p.fx && fxWrongN(p, r, false) < FREE_TRIES;             // the x step is a typed box (standard students)
   let tx = null; if(fxTyped){ tx = freeText[p.id]; if(!tx || tx.length !== 1) tx = freeText[p.id] = [""]; }
   const rows = p.parts.map((pt,i) => {
+    if(txOn(pt) && txWrongN(r, i) < FREE_TRIES){
+      const solved = done || d[i] === pt.a, tt = txText[p.id] || (txText[p.id] = {});
+      const c3 = solved ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
+      return `<div class="part freepart ${c3}"><span class="plabel">${pt.t}</span><div class="freerow">${solved ? `<span class="txans">${pt.tx.show}</span>` : `<input class="freein" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-txin="${i}" value="${esc(tt[i] || "")}" aria-label="${esc(String(pt.t).replace(/<[^>]*>/g, ""))}"><button type="button" class="pill sm sym" data-txpi="${i}" aria-label="Insert pi">π</button>`}</div></div>`;
+    }
     if(fxTyped && i === xi){
       const c2 = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
       return `<div class="part freepart ${c2}"><span class="plabel">${pt.t}</span><div class="freerow">${fxInput("data-fxin", done ? String(p.fx.ans) : tx[0], done, pt.t)}</div></div>`;
@@ -6621,9 +6940,10 @@ function ddHtml(p, r, done){
         ${pt.o.map((o,oi) => `<option value="${oi}" ${val===oi?"selected":""}>${esc(o)}</option>`).join("")}
       </select></div>`;
   }).join("");
-  const ready = fxTyped ? (p.parts.every((pt, i) => i === xi || d[i] > -1) && !isNaN(parseX(tx[0]))) : d.every(v => v > -1);
+  const ready = fxTyped ? (p.parts.every((pt, i) => i === xi || d[i] > -1) && !isNaN(parseX(tx[0]))) : ddReady(p);
   const btn = done ? "" : `<button class="pill unit checkbtn" ${fxTyped ? "data-fxcheck" : "data-check"} ${ready ? "" : "disabled"}>Check answer</button>`;
-  const tip = fxTyped && !done ? `<p class="tip">Choose your answers, and type your answer for <i>x</i>. A number is all you need.</p>` : "";
+  const hasTx = !done && p.parts.some((pt, i) => txOn(pt) && txWrongN(r, i) < FREE_TRIES && d[i] !== pt.a);
+  const tip = fxTyped && !done ? `<p class="tip">Choose your answers, and type your answer for <i>x</i>. A number is all you need.</p>` : hasTx ? `<p class="tip">Type your answer in the box. Tap π to type the π symbol, or just type pi. After ${FREE_TRIES} wrong tries on a box, you will see answer choices.</p>` : "";
   return `${tip}<div class="parts ${p.cols === 2 ? "two" : ""}">${rows}</div>${btn}`;
 }
 function matchHtml(p, r, done){
@@ -6827,12 +7147,20 @@ function recordRow(p){ return progress[p.id] = progress[p.id] || {w:[],d:0,h:0};
 function checkMulti(p, l){
   const r = recordRow(p);
   const d = draft[p.id];
+  let txw = false;
+  if(p.type === "dd") p.parts.forEach((pt, i) => {                                              // typed parts are checked together with the rest
+    if(!(txOn(pt) && txWrongN(r, i) < FREE_TRIES && d[i] !== pt.a)) return;
+    const t = (txText[p.id] || {})[i], v = parseTx(t);
+    if(!isNaN(v) && Math.abs(v - pt.tx.ans) < 1e-6) d[i] = pt.a;
+    else { d[i] = -1; txw = true; const key = "T" + i + ":" + normTx(t); if(!r.w.includes(key)) r.w.push(key); }
+  });
+  saveDrafts();
   const answers = (p.type==="dd" ? p.parts : p.rows).map(x => x.a);
   const ok = d.map((v,i) => v === answers[i] || (p.chips && v > -1 && p.chips[v] === p.chips[answers[i]]));       // two chips that say the same thing are interchangeable
   if(ok.every(Boolean)){ r.d = 1; r.t = Date.now(); delete lastWrong[p.id]; }
   else {
     const key = JSON.stringify(d);
-    if(!r.w.includes(key)) r.w.push(key);
+    if(!txw && !r.w.includes(key)) r.w.push(key);
     lastWrong[p.id] = ok.map(x => !x);
   }
   save(); rerender(p, l);
@@ -6871,7 +7199,24 @@ function bind(p, l){
     neutralize(p.id, +s.dataset.part); saveDrafts();
     const pe = s.closest(".part"); if(pe) pe.classList.remove("bad", "right");
     const f = el.querySelector(".fb"); if(f) f.remove();
-    const cb = el.querySelector("[data-check]"); if(cb) cb.disabled = !draft[p.id].every(v => v > -1);
+    const cb = el.querySelector("[data-check]"); if(cb) cb.disabled = !ddReady(p);
+  });
+  // typed parts with a π button (honors)
+  el.querySelectorAll("input[data-txin]").forEach(inp => {
+    inp.oninput = () => {
+      const i = +inp.dataset.txin, v = inp.value.replace(/pi/gi, "π");
+      if(v !== inp.value){ const pos = Math.max(0, (inp.selectionStart || 0) - (inp.value.length - v.length)); inp.value = v; inp.setSelectionRange(pos, pos); }
+      (txText[p.id] = txText[p.id] || {})[i] = inp.value; neutralize(p.id, i);
+      const pe = inp.closest(".part"); if(pe) pe.classList.remove("bad", "right");
+      const f = el.querySelector(".fb"); if(f) f.remove();
+      const cb = el.querySelector("[data-check]"); if(cb) cb.disabled = !ddReady(p);
+    };
+    inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const cb = el.querySelector("[data-check]"); if(cb && !cb.disabled) checkMulti(p, l); } };
+  });
+  el.querySelectorAll("[data-txpi]").forEach(b => b.onclick = () => {
+    const inp = el.querySelector(`input[data-txin="${b.dataset.txpi}"]`); if(!inp) return;
+    const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart, e = inp.selectionEnd == null ? s : inp.selectionEnd;
+    inp.value = inp.value.slice(0, s) + "π" + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1); inp.dispatchEvent(new Event("input"));
   });
   // button-style answer parts
   el.querySelectorAll("button.optb").forEach(b => b.onclick = () => {
@@ -8667,6 +9012,7 @@ function closeStd(){
 const attLessonProblems = (lesson, unit, level) => lesson.problems.map((p, i) => ({...p, id: unit + "-" + lesson.id + "-" + i})).filter(p => !p.retired && (level === "honors" || !p.honors));
 function attDecode(p, k){                                   // a saved wrong answer: a choice number, or a list of selections
   if(typeof k === "string" && /^[EX]:\d+$/.test(k)) return k[0] === "E" ? {eq: +k.slice(2)} : {xch: +k.slice(2)};      // an equation choice, or an x choice (honors, Lesson 4)
+  if(typeof k === "string" && /^T\d+:/.test(k)) return {tx: {i: +k.slice(1, k.indexOf(":")), v: k.slice(k.indexOf(":") + 1)}};      // a typed part (honors)
   if(typeof k === "string" && k.startsWith("G:")){ try{ const v = JSON.parse(k.slice(2)); return Array.isArray(v) ? {g: v} : null; }catch(e){ return null; } }      // the steps plus a typed x (standard, Lesson 4)
   if(typeof k === "string" && k.startsWith("F:")){ try{ const v = JSON.parse(k.slice(2)); return Array.isArray(v) ? {free: v} : null; }catch(e){ return null; } }      // a typed answer
   if(typeof k === "string" && /^S:\d+$/.test(k)) return {seg: +k.slice(2)};      // a segment clicked on the picture (Lesson 5)
@@ -8678,6 +9024,7 @@ function attAnswer(p, sel){
   if(sel === null || sel === undefined) return `<p class="muted small">This answer was not saved in a readable form.</p>`;
   if(sel && sel.seg !== undefined) return `<div class="attchoice">Clicked ${(p.segLabels && p.segLabels[sel.seg]) || "a segment"} (not one of the three distances)</div>`;
   if(sel && (sel.eq !== undefined || sel.xch !== undefined)){ const it = p.parts[sel.eq !== undefined ? p.fx.eq : p.fx.part], oi = sel.eq !== undefined ? sel.eq : sel.xch; return `<div class="attchoice">${sel.eq !== undefined ? "Chose an equation" : "Chose a value for <i>x</i>"}: ${it.o[oi] !== undefined ? it.o[oi] : blank}</div>`; }
+  if(sel && sel.tx) return `<div class="attchoice">${p.parts[sel.tx.i] ? p.parts[sel.tx.i].t : ""}: typed ${esc(sel.tx.v)}</div>`;
   if(sel && sel.g){
     const xi = p.fx.part;
     return `<div class="attparts">` + p.parts.map((it, j) => { const v = sel.g[j], right = j === xi ? fxOk(p, v) : v === it.a, val = j === xi ? `typed ${esc(String(v))}` : !(v >= 0) ? blank : (it.b ? it.o[v] : esc(it.o[v]));
@@ -8717,10 +9064,31 @@ function openAtt(r, unit, lesson, opener){
   m.dataset.opener = opener || ""; S.attOpen = true;
   m.innerHTML = `<div class="attcard" role="dialog" aria-modal="true" aria-label="Answers and attempts for ${esc(r.id)}">
     <div class="atthead"><div><h3>${esc(r.id)}${r.test ? " (test student)" : ""} · ${S.mon ? esc(r.tname) + " · " : ""}Block ${esc(r.period)}</h3><p class="attsub">Lesson ${esc(lesson.id)}: ${esc(lesson.title)}</p>
-      <p class="attsum">${s ? `${s.done}/${s.n} finished${s.acc !== null ? ` · ${s.acc}% accuracy` : ""}` : ""}${hints ? ` · 💡 ${hints} hint${hints === 1 ? "" : "s"}` : ""}${s && s.lateInfo && s.lateInfo.length ? ` · ${s.lateInfo.length} finished late (the latest ${lateAgo(Math.max(...s.lateInfo.map(x => x.ms)))} after the due date)` : ""}</p></div>
+      <p class="attsum">${s ? `${s.done} of ${s.n} finished${s.acc !== null ? ` · ${s.acc}% accuracy` : ""}` : ""}${hints ? ` · 💡 ${hints} hint${hints === 1 ? "" : "s"}` : ""}${s && s.lateInfo && s.lateInfo.length ? ` · ${s.lateInfo.length} finished late (the latest ${lateAgo(Math.max(...s.lateInfo.map(x => x.ms)))} after the due date)` : ""}</p></div>
       <button class="pill unit" id="attclose">Close</button></div>
     <div class="attall">${(hc => ps.map(p => attCard(p, prog[p.id], unit, lesson, hc[p.id] || 0)).join(""))(hintCosts(ps.filter(p => !(prog[p.id] && prog[p.id].d && pastWindow(unit, lesson.id, prog[p.id]))), prog))}</div>
     <p class="muted small attfoot">Wrong answers are shown in the order they were checked. A wrong answer that was checked twice is saved once. Using the hint is not an attempt. The correct answer is shown in green.</p></div>`;
+  m.hidden = false; document.body.classList.add("noscroll");
+  const c = document.getElementById("attclose"); c.onclick = closeAtt; c.focus();
+}
+function openStu(r, unit){
+  const m = document.getElementById("attmodal"); if(!m || !r) return;
+  const prog = r.prog || {}, ls = (CONTENT[unit] || []).filter(l => l.problems.length);
+  m.dataset.opener = "stu:" + r.key; S.attOpen = true; DUE_TID = r.t;
+  const secs = ls.map(l => {
+    const ps = attLessonProblems(l, unit, r.level); if(!ps.length) return "";
+    const s = r.per[l.id], touched = ps.some(p => { const q = prog[p.id]; return q && (q.d || (q.w && q.w.length) || q.h); });
+    const hc = hintCosts(ps.filter(p => !(prog[p.id] && prog[p.id].d && pastWindow(unit, l.id, prog[p.id]))), prog);
+    const sum = s ? `${s.done} of ${s.n} finished${s.acc !== null ? ` · ${s.acc}% accuracy` : ""}${s.late ? ` · ${s.late} late` : ""}` : "no saved work";
+    return `<details class="stulesson" ${touched ? "open" : ""}><summary><b>Lesson ${esc(l.id)}${l.title ? ": " + esc(l.title) : ""}</b> <span class="muted small">· ${sum}</span></summary><div class="attall">${ps.map(p => attCard(p, prog[p.id], unit, l, hc[p.id] || 0)).join("")}</div></details>`;
+  }).join("");
+  DUE_TID = null;
+  m.innerHTML = `<div class="attcard" role="dialog" aria-modal="true" aria-label="Homework and attempts for ${esc(r.id)}">
+    <div class="atthead"><div><h3>${esc(r.id)}${r.test ? " (test student)" : ""} · ${S.mon ? esc(r.tname) + " · " : ""}Block ${esc(r.period)}</h3><p class="attsub">Unit ${unit} homework, lesson by lesson</p>
+      <p class="attsum">Accuracy ${fmt(r.accAvg)} · Completion ${fmt(r.compAvg)} · Unit ${fmt(r.unit)}</p></div>
+      <button class="pill unit" id="attclose">Close</button></div>
+    ${secs || `<p class="muted">Nothing here yet.</p>`}
+    <p class="muted small attfoot">Open a lesson to see every problem. Wrong answers are shown in the order they were checked. Using the hint is not an attempt. The correct answer is shown in green.</p></div>`;
   m.hidden = false; document.body.classList.add("noscroll");
   const c = document.getElementById("attclose"); c.onclick = closeAtt; c.focus();
 }
@@ -8728,7 +9096,7 @@ function closeAtt(){
   const m = document.getElementById("attmodal"); if(!m || m.hidden) return;
   const op = m.dataset.opener; m.hidden = true; m.innerHTML = ""; S.attOpen = false; document.body.classList.remove("noscroll");
   if(S.attStale){ S.attStale = false; render(); return; }
-  const el = op && document.querySelector(`[data-att="${op}"], [data-mst="${op.replace(/^mst:/, "")}"], [data-pp="${op.replace(/^pp:/, "")}"]`); if(el) el.focus();
+  const el = op && document.querySelector(`[data-att="${op}"], [data-mst="${op.replace(/^mst:/, "")}"], [data-pp="${op.replace(/^pp:/, "")}"], [data-stu="${op.replace(/^stu:/, "")}"]`); if(el) el.focus();
 }
 
 // Made-up progress for roster students with no saved progress on this device. It has the same shape as
@@ -8838,8 +9206,9 @@ async function loadClassData(unit){
     });
     const started = Object.values(per).some(x => x && x.finished > 0);                // a student who has finished nothing yet has no grade yet (the Not started card counts them)
     const partGrade = ids => { if(!started) return null; const v = ids.map(i => per[i]).filter(Boolean).map(x => x.score); return v.length ? mean(v) : null; };
-    const p1 = partGrade(parts.p1), p2 = partGrade(parts.p2);
-    const halves = [p1, p2].filter(v => v !== null);
+    const partAcc = ids => { if(!started) return null; const v = ids.map(i => per[i]).filter(x => x && x.acc !== null).map(x => x.acc); return v.length ? mean(v) : null; };       // Part 1 and Part 2 are the average of the lesson ACCURACY scores
+    const p1 = partAcc(parts.p1), p2 = partAcc(parts.p2);
+    const halves = [partGrade(parts.p1), partGrade(parts.p2)].filter(v => v !== null);      // the unit grade still follows the grading basis
     const accN = Object.values(per).reduce((s, x) => s + (x ? x.done : 0), 0), accS = Object.values(per).reduce((s, x) => s + (x ? x.ptsSum : 0), 0);
     const accAvg = started && accN ? rnd(accS / accN) : null;
     const compVals = Object.values(per).filter(x => x).map(x => x.comp), compAvg = started && compVals.length ? rnd(mean(compVals)) : null;       // the unit's completion average (an unstarted lesson counts as 0%)                      // the student's overall accuracy: the average score of every problem that counts
@@ -9242,7 +9611,7 @@ async function renderTeacher(){
   const built = lessons.filter(l => l.problems.length);
   const lv = sec === "lesson" ? (built.find(l => l.id === S.tLesson) || built[0]) : null;
   const avg = f => { const v = shown.map(f).filter(x => x !== null); return v.length ? Math.round(mean(v)) : null; };
-  const idCell = r => `<td class="idc"><span class="sid">${esc(r.id)}</span>${S.mon && S.tTeacher === "all" ? ` <span class="tname">${esc(r.tname)}</span>` : ""}${r.live ? ` <span class="livedot" title="live">●</span>` : ""}</td>`;
+  const idCell = r => `<td class="idc"><button type="button" class="sid sidbtn" data-stu="${esc(r.key)}" title="See ${esc(r.id)}’s homework and every attempt">${esc(r.id)}</button>${S.mon && S.tTeacher === "all" ? ` <span class="tname">${esc(r.tname)}</span>` : ""}${r.live ? ` <span class="livedot" title="live">●</span>` : ""}</td>`;
   const bTag = isAll ? "all-blocks" : "block" + S.tBlock;
   const cgroup = ws => `<colgroup>${ws.map(w => `<col style="width:${w}%">`).join("")}</colgroup>`;
   const keyChips = LEVELS.map(L => `<span class="lvl ${L.key}">${lvIcon(L.key)}${L.label}</span>`).join("");
@@ -9294,22 +9663,24 @@ async function renderTeacher(){
 
   } else if(sec === "unit"){
     // ---------- UNIT GRADE CALCULATION (one block at a time) ----------
+    const unitWhy = r => !Object.values(r.per).some(x => x) ? "No saved work for this student yet (not started, or the backup has not loaded)." : "Not started: this student has not finished a problem in this unit yet, or everything they finished is more than " + LATE_WINDOW_DAYS + " days past the due date.";
+    const partWhy = (r, ids, n) => !Object.values(r.per).some(x => x && x.finished > 0) ? unitWhy(r) : `No lesson in Part ${n} has a score yet:\n` + ids.map(i => { const l = lessons.find(z => z.id === i), s = r.per[i]; return `Lesson ${i}: ${s && s.acc !== null ? s.acc + "%" : (dashWhy(s, l || {id: i}, false) || "no score")}`; }).join("\n");
     const lessonScore = (r, l) => r.per[l.id] ? r.per[l.id].acc : null;      // the lesson columns list ACCURACY for everyone
     title = isAll ? `All blocks · Unit ${unit} grade` : `Block ${esc(S.tBlock)} · Unit ${unit} grade`;
     chips = LEVELS.map((L, i) => `<span class="lvl ${L.key}">${lvIcon(L.key)}${L.label} <b>${levelCounts(shown)[i]}</b></span>`).join("") + (noLevelCount(shown) ? `<span class="lvl none" title="These students have not finished a problem that counts toward a standard yet">No level yet <b>${noLevelCount(shown)}</b></span>` : "");
     const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th>${lessons.map(l => `<th title="Accuracy on Lesson ${esc(l.id)}">L${esc(l.id)}</th>`).join("")}<th>Part 1</th><th>Part 2</th><th>Unit</th><th title="The average score of every problem that counts toward the grade (100% minus 5% for each wrong answer, 5% if it was late, and 5% for a hint after the free one)">Accuracy</th><th title="The unit's completion average: a finished problem counts as one whole problem, minus 5% if it was late and 5% for a hint after the free one. A lesson that has not been started counts as 0%">Completion</th><th title="The average of the student's standard levels, 1 to 5">Mastery</th>`;
-    const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}${idCell(r)}${lessons.map(l => { const s = r.per[l.id]; const tip = s && s.lateInfo && s.lateInfo.length ? ` title="${esc(lateTip(s))}"` : ""; return `<td${tip}>${fmt(s ? s.acc : null)}${s && s.late ? `<span class="latemark"${tip} aria-label="${s.late} finished late">●</span>` : ""}${s && s.closed ? `<span class="nocredit"${tip} aria-label="${s.closed} finished with no credit">✕</span>` : ""}</td>`; }).join("")}` +
-      `<td><b>${fmt(r.p1)}</b></td><td><b>${fmt(r.p2)}</b></td><td class="ucell"><b>${fmt(r.unit)}</b></td><td>${fmt(r.accAvg)}</td><td>${fmt(r.compAvg)}</td>${masteryCell(r.mastery, r.level)}</tr>`).join("");
+    const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}${idCell(r)}${lessons.map(l => { const s = r.per[l.id]; const dw = !s || s.acc === null ? dashWhy(s, l, true) : ""; const tip = dw ? ` title="${esc(dw)}"` : s && s.lateInfo && s.lateInfo.length ? ` title="${esc(lateTip(s))}"` : ""; return `<td${tip}>${fmt(s ? s.acc : null)}${s && s.late ? `<span class="latemark"${tip} aria-label="${s.late} finished late">●</span>` : ""}${s && s.closed ? `<span class="nocredit"${tip} aria-label="${s.closed} finished with no credit">✕</span>` : ""}</td>`; }).join("")}` +
+      `<td${r.p1 === null ? ` title="${esc(partWhy(r, parts.p1, 1))}"` : ""}><b>${fmt(r.p1)}</b></td><td${r.p2 === null ? ` title="${esc(partWhy(r, parts.p2, 2))}"` : ""}><b>${fmt(r.p2)}</b></td><td class="ucell"${r.unit === null ? ` title="${esc(unitWhy(r))}"` : ""}><b>${fmt(r.unit)}</b></td><td${r.accAvg === null ? ` title="${esc(unitWhy(r))}"` : ""}>${fmt(r.accAvg)}</td><td${r.compAvg === null ? ` title="${esc(unitWhy(r))}"` : ""}>${fmt(r.compAvg)}</td>${masteryCell(r.mastery, r.level)}</tr>`).join("");
     const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${lessons.map(l => `<td>${fmt(avg(r => lessonScore(r, l)))}</td>`).join("")}<td>${fmt(avg(r => r.p1))}</td><td>${fmt(avg(r => r.p2))}</td><td>${fmt(avg(r => r.unit))}</td><td>${fmt(avg(r => r.accAvg))}</td><td>${fmt(avg(r => r.compAvg))}</td>${(m => m.length ? `<td class="stdcell mscore ${masteryKey(Math.round(mean(m) * 10) / 10)}"><b>${(Math.round(mean(m) * 10) / 10).toFixed(1)}</b></td>` : `<td>—</td>`)(shown.map(r => r.mastery).filter(v => v !== null))}</tr></tfoot>`;
     const lw = (42 / lessons.length).toFixed(2);
-    table = `<table class="ttable fit unitgrid">${cgroup(isAll ? [6, 8, ...lessons.map(() => (28 / lessons.length).toFixed(2)), 8, 8, 9, 10, 12, 11] : [8, ...lessons.map(() => (29 / lessons.length).toFixed(2)), 8, 8, 10, 11, 12, 14])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+    table = `<table class="ttable fit unitgrid">${cgroup(isAll ? [5, 7, ...lessons.map(() => (38 / lessons.length).toFixed(2)), 7, 7, 8, 9, 10, 9] : [8, ...lessons.map(() => (40 / lessons.length).toFixed(2)), 7, 7, 8, 9, 10, 11])}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
     grid = [["Block","HW ID",...lessons.map(l => `Lesson ${l.id} accuracy %`),"Part 1 %","Part 2 %","Unit %","Accuracy average %","Completion average %","Mastery level","Mastery score"],
       ...shown.map(r => [r.period, r.id, ...lessons.map(l => { const v = lessonScore(r, l); return v === null ? "" : v; }),
         r.p1 === null ? "" : r.p1, r.p2 === null ? "" : r.p2, r.unit === null ? "" : r.unit, r.accAvg === null ? "" : r.accAvg, r.compAvg === null ? "" : r.compAvg, r.mastery === null ? "" : masteryName(r.mastery), r.mastery === null ? "" : r.mastery])];
     fname = `math3-unit${unit}-grades-${bTag}.csv`;
     extra = `<p class="tnote2">A red <span class="latemark">●</span> beside a lesson score means some of that lesson was finished after its due date, so those problems earned ${LATE_PENALTY}% less. A gray <span class="nocredit">✕</span> means some was finished more than ${LATE_WINDOW_DAYS} days after the due date: it still shows as finished, but it does not count toward the unit grade.</p>
       <p class="tnote2">The <b>lesson columns</b> (L1, L2, …) show each student’s <b>accuracy</b> on that lesson, for standard and honors alike: the score of every problem that counts, which is 100% minus ${PENALTY}% for each wrong answer, ${LATE_PENALTY}% if it was late, and ${HINT_COST}% for each hint after the free one in its lesson. The <b>Accuracy</b> column is the same average over the whole unit. The <b>Completion</b> column is the unit’s completion average: a finished problem counts as one whole problem, minus ${LATE_PENALTY}% if it was late and minus ${HINT_COST}% if it used a hint after the free one, averaged over every lesson in the unit (a lesson that has not been started counts as 0%).</p>
-      <p class="tnote2"><b>Part 1, Part 2, and Unit</b> follow the grading basis: <b>standard</b> classes are graded on <b>completion</b> and <b>honors</b> classes on <b>accuracy</b>. The <b>Mastery</b> column and the level counts above use only the work a student has <b>finished</b>, so an unfinished lesson never lowers a mastery level.</p>`;
+      <p class="tnote2"><b>Part 1 and Part 2</b> are the average of the lesson accuracy scores in each part, for standard and honors alike. <b>Unit</b> follows the grading basis: <b>standard</b> classes are graded on <b>completion</b> and <b>honors</b> classes on <b>accuracy</b>. The <b>Mastery</b> column and the level counts above use only the work a student has <b>finished</b>, so an unfinished lesson never lowers a mastery level.</p>`;
     if(isAll) extra += `<h2 class="vtitle" style="margin-top:22px">By block</h2>
       <div class="tscroll"><table class="ttable fit"><thead><tr><th>Block</th><th>Students</th><th>Average unit grade</th>${LEVELS.map(L => `<th>${lvIcon(L.key)}${L.label}</th>`).join("")}<th>No level yet</th></tr></thead><tbody>${classGroups(realAll).map(g => {
         const rs = g.rows, grades = rs.filter(r => r.unit !== null).map(r => r.unit);
@@ -9392,6 +9763,7 @@ async function renderTeacher(){
   document.onkeydown = e => { if(e.key === "Escape"){ closeStd(); closeAtt(); } };
   const byId = {}; all.forEach(r => { byId[r.key] = r; });
   app.querySelectorAll("[data-att]").forEach(b => b.onclick = () => openAtt(byId[b.dataset.att], unit, lv, b.dataset.att));
+  app.querySelectorAll("[data-stu]").forEach(b => b.onclick = () => openStu(byId[b.dataset.stu], unit));
 
   document.getElementById("tcopy").onclick = async () => {
     const text = toTSV(grid);
