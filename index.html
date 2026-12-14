@@ -4040,7 +4040,7 @@ const PLANNED = {6: [
   {id: "1", title: "Distances and Circles", part: 1}, {id: "2", title: "Lines, Angles, and Arcs", part: 1}, {id: "3", title: "Tangent Lines", part: 1},
   {id: "4", title: "Relationships of Intersecting Lines", part: 1}, {id: "5", title: "Special Points", part: 2},
   {id: "7", title: "Arcs and Sectors", part: 2}, {id: "8", title: "A New Way to Measure Angles", part: 2}, {id: "9", title: "Using Radians", part: 2}]};
-const UNIT7_OPEN = false;                 // Unit 7 is being built: only the teacher preview opens it until this is true
+const UNIT7_OPEN = true;                  // Unit 7 is being built: only the teacher preview opens it until this is true
 const unitOpen = u => (u !== 6 || UNIT6_OPEN || !!(S.student && S.student.preview)) && (u !== 7 || UNIT7_OPEN || !!(S.student && S.student.preview));
 const notesTeacher = list => !!S.student && (S.student.preview ? list.includes(S.tId) : !!(S.teacher && list.includes(S.teacher.id)));
 const fullNotes = () => S.unit === 6 && notesTeacher(NOTES_TEACHERS);
