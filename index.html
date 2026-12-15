@@ -2003,6 +2003,18 @@ label.previewpill select#pvlevel{width:9.8em!important}
 .u7cols .u7two{grid-template-columns:1fr}.u7cols .u7eq{font-size:1rem}
 @media(max-width:760px){.u7cols{grid-template-columns:1fr}}
 .u7cols .u7eq{font-size:.88rem;text-align:left}.u7cols .u7eq .fr{font-size:.82rem}
+
+.notwb{font-weight:600;font-size:.85rem;opacity:.75;font-style:italic}
+.u7stack{display:grid;gap:6px}.u7stack figure{margin:0;border:2px solid var(--ink);border-radius:10px;padding:2px 8px;background:var(--surface)}
+.ptin{display:inline-flex;align-items:center;gap:4px;font-size:1.3rem}.ptin .ptb{width:6.2em;min-width:0;text-align:center}
+
+.ucstack{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-top:12px}.ucstack .ucbub{width:100%}.ucbub.ucwhole{background:#CFE3F7}.ucbub.ucwhole:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+
+.ucprbox{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#FFF4D6;font-size:.95rem}.ucprh{font-weight:800;width:100%;text-align:center}.ucprr b{font-weight:700;margin-right:4px}
+.ucprbox .uctro{width:20px;height:20px;vertical-align:-4px}.u7fig .ucprbox{position:static}
+.ucprr{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+
+.ucprbox,.ucprbox *{font-family:"Playfair Display",Georgia,serif}.ucprbox{text-transform:uppercase;letter-spacing:.02em}.ucprh,.ucprr b{font-weight:700;font-size:.9rem}.ucprv{display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:.92rem}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -3427,12 +3439,15 @@ CONTENT[7] = [
   ]},
   { id:"3", title:"Rising and Falling", problems:[
     {std:[], n:"1", type:"dd", side:true,
-     q:`Identify the period of the graph.`,
-     html:u7Plot({x0:0, x1:13, y0:-4, y1:4, fn:x => 3 * Math.sin(2 * Math.PI * x / 6), alt:"A wave on a grid. Its peaks are at x = 1.5 and x = 7.5, and its valleys are at x = 4.5 and x = 10.5. It crosses the x-axis at x = 0, 3, 6, 9 and 12."}),
-     parts:[{t:`The period of the graph is`, b:true, tx:{all:true, k:"num", ans:6, show:"6"}, o:["1.5", "3", "6", "12"], a:2}],
+     q:`<small class="notwb">Not in the workbook. See the definitions above.</small><br>Identify the period of each graph.`,
+     html:`<div class="u7stack">${[["A", 6, 3, 0, 0], ["B", 4, 2, 0, 1], ["C", 8, 3, 0, 0]].map(([L, P, A, m, ph]) => `<figure><b>Graph ${L}</b>${u7Plot({x0:0, x1:13, y0:-4, y1:4, w:360, h:170, fn:x => A * Math.sin(2 * Math.PI * (x - ph * P / 4) / P) + m, alt:"Graph " + L + ", a wave that repeats on a grid."})}</figure>`).join("")}</div>`,
+     parts:[
+       {t:`a. The period of Graph A is`, b:true, tx:{all:true, k:"num", ans:6, show:"6"}, o:["1.5", "3", "6", "12"], a:2},
+       {t:`b. The period of Graph B is`, b:true, tx:{all:true, k:"num", ans:4, show:"4"}, o:["1", "2", "4", "8"], a:2},
+       {t:`c. The period of Graph C is`, b:true, tx:{all:true, k:"num", ans:8, show:"8"}, o:["2", "4", "8", "16"], a:2}],
      hint:`Pick one point on the wave, like a peak, then find the next peak. How far apart are they along the <i>x</i>-axis?`},
     {std:[], n:"2", type:"dd", side:true,
-     q:`Which of the following graphs are periodic functions? Decide for each graph.`,
+     q:`<small class="notwb">Not in the workbook. See the definitions above.</small><br>Which of the following graphs are periodic functions? Decide for each graph.`,
      html:`<div class="u7four">${[["A", x => 2 * Math.sin(x), "A wave that repeats up and down"], ["B", x => 3 - 0.5 * (x - 5) * (x - 5), "A parabola that opens downward"], ["C", x => { const t = ((x % 4) + 4) % 4; return t < 2 ? 2 * t - 2 : 6 - 2 * t; }, "A zigzag that repeats the same up and down pattern"], ["D", x => Math.pow(2, x / 2.2) - 2, "A curve that keeps rising faster and faster"]].map(([L, fn, d]) => `<figure><b>${L}</b>${u7Plot({x0:0, x1:10, y0:-3, y1:3, w:200, h:120, ticks:false, fn, alt:"Graph " + L + ". " + d + "."})}</figure>`).join("")}</div>`,
      parts:[
        {t:`a. Graph A`, o:["Periodic", "Not periodic"], a:0},
@@ -3441,19 +3456,22 @@ CONTENT[7] = [
        {t:`d. Graph D`, o:["Periodic", "Not periodic"], a:1}],
      hint:`A periodic function repeats the same pattern again and again over equal intervals. Ask yourself: does the graph ever come back to the same shape?`},
     {std:[], n:"3", type:"dd", side:true,
-     q:`Identify the amplitude of the graph.`,
-     html:u7Plot({x0:0, x1:13, y0:-3, y1:4, fn:x => 2 * Math.cos(2 * Math.PI * x / 8) + 1, alt:"A wave on a grid. Its highest value is 3 at x = 0 and x = 8. Its lowest value is -1 at x = 4 and x = 12. The middle of the wave is at y = 1."}),
-     parts:[{t:`The amplitude of the graph is`, b:true, tx:{all:true, k:"num", ans:2, show:"2"}, o:["1", "2", "3", "4"], a:1}],
+     q:`<small class="notwb">Not in the workbook. See the definitions above.</small><br>Identify the amplitude of each graph.`,
+     html:`<div class="u7stack">${[["A", 8, 2, 1], ["B", 6, 3, -1], ["C", 4, 1, 2]].map(([L, P, A, m]) => `<figure><b>Graph ${L}</b>${u7Plot({x0:0, x1:13, y0:-5, y1:5, w:360, h:190, fn:x => A * Math.cos(2 * Math.PI * x / P) + m, alt:"Graph " + L + ", a wave on a grid with its highest and lowest values."})}</figure>`).join("")}</div>`,
+     parts:[
+       {t:`a. The amplitude of Graph A is`, b:true, tx:{all:true, k:"num", ans:2, show:"2"}, o:["1", "2", "3", "4"], a:1},
+       {t:`b. The amplitude of Graph B is`, b:true, tx:{all:true, k:"num", ans:3, show:"3"}, o:["2", "3", "4", "6"], a:1},
+       {t:`c. The amplitude of Graph C is`, b:true, tx:{all:true, k:"num", ans:1, show:"1"}, o:["1", "2", "3", "4"], a:0}],
      hint:`Amplitude is half the distance between the maximum and the minimum. It is also the distance from the midline up to the maximum.`},
     {std:[], n:"4", type:"dd",
-     q:`Use the unit circle. Find the coordinates of each angle.`,
+     q:`<small class="notwb">Not in the workbook. See the definitions above.</small><br>Use the unit circle. Find the coordinates of each angle.`,
      parts:[
        {t:`a. The coordinates of ${U7F("3π", 2)}`, b:true, tx:{all:true, k:"pt", ans:[0, -1], show:"(0, −1)"}, o:["(0, −1)", "(0, 1)", "(−1, 0)", "(1, 0)"], a:0},
        {t:`b. The coordinates of ${U7F("7π", 4)}`, b:true, tx:{all:true, k:"pt", ans:[Math.SQRT2 / 2, -Math.SQRT2 / 2], show:`(${U7F("√2", 2)}, −${U7F("√2", 2)})`}, o:[`(${U7F("√2", 2)}, −${U7F("√2", 2)})`, `(−${U7F("√2", 2)}, ${U7F("√2", 2)})`, `(${U7F("√2", 2)}, ${U7F("√2", 2)})`, `(−${U7F("√2", 2)}, −${U7F("√2", 2)})`], a:0},
        {t:`c. The coordinates of ${U7F("4π", 3)}`, b:true, tx:{all:true, k:"pt", ans:[-0.5, -Math.sqrt(3) / 2], show:`(−${U7F("1", 2)}, −${U7F("√3", 2)})`}, o:[`(−${U7F("1", 2)}, −${U7F("√3", 2)})`, `(−${U7F("√3", 2)}, −${U7F("1", 2)})`, `(${U7F("1", 2)}, −${U7F("√3", 2)})`, `(−${U7F("1", 2)}, ${U7F("√3", 2)})`], a:0}],
      hint:`Find the angle on the unit circle, then read the point's <i>x</i>-coordinate (cosine) and <i>y</i>-coordinate (sine). Write each coordinate as an exact value.`},
     {std:[], n:"5", type:"dd",
-     q:`Is the sine of each given angle positive, negative, or neither?`,
+     q:`<small class="notwb">Not in the workbook. See the definitions above.</small><br>Is the sine of each given angle positive, negative, or neither?`,
      parts:[
        {t:`a. sin(${U7F("π", 2)}) is`, o:["Positive", "Negative", "Neither"], a:0},
        {t:`b. sin(${U7F("5π", 3)}) is`, o:["Positive", "Negative", "Neither"], a:1},
@@ -6681,7 +6699,7 @@ function ucAsk(){
   const dots = n => `<div class="ucdots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === n ? "on" : ""}"></i>`).join("")}</div>`;
   const pb = (k, cls, lab) => `<button type="button" class="ucbub ${cls}" data-pk="${k}" aria-pressed="false">${lab}</button>`;
   let h, body, nxt = "Next";
-  if(UC.step === 0){ h = "What parts would you like to practice?"; body = `<p>Select all the topics you want to practice.</p><div class="ucbubs">${pb("deg", "b1", "Angles in degrees")}${pb("rad", "b2", "Angles in radians")}${pb("xy", "b3", "Coordinates (cos <i>x</i>, sin <i>x</i>)")}${(S.student && S.student.level === "honors") ? "" : `<button type="button" class="ucbub b4 ucmock" id="ucmock" title="Every angle in degrees and radians, plus the coordinates in the first quadrant">Mock quiz</button>`}</div>`; }
+  if(UC.step === 0){ h = "What parts would you like to practice?"; body = `<p>Select all the topics you want to practice.</p><div class="ucbubs">${pb("deg", "b1", "Angles in degrees")}${pb("rad", "b2", "Angles in radians")}${pb("xy", "b3", "Coordinates (cos <i>x</i>, sin <i>x</i>)")}</div><div class="ucstack">${(S.student && S.student.level === "honors") ? "" : `<button type="button" class="ucbub b4 ucmock" id="ucmock" title="Every angle in degrees and radians, plus the coordinates in the first quadrant">Mock quiz</button>`}<button type="button" class="ucbub b5 ucwhole" id="ucwhole" title="Every angle and every coordinate">Whole unit circle</button></div>`; }
   else if(UC.step === 1){ h = "Race the clock?"; body = `<p>Pick one. Timed games keep your personal record.</p><div class="ucbubs">${pb("time", "b1", "Yes, time me")}${pb("chill", "b2", "No, take it easy")}</div>`; }
   else { h = "Before you start"; nxt = "Ready!"; body = `<ul class="uctips"><li>Circles are <b>degrees</b>. Squares are <b>radians</b>. The blanks outside are <b>(cos <i>x</i>, sin <i>x</i>)</b>.</li><li>Type <b>pi</b> and it turns into <b>π</b>. Type <b>sqrt</b> and it turns into <b>√</b>.</li><li>Type a fraction with a slash, like <b>1/2</b>, and it shows up as a real fraction.</li><li>The π and √ buttons work too. Press Enter to check.</li></ul>`; }
   return `<div class="ucaskbg" id="ucask" role="dialog" aria-modal="true" aria-labelledby="ucaskh"><div class="ucaskbox"><button type="button" class="ucx" id="ucx" aria-label="Close and go back">✕</button>${dots(UC.step)}<h2 id="ucaskh">${h}</h2>${body}<div class="ucnav"><button type="button" class="pill go" id="ucstart">${nxt}</button></div></div></div>`;
@@ -6727,6 +6745,7 @@ function renderUcPractice(){
       else { ["time", "chill"].forEach(x => P[x] = x === k); }
       sync();
     });
+    const wh = document.getElementById("ucwhole"); if(wh) wh.onclick = () => { UC.pick = {rad: true, deg: true, xy: true, time: P.time, chill: P.chill}; UC.mock = false; UC.step = 1; renderUcPractice(); };
     const mk = document.getElementById("ucmock"); if(mk) mk.onclick = () => { UC.pick = {rad: true, deg: true, xy: true, time: P.time, chill: P.chill}; UC.mock = true; UC.step = 1; renderUcPractice(); };
     const xb = document.getElementById("ucx"); if(xb) xb.onclick = () => { UC.step = 0; go(UC.from === "unit" ? "unit" : "formulas"); };
     go2.onclick = () => {
@@ -6754,6 +6773,14 @@ function ucReqStart(){ UC.from = "unit"; UC.mock = !ucReqHon(); UC.pick = {rad: 
 function ucReqRow(){
   const pr = ucReqPr(), hon = ucReqHon();
   return `<div class="lrow ucreq"><button type="button" class="pill lesson p1" data-ucreq>Unit circle practice</button><span class="ucreqst ${pr ? "done" : ""}">${pr ? `${ucTrophy()} Best time <b>${ucFmt(pr)}</b> · tap to beat it` : `Required: ${hon ? "the whole unit circle" : "the Mock quiz"}, timed. Get every box right to record your time.`}</span></div>`;
+}
+
+// ---- personal records shown above the unit circle on the Unit 7 page ----
+function ucPrBox(){
+  const id = (S.student && S.student.id) || "x", hon = S.student && S.student.level === "honors";
+  const get = suf => { const k = "mph4:ucpr:" + id + ":drc" + suf; try{ const v = localStorage.getItem(k); if(v !== null) return +v || null; }catch(e){} return ucPrMem[k] || null; };
+  const row = (lab, ms) => `<span class="ucprr"><b>${lab}</b><span class="ucprv">${ucTrophy()} PR ${ms ? ucFmt(ms) : "none yet"}</span></span>`;
+  return `<div class="ucprbox"><div class="ucprh">Your personal record</div>${row("Whole unit circle", get(""))}${hon ? "" : row("Mock quiz", get("m"))}</div>`;
 }
 
 function render(){
@@ -6849,10 +6876,9 @@ function masteryBox(){
       <div class="myms-goal">Goal: ${goalText(lvl)}${ok ? " ✓" : ""}</div></div></div>`;
 }
 const U7_PLAN = [
-  {id: "1", title: "Moving in Circles", part: 1}, {id: "2", title: "The Unit Circle", part: 1}, {id: "3", title: "Rising and Falling", part: 1, notes: true}, {id: "UC", title: "Unit circle practice", part: 1, uc: true},
+  {id: "1", title: "Moving in Circles", part: 1}, {id: "2", title: "The Unit Circle", part: 1}, {id: "3", title: "Rising and Falling", part: 1, notes: true},
   {id: "6", title: "Transforming Trigonometric Functions", part: 2},
-  {id: "7", title: "Features of Trigonometric Graphs", part: 2}, {id: "8", title: "Modeling Circular Motion", part: 2},
-  {id: "QR", title: "Unit 7 Quiz Review", part: 2, label: "U7 Quiz Review"}];
+  {id: "7", title: "Features of Trigonometric Graphs", part: 2}, {id: "8", title: "Modeling Circular Motion", part: 2}];
 // ---- UNIT 7 LESSON 3: supplemental notes (period, periodic function, amplitude) ----
 function u7NoteGraph(mode){
   const W = 420, H = 190, x0 = 34, y0 = H / 2, A = 56, P = 140, X = t => x0 + t, Y = v => y0 - v;
@@ -6920,7 +6946,7 @@ function renderUnit7(){
     <div class="legend"><span class="dot done"></span>Complete <span class="dot prog"></span>In progress <span class="dot todo"></span>Not started <span class="dot done latedot"></span>Finished late <span class="legend-tip">Tap a number to jump</span></div>
     <div class="u7grid"><div class="u7rows">${U7_PLAN.map(pl => { if(pl.uc) return ucReqRow();  const i = built(pl); return i < 0 ? `<div class="lrow"><button type="button" class="pill lesson p${pl.part}" disabled>${esc(pl.label || "U7 Lesson " + pl.id)}</button></div>`
       : `<div class="lrow"><button class="pill lesson p${pl.part}" data-l="${i}">U7 Lesson ${esc(pl.id)}</button>${statusRow(ls[i], "open", i)}</div>`; }).join("")}</div>
-    <div class="u7fig ucfig">${unitCircleSvg()}${ucImgBtn("float")}</div></div>`;
+    <div class="u7fig ucfig">${typeof ucPrBox === "function" ? ucPrBox() : ""}${unitCircleSvg()}${ucImgBtn("float")}</div></div>`;
   document.getElementById("out").onclick = logout; bindStudentNav();
   app.querySelector("[data-ucgo]").onclick = () => { UC.from = "unit"; UC.step = 0; go("ucpractice"); window.scrollTo(0, 0); };
   const rq = app.querySelector("[data-ucreq]"); if(rq) rq.onclick = () => { ucReqStart(); window.scrollTo(0, 0); };
@@ -7100,7 +7126,7 @@ function ddHtml(p, r, done){
     if(txOn(pt) && txWrongN(r, i) < FREE_TRIES){
       const solved = done || d[i] === pt.a, tt = txText[p.id] || (txText[p.id] = {});
       const c3 = solved ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
-      return `<div class="part freepart ${c3}"><span class="plabel">${pt.t}</span><div class="freerow">${solved ? `<span class="txans">${pt.tx.show}</span>` : `<input class="freein" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-txin="${i}" value="${esc(tt[i] || "")}" aria-label="${esc(String(pt.t).replace(/<[^>]*>/g, ""))}">${pt.tx.k === "num" ? "" : `<button type="button" class="pill sm sym" data-txpi="${i}" data-txsym="${pt.tx.k === "pt" ? "√" : "π"}" aria-label="${pt.tx.k === "pt" ? "Insert square root" : "Insert pi"}">${pt.tx.k === "pt" ? "√" : "π"}</button>`}`}</div></div>`;
+      return `<div class="part freepart ${c3}"><span class="plabel">${pt.t}</span><div class="freerow">${solved ? `<span class="txans">${pt.tx.show}</span>` : pt.tx.k === "pt" ? (xy => `<span class="ptin">(<input class="freein ptb" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-txin="${i}" data-txsub="0" value="${esc(xy[0])}" aria-label="x-coordinate">,<input class="freein ptb" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-txin="${i}" data-txsub="1" value="${esc(xy[1])}" aria-label="y-coordinate">)</span><button type="button" class="pill sm sym" data-txpi="${i}" data-txsub="" data-txsym="√" aria-label="Insert square root">√</button>`)(String(tt[i] || "").split(/,(.*)/s).concat(["", ""]).slice(0, 2)) : `<input class="freein" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-txin="${i}" value="${esc(tt[i] || "")}" aria-label="${esc(String(pt.t).replace(/<[^>]*>/g, ""))}">${pt.tx.k === "num" ? "" : `<button type="button" class="pill sm sym" data-txpi="${i}" data-txsym="${pt.tx.k === "pt" ? "√" : "π"}" aria-label="${pt.tx.k === "pt" ? "Insert square root" : "Insert pi"}">${pt.tx.k === "pt" ? "√" : "π"}</button>`}`}</div></div>`;
     }
     if(fxTyped && i === xi){
       const c2 = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
@@ -7381,15 +7407,18 @@ function bind(p, l){
     inp.oninput = () => {
       const i = +inp.dataset.txin, v = inp.value.replace(/pi/gi, "π").replace(/sqrt/gi, "√");
       if(v !== inp.value){ const pos = Math.max(0, (inp.selectionStart || 0) - (inp.value.length - v.length)); inp.value = v; inp.setSelectionRange(pos, pos); }
-      (txText[p.id] = txText[p.id] || {})[i] = inp.value; neutralize(p.id, i);
+      if(inp.dataset.txsub !== undefined){ const two = [...el.querySelectorAll(`input[data-txin="${i}"]`)]; (txText[p.id] = txText[p.id] || {})[i] = two.map(x => x.value).join(","); }
+      else (txText[p.id] = txText[p.id] || {})[i] = inp.value;
+      neutralize(p.id, i);
       const pe = inp.closest(".part"); if(pe) pe.classList.remove("bad", "right");
       const f = el.querySelector(".fb"); if(f) f.remove();
       const cb = el.querySelector("[data-check]"); if(cb) cb.disabled = !ddReady(p);
     };
+    inp.onfocus = () => { const pe = inp.closest(".part"); if(pe) pe.dataset.last = inp.dataset.txsub || "0"; };
     inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const cb = el.querySelector("[data-check]"); if(cb && !cb.disabled) checkMulti(p, l); } };
   });
   el.querySelectorAll("[data-txpi]").forEach(b => b.onclick = () => {
-    const inp = el.querySelector(`input[data-txin="${b.dataset.txpi}"]`); if(!inp) return;
+    const pe = b.closest(".part"), inp = el.querySelector(`input[data-txin="${b.dataset.txpi}"][data-txsub="${pe && pe.dataset.last || "0"}"]`) || el.querySelector(`input[data-txin="${b.dataset.txpi}"]`); if(!inp) return;
     const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart, e = inp.selectionEnd == null ? s : inp.selectionEnd;
     const sy = b.dataset.txsym || "π"; inp.value = inp.value.slice(0, s) + sy + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + sy.length, s + sy.length); inp.dispatchEvent(new Event("input"));
   });
