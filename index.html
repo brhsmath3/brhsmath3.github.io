@@ -1942,6 +1942,10 @@ body[data-view="unit"] .u7rows .lrow .pill.lesson{width:150px;font-size:.78rem}
 .freerow .sym{margin-left:8px;min-width:44px;font-size:1.1rem;background:var(--lg,#C9E4BC)}
 .txans{font-weight:700}
 .freerow .sym{text-transform:none}
+
+.ucmockrow{margin-top:14px;text-align:center}
+.ucmock{background:#F9D48B;font-weight:800}
+.ucmocknote{margin:6px 0 0;font-size:.9rem;opacity:.8}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -6440,7 +6444,7 @@ function renderFormulas(){
 }
 
 // ---- Unit circle practice: fill in degrees, radians, and (cos, sin); check; reset; practice again ----
-const UC = {deg: true, rad: true, xy: false, q1: false, shown: false, checked: false, step: 0, cd: 3, from: "formulas", pick: {rad: true, deg: true, xy: false}, timer: true, t0: 0, best: null, done: false, iv: null};
+const UC = {mock: false, deg: true, rad: true, xy: false, q1: false, shown: false, checked: false, step: 0, cd: 3, from: "formulas", pick: {rad: true, deg: true, xy: false}, timer: true, t0: 0, best: null, done: false, iv: null};
 let UCF = null;       // the box that was clicked last, so the π and √ buttons type into the right one
 function ucEval(str){
   let s = String(str || "").toLowerCase().replace(/\s+/g, "").replace(/π/g, "pi").replace(/[−–—]/g, "-").replace(/√/g, "sqrt").replace(/[·×]/g, "*").replace(/°|degrees|degree|deg/g, "");
@@ -6505,7 +6509,8 @@ function ucStage(){
     const t = d * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t), px = cx + R * c, py = cy - R * sn;
     if(d % 90) svg += `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 6"/>`;
     svg += `<line x1="${(cx + (R - 9) * c).toFixed(1)}" y1="${(cy - (R - 9) * sn).toFixed(1)}" x2="${(cx + (R + 9) * c).toFixed(1)}" y2="${(cy - (R + 9) * sn).toFixed(1)}" stroke="currentColor" stroke-width="2.5"/>`;
-    const pr = !UC.q1 || (d >= 0 && d <= 90), [cs, ss] = ucCoords(d);
+    const pr = true, prc = !UC.q1 || (d >= 0 && d <= 90), [cs, ss] = ucCoords(d);       // the mock quiz fills in every angle, but only the Quadrant 1 coordinates
+    
     const at = (r, html) => `<div class="ucp" style="left:${(cx + r * c).toFixed(1)}px;top:${(cy - r * sn).toFixed(1)}px">${html}</div>`;
     const fam = d % 90 === 0 ? 0 : d % 90 === 45 ? 1 : 2;
     const rSq = (fam === 1 ? 0.76 : 0.86) * R, rOv = [0.5, 0.4, 0.6][fam] * R;
@@ -6514,7 +6519,7 @@ function ucStage(){
     let tx, ty;
     if(Math.abs(c) < 0.2){ tx = "-50%"; ty = sn > 0 ? "-110%" : "10%"; }
     else { tx = c > 0 ? "0" : "-100%"; ty = Math.abs(sn) > 0.8 ? (sn > 0 ? "-90%" : "-10%") : "-50%"; }
-    const lx = cx + (R + 14) * c, ly = cy - (R + 14) * sn, p = pr && UC.xy;
+    const lx = cx + (R + 14) * c, ly = cy - (R + 14) * sn, p = prc && UC.xy;
     shapes += `<div class="ucp ucco" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;transform:translate(${tx},${ty})">(${ucCell("ln", "cos", d, p, cs)}<span class="uccm">,</span>${ucCell("ln", "sin", d, p, ss)})</div>`;
   });
   return `<div class="ucwrap"><div class="ucstage" style="width:${W}px;height:${H}px">${svg}</svg>${shapes}</div></div>`;
@@ -6526,7 +6531,7 @@ function ucSetTime(ms){
   Object.keys(v).forEach(k => { const el = root.querySelector(`[data-t="${k}"]`); if(el && el.textContent !== v[k]){ el.textContent = v[k]; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } });
 }
 // personal record: the fastest finished time for each combination of topics, saved on this Chromebook for each student
-const ucPrKey = () => "mph4:ucpr:" + ((S.student && S.student.id) || "x") + ":" + (UC.deg ? "d" : "") + (UC.rad ? "r" : "") + (UC.xy ? "c" : "");
+const ucPrKey = () => "mph4:ucpr:" + ((S.student && S.student.id) || "x") + ":" + (UC.deg ? "d" : "") + (UC.rad ? "r" : "") + (UC.xy ? "c" : "") + (UC.mock ? "m" : "");
 const ucPrMem = {};
 function ucPrGet(){ const k = ucPrKey(); try{ const v = localStorage.getItem(k); if(v !== null) return +v || null; }catch(e){} return ucPrMem[k] || null; }
 function ucPrSet(ms){ const k = ucPrKey(); ucPrMem[k] = ms; try{ localStorage.setItem(k, String(ms)); }catch(e){} }
@@ -6594,7 +6599,7 @@ function ucAsk(){
   const dots = n => `<div class="ucdots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === n ? "on" : ""}"></i>`).join("")}</div>`;
   const pb = (k, cls, lab) => `<button type="button" class="ucbub ${cls}" data-pk="${k}" aria-pressed="false">${lab}</button>`;
   let h, body, nxt = "Next";
-  if(UC.step === 0){ h = "What parts would you like to practice?"; body = `<p>Select all the topics you want to practice.</p><div class="ucbubs">${pb("deg", "b1", "Angles in degrees")}${pb("rad", "b2", "Angles in radians")}${pb("xy", "b3", "Coordinates (cos <i>x</i>, sin <i>x</i>)")}</div>`; }
+  if(UC.step === 0){ h = "What parts would you like to practice?"; body = `<p>Select all the topics you want to practice.</p><div class="ucbubs">${pb("deg", "b1", "Angles in degrees")}${pb("rad", "b2", "Angles in radians")}${pb("xy", "b3", "Coordinates (cos <i>x</i>, sin <i>x</i>)")}</div>${(S.student && S.student.level === "honors") ? "" : `<div class="ucmockrow"><button type="button" class="ucbub b4 ucmock" id="ucmock">Mock quiz</button><p class="ucmocknote">Every angle in degrees and radians, plus the coordinates in the first quadrant.</p></div>`}`; }
   else if(UC.step === 1){ h = "Race the clock?"; body = `<p>Pick one. Timed games keep your personal record.</p><div class="ucbubs">${pb("time", "b1", "Yes, time me")}${pb("chill", "b2", "No, take it easy")}</div>`; }
   else { h = "Before you start"; nxt = "Ready!"; body = `<ul class="uctips"><li>Circles are <b>degrees</b>. Squares are <b>radians</b>. The blanks outside are <b>(cos <i>x</i>, sin <i>x</i>)</b>.</li><li>Type <b>pi</b> and it turns into <b>π</b>. Type <b>sqrt</b> and it turns into <b>√</b>.</li><li>Type a fraction with a slash, like <b>1/2</b>, and it shows up as a real fraction.</li><li>The π and √ buttons work too. Press Enter to check.</li></ul>`; }
   return `<div class="ucaskbg" id="ucask" role="dialog" aria-modal="true" aria-labelledby="ucaskh"><div class="ucaskbox"><button type="button" class="ucx" id="ucx" aria-label="Close and go back">✕</button>${dots(UC.step)}<h2 id="ucaskh">${h}</h2>${body}<div class="ucnav"><button type="button" class="pill go" id="ucstart">${nxt}</button></div></div></div>`;
@@ -6636,14 +6641,15 @@ function renderUcPractice(){
     };
     ask.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => {
       const k = b.dataset.pk;
-      if(st === 0) P[k] = !P[k];
+      if(st === 0){ P[k] = !P[k]; UC.mock = false; }
       else { ["time", "chill"].forEach(x => P[x] = x === k); }
       sync();
     });
+    const mk = document.getElementById("ucmock"); if(mk) mk.onclick = () => { UC.pick = {rad: true, deg: true, xy: true, time: P.time, chill: P.chill}; UC.mock = true; UC.step = 1; renderUcPractice(); };
     const xb = document.getElementById("ucx"); if(xb) xb.onclick = () => { UC.step = 0; go(UC.from === "unit" ? "unit" : "formulas"); };
     go2.onclick = () => {
       if(st < 2){ UC.step++; renderUcPractice(); return; }
-      UC.rad = !!P.rad; UC.deg = !!P.deg; UC.xy = !!P.xy; UC.q1 = false; UC.timer = !!P.time; UC.done = false; UCF = null;
+      UC.rad = !!P.rad; UC.deg = !!P.deg; UC.xy = !!P.xy; UC.q1 = !!UC.mock; UC.timer = !!P.time; UC.done = false; UCF = null;
       UC.step = 3; UC.cd = 3; renderUcPractice(); ucTick();
     };
     sync(); go2.focus();
