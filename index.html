@@ -1941,6 +1941,7 @@ body[data-view="unit"] .u7rows .lrow .pill.lesson{width:150px;font-size:.78rem}
 
 .freerow .sym{margin-left:8px;min-width:44px;font-size:1.1rem;background:var(--lg,#C9E4BC)}
 .txans{font-weight:700}
+.freerow .sym{text-transform:none}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -3355,11 +3356,13 @@ CONTENT[7] = [
      hint:`Rotating counterclockwise from (1, 0): 0 to ${U7F("π", 2)} is quadrant I, ${U7F("π", 2)} to π is quadrant II, π to ${U7F("3π", 2)} is quadrant III, and ${U7F("3π", 2)} to 2π is quadrant IV. Match each pair of signs to its quadrant.`},
 
     {std:[], n:"8H", type:"dd", honors:true,
-     q:`Lin calculates 0.97<sup>2</sup> + 0.26<sup>2</sup> and finds that it is 1.0085.`,
+     q:`Unit circle recall. Use the unit circle to find each value.`,
      parts:[
-       {t:`a. The point (0.97, 0.26) is not on the unit circle because`, b:true, o:[`0.97<sup>2</sup> + 0.26<sup>2</sup> is not equal to 1, and every point on the unit circle has <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1`, `0.97<sup>2</sup> + 0.26<sup>2</sup> is equal to 1`, `a point on the unit circle must have <i>x</i> = <i>y</i>`, `the coordinates must add to 1`], a:0},
-       {t:`b. Is (0.97, 0.26) a good estimate for a point on the unit circle?`, b:true, o:[`Yes. 1.0085 is very close to 1, so the point is almost on the circle.`, `No. 1.0085 is not exactly 1, so it is far from the circle.`, `No. The coordinates must be whole numbers.`], a:0}],
-     hint:`Every point (<i>x</i>, <i>y</i>) on the unit circle satisfies <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1. Compare Lin’s result to 1: is it exactly 1? How far off is it?`}
+       {t:`1. cos(${U7F("π", 6)}) =`, b:true, o:[U7F("1", 2), U7F("√3", 2), U7F("√2", 2), `−${U7F("√3", 2)}`], a:1},
+       {t:`2. sin(${U7F("5π", 4)}) =`, b:true, o:[U7F("√2", 2), `−${U7F("√2", 2)}`, `−${U7F("√3", 2)}`, `−${U7F("1", 2)}`], a:1},
+       {t:`3. cos(${U7F("11π", 6)}) =`, b:true, o:[`−${U7F("√3", 2)}`, U7F("1", 2), U7F("√3", 2), `−${U7F("1", 2)}`], a:2},
+       {t:`4. CHALLENGE (OPTIONAL): θ = −${U7F("π", 4)} is equivalent to which angle on the unit circle (between 0 and 2π)?`, b:true, opt:true, o:[U7F("π", 4), U7F("3π", 4), U7F("5π", 4), U7F("7π", 4)], a:3}],
+     hint:`Find the angle on the unit circle, then read the coordinates: cosine is the <i>x</i>-coordinate and sine is the <i>y</i>-coordinate. For ${U7F("5π", 4)} and ${U7F("11π", 6)}, find the reference angle and decide the sign from the quadrant. For the challenge, a negative angle rotates clockwise, so add 2π.`}
   ]},
   { id:"3", title:"Rising and Falling", problems:[
     {std:[], n:"1", type:"dd", side:true,
@@ -6891,7 +6894,7 @@ function parseTx(s){
 }
 function ddReady(p){
   const d = draft[p.id], r = recordRow(p);
-  return !!d && d.every((v, i) => v > -1 || (txOn(p.parts[i]) && txWrongN(r, i) < FREE_TRIES && !isNaN(parseTx((txText[p.id] || {})[i]))));
+  return !!d && d.every((v, i) => v > -1 || !!p.parts[i].opt || (txOn(p.parts[i]) && txWrongN(r, i) < FREE_TRIES && !isNaN(parseTx((txText[p.id] || {})[i]))));
 }
 const lastWrong = {};  // in-memory: how each part did on the last check (true = wrong, false = right, null = changed since)
 function neutralize(pid, i){ const lw = lastWrong[pid]; if(!lw) return; lw[i] = null; lw.stale = true; if(lw.every(v => v === null)) delete lastWrong[pid]; }
@@ -7156,7 +7159,7 @@ function checkMulti(p, l){
   });
   saveDrafts();
   const answers = (p.type==="dd" ? p.parts : p.rows).map(x => x.a);
-  const ok = d.map((v,i) => v === answers[i] || (p.chips && v > -1 && p.chips[v] === p.chips[answers[i]]));       // two chips that say the same thing are interchangeable
+  const ok = d.map((v,i) => v === answers[i] || (p.type === "dd" && p.parts[i].opt && v === -1) || (p.chips && v > -1 && p.chips[v] === p.chips[answers[i]]));       // two chips that say the same thing are interchangeable
   if(ok.every(Boolean)){ r.d = 1; r.t = Date.now(); delete lastWrong[p.id]; }
   else {
     const key = JSON.stringify(d);
