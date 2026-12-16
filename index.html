@@ -2072,6 +2072,19 @@ svg.mlclick{touch-action:manipulation}
 .u7cols .g-t{font-size:17px}.u7cols .u7eq{text-align:center;overflow:visible}
 .u7cols .u7eq .fr{font-size:.8rem}
 .u7cols .g-t{font-size:14px}
+/* notes: 2 over 2, every box in a row the same height, quick checks lined up at the bottom */
+.u7cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.u7cols .u7n{display:flex;flex-direction:column;padding:10px 14px}
+.u7cols .u7n>.u7chk{margin-top:auto}
+.u7cols .u7n h3{font-size:1.25rem}
+.u7cols .u7def,.u7cols .u7n p{font-size:.95rem;line-height:1.45}
+.u7cols .u7eq,.u7cols .u7eq .fr{font-size:.95rem}
+.u7cols .u7chk summary,.u7cols .u7chk .u7ans{font-size:.92rem}
+.u7cols figcaption{font-size:.88rem}
+.u7cols .g-t{font-size:12px}
+.u7cols .u7two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.u7cols{grid-template-columns:1fr}.u7cols .u7two{grid-template-columns:1fr}}
+.ttable td.eoctdone{background:#B6D7A8;color:#111}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -5029,6 +5042,7 @@ function subCount(){            // EOC review questions answered correctly, and 
   for(let n = 1; n <= 50; n++){ const r = progress[EOC_KEY(n)]; if(r && r.d){ all++; if(!r.t || r.t <= SUB_DUE) ontime++; } }
   return {all, ontime};
 }
+const eocAllFinished = () => { for(let n = 1; n <= 50; n++){ const r = progress[EOC_KEY(n)]; if(!(r && r.d)) return false; } return true; };
 const subDueTxt = "Friday, Dec 18 at 3:00 PM";
 function subPills(){             // Ms. Rayaprolu's classes: the same EOC review box, with the sub-work goal and deadline
   const c = subCount(), n = Date.now() > SUB_DUE ? c.ontime : c.all;
@@ -5447,17 +5461,18 @@ const eocPct = (a, b) => b ? Math.round(100 * a / b) : null;
 
 function eocGradeParts(shown, isAll, idCell, realAll, bTag){
   const t = r => r.eoc, S0 = shown.filter(r => t(r).started);
-  const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th><th title="How many of the 50 questions the student has finished (answered correctly at some point)">Finished<br><small>of 50</small></th><th title="How many of the 50 questions the student got right on the very first try, with no wrong answers before it">First try<br><small>of 50</small></th><th title="Correct answers ÷ all tries, the same number students see">Accuracy<br><small>%</small></th>${EOC_DOMS.map(d => `<th title="Accuracy on ${esc(d)} questions">${esc(d.replace("Statistics & Probability", "Stats").replace("Number & Algebra", "Num & Alg"))}</th>`).join("")}<th title="Standard classes are graded on completion, honors classes on accuracy">Grade</th>`;
+  const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th><th title="Active time on the EOC review and study tools. A second only counts while the tab is showing and the student tapped, clicked or typed in the last 30 seconds. Green means all 50 are finished, so no more time is added.">Time</th><th title="How many of the 50 questions the student has finished (answered correctly at some point)">Finished<br><small>of 50</small></th><th title="How many of the 50 questions the student got right on the very first try, with no wrong answers before it">First try<br><small>of 50</small></th><th title="Correct answers ÷ all tries, the same number students see">Accuracy<br><small>%</small></th>${EOC_DOMS.map(d => `<th title="Accuracy on ${esc(d)} questions">${esc(d.replace("Statistics & Probability", "Stats").replace("Number & Algebra", "Num & Alg"))}</th>`).join("")}<th title="Standard classes are graded on completion, honors classes on accuracy">Grade</th>`;
   const row = r => {
     const e = t(r), blk = isAll ? `<td>${esc(r.period)}</td>` : "";
-    if(!e.started) return `<tr>${blk}${idCell(r)}<td colspan="${EOC_DOMS.length + 3}" class="muted">—</td></tr>`;
-    return `<tr>${blk}${idCell(r)}<td class="${r.level !== "honors" ? "basis" : ""}">${e.completed}/50</td><td>${e.first}/50</td><td class="${r.level === "honors" ? "basis" : ""}">${fmt(e.acc)}</td>${EOC_DOMS.map(d => `<td>${fmt(eocPct(e.dom[d].ok, e.dom[d].at))}</td>`).join("")}<td class="ucell"><b>${fmt(eocGradeOf(r))}</b></td></tr>`;
+    const sec = (r.tm && r.tm["0-EOC"]) || (S.sample && !r.test && e.started ? Math.round(e.completed * (35 + rand01(hash32(r.id + "|eoct"), 1) * 70)) : 0), tdone = e.completed >= 50, tcell = `<td class="tmcell${tdone ? " eoctdone" : ""}" title="${tdone ? "Finished all 50 questions. No more time is added." : sec ? "Active time so far" : "No time recorded yet"}"><b>${sec ? fmtTime(sec) : "—"}</b></td>`;
+    if(!e.started) return `<tr>${blk}${idCell(r)}${tcell}<td colspan="${EOC_DOMS.length + 3}" class="muted">—</td></tr>`;
+    return `<tr>${blk}${idCell(r)}${tcell}<td class="${r.level !== "honors" ? "basis" : ""}">${e.completed}/50</td><td>${e.first}/50</td><td class="${r.level === "honors" ? "basis" : ""}">${fmt(e.acc)}</td>${EOC_DOMS.map(d => `<td>${fmt(eocPct(e.dom[d].ok, e.dom[d].at))}</td>`).join("")}<td class="ucell"><b>${fmt(eocGradeOf(r))}</b></td></tr>`;
   };
   const dAvg = d => eocAvg(S0.map(r => eocPct(t(r).dom[d].ok, t(r).dom[d].at)));
-  const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td><td>${(m => m === null ? "—" : m + "/50")(S0.length ? Math.round(S0.reduce((s, r) => s + t(r).completed, 0) / S0.length) : null)}</td><td>${S0.length ? Math.round(S0.reduce((s, r) => s + t(r).first, 0) / S0.length) + "/50" : "—"}</td><td>${fmt(eocAvg(S0.map(r => t(r).acc)))}</td>${EOC_DOMS.map(d => `<td>${fmt(dAvg(d))}</td>`).join("")}<td>${fmt(eocAvg(S0.map(eocGradeOf)))}</td></tr></tfoot>`;
+  const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td><td>${(m => m ? fmtTime(m) : "—")(shown.map(r => r.tm && r.tm["0-EOC"]).filter(Boolean).length ? Math.round(shown.map(r => r.tm && r.tm["0-EOC"]).filter(Boolean).reduce((a, b) => a + b, 0) / shown.map(r => r.tm && r.tm["0-EOC"]).filter(Boolean).length) : null)}</td><td>${(m => m === null ? "—" : m + "/50")(S0.length ? Math.round(S0.reduce((s, r) => s + t(r).completed, 0) / S0.length) : null)}</td><td>${S0.length ? Math.round(S0.reduce((s, r) => s + t(r).first, 0) / S0.length) + "/50" : "—"}</td><td>${fmt(eocAvg(S0.map(r => t(r).acc)))}</td>${EOC_DOMS.map(d => `<td>${fmt(dAvg(d))}</td>`).join("")}<td>${fmt(eocAvg(S0.map(eocGradeOf)))}</td></tr></tfoot>`;
   const table = `<table class="ttable fit">${isAll ? "" : ""}<thead><tr>${head}</tr></thead><tbody>${shown.map(row).join("")}</tbody>${foot}</table>`;
-  const grid = [["Block", "HW ID", "Class", "Completed (of 50)", "Completion %", "Accuracy %", "Right on first try", ...EOC_DOMS.map(d => d + " accuracy %"), "Grade %"],
-    ...shown.map(r => { const e = t(r); return e.started ? [r.period, r.id, classOf(r), e.completed, e.comp, e.acc === null ? "" : e.acc, e.first, ...EOC_DOMS.map(d => { const v = eocPct(e.dom[d].ok, e.dom[d].at); return v === null ? "" : v; }), eocGradeOf(r) === null ? "" : eocGradeOf(r)] : [r.period, r.id, classOf(r), "", "", "", "", "", "", "", "", ""]; })];
+  const grid = [["Block", "HW ID", "Class", "Active minutes", "Completed (of 50)", "Completion %", "Accuracy %", "Right on first try", ...EOC_DOMS.map(d => d + " accuracy %"), "Grade %"],
+    ...shown.map(r => { const e = t(r); return e.started ? [r.period, r.id, classOf(r), r.tm && r.tm["0-EOC"] ? Math.round(r.tm["0-EOC"] / 6) / 10 : "", e.completed, e.comp, e.acc === null ? "" : e.acc, e.first, ...EOC_DOMS.map(d => { const v = eocPct(e.dom[d].ok, e.dom[d].at); return v === null ? "" : v; }), eocGradeOf(r) === null ? "" : eocGradeOf(r)] : [r.period, r.id, classOf(r), r.tm && r.tm["0-EOC"] ? Math.round(r.tm["0-EOC"] / 6) / 10 : "", "", "", "", "", "", "", "", "", ""]; })];
   let extra = "";
   if(isAll) extra = `<h2 class="vtitle" style="margin-top:22px">By block</h2><div class="tscroll"><table class="ttable fit"><thead><tr><th>Block</th><th>Students</th><th>Started</th><th>Completion</th><th>Accuracy</th><th>Grade</th></tr></thead><tbody>${classGroups(realAll).map(g => {
     const st = g.rows.filter(r => t(r).started);
@@ -7010,7 +7025,7 @@ const U7_PLAN = [
 // ---- UNIT 7 LESSON 3: supplemental notes (period, periodic function, amplitude) ----
 function u7NoteGraph(mode){
   const W = 420, H = 190, x0 = 34, y0 = H / 2, A = 56, P = 140, X = t => x0 + t, Y = v => y0 - v;
-  const pts = []; for(let t = 0; t <= (mode === "amp" ? 300 : 350); t += 5) pts.push(`${X(t).toFixed(1)},${Y(A * Math.sin(2 * Math.PI * t / P)).toFixed(1)}`);
+  const pts = []; for(let t = 0; t <= (mode === "amp" || mode === "mid" ? 300 : 350); t += 5) pts.push(`${X(t).toFixed(1)},${Y(A * Math.sin(2 * Math.PI * t / P)).toFixed(1)}`);
   let g = `<line x1="${x0}" y1="12" x2="${x0}" y2="${H - 12}" class="g-ax"/><line x1="${x0 - 8}" y1="${y0}" x2="${W - 8}" y2="${y0}" class="g-ax"/>`;
   g += `<text x="${W - 12}" y="${y0 + 15}" class="g-t" font-style="italic">x</text><text x="${x0 + 7}" y="20" class="g-t" font-style="italic">y</text>`;
   g += `<polyline points="${pts.join(" ")}" class="g-curve"/>`;
@@ -7936,7 +7951,12 @@ const TM = {last: 0, unsent: {}, n: 0};
 try{ TM.unsent = JSON.parse(localStorage.getItem(TMK)) || {}; }catch(e){}
 const tmSave = () => { try{ localStorage.setItem(TMK, JSON.stringify(TM.unsent)); }catch(e){} };
 const tmKey = () => {
-  if(!(S.student && S.teacher) || S.student.preview || S.view !== "lesson") return null;
+  if(!(S.student && S.teacher) || S.student.preview) return null;
+  if(["eoc", "spractice", "study", "mock", "formulas", "flashcards", "desmos", "ucpractice"].includes(S.view)){      // the EOC review and its study tools: time stops once all 50 questions are finished
+    if(typeof eocAllFinished === "function" && eocAllFinished()) return null;
+    return "0-EOC";
+  }
+  if(S.view !== "lesson") return null;
   const l = (CONTENT[S.unit] || [])[S.lesson]; return l ? S.unit + "-" + l.id : null;
 };
 ["pointerdown", "keydown", "input", "wheel", "touchstart", "scroll", "click"].forEach(ev => addEventListener(ev, () => { TM.last = Date.now(); }, {passive: true, capture: true}));
