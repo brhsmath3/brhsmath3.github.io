@@ -2085,6 +2085,9 @@ svg.mlclick{touch-action:manipulation}
 .u7cols .u7two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.u7cols{grid-template-columns:1fr}.u7cols .u7two{grid-template-columns:1fr}}
 .ttable td.eoctdone{background:#B6D7A8;color:#111}
+/* mock quiz: coordinates that are not tested are greyed out */
+.ucc.ln.off{background:#D4D4D4;border-bottom:2px solid #9A9A9A;border-radius:6px;height:44px}
+.ucoff,.ucoff .uccm{color:#9A9A9A !important}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -6689,6 +6692,10 @@ function ucStage(){
     if(Math.abs(c) < 0.2){ tx = "-50%"; ty = sn > 0 ? "-110%" : "10%"; }
     else { tx = c > 0 ? "0" : "-100%"; ty = Math.abs(sn) > 0.8 ? (sn > 0 ? "-90%" : "-10%") : "-50%"; }
     const lx = cx + (R + 14) * c, ly = cy - (R + 14) * sn, p = prc && UC.xy;
+    if(UC.q1 && UC.xy && !prc){      // mock quiz: coordinates outside Quadrant 1 are not tested, so show greyed-out empty boxes
+      shapes += `<div class="ucp ucco ucoff" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;transform:translate(${tx},${ty})">(<span class="ucc ln off" aria-hidden="true"></span><span class="uccm">,</span><span class="ucc ln off" aria-hidden="true"></span>)</div>`;
+      return;
+    }
     shapes += `<div class="ucp ucco" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;transform:translate(${tx},${ty})">(${ucCell("ln", "cos", d, p, cs)}<span class="uccm">,</span>${ucCell("ln", "sin", d, p, ss)})</div>`;
   });
   return `<div class="ucwrap"><div class="ucstage" style="width:${W}px;height:${H}px">${svg}</svg>${shapes}</div></div>`;
