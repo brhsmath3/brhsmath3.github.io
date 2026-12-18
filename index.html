@@ -2122,6 +2122,33 @@ svg.mlclick{touch-action:manipulation}
 .morebanner+.lessonlayout{grid-template-columns:360px minmax(0,1fr)}
 .morebanner+.lessonlayout .side .eocgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
 .morebanner+.lessonlayout .side .eocn{min-width:0;width:100%;height:auto;aspect-ratio:1;padding:0;font-size:13px}
+/* badges */
+.bdbg{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:250;overflow:auto}
+.bdbox{position:relative;background:var(--surface);border:3px solid var(--ink);border-radius:22px;padding:18px 22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 36px rgba(0,0,0,.35)}
+.bdbox.wide{max-width:900px}.bdbox h2{margin:2px 0 4px;font-size:1.35rem}.bdbox h3{margin:6px 0 2px;font-size:1.2rem}.bdbox p{margin:4px 0 12px}
+.bdbig{width:min(230px,60vw);margin:6px auto 0;animation:bdpop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bdpop{from{transform:scale(.3) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.bdact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bdsub{margin:0 0 10px;color:var(--muted)}
+.bdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.bditem{display:flex;flex-direction:column;align-items:center;gap:3px}.bditem svg{width:110px;height:auto}.bditem b{font-size:.95rem}.bditem span{font-size:.8rem;line-height:1.3;color:var(--muted)}
+.bdsvg.locked{filter:grayscale(1) brightness(1.15);opacity:.45}
+@media (prefers-reduced-motion:reduce){.bdbig{animation:none}}
+.eocsmall .eocp5{background:var(--surface);font-weight:800}
+.eocbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.eocbar .sidetop{flex:0 0 auto}
+.bdstrip{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;cursor:pointer;padding:2px 6px;font:inherit;color:inherit}
+.bdstitle{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.bdstitle b{color:var(--text)}
+.bdrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bdcell{display:block;width:72px}.bdcell svg{width:100%;height:auto;display:block}
+.bdcell.off{opacity:.9}.bdstrip:hover .bdcell:not(.off){transform:translateY(-2px)}.bdcell{transition:transform .15s}
+.bdstrip:focus-visible{outline:3px solid var(--ink);border-radius:14px}
+/* badge row: dotted slots, then a My badges pill */
+.bdstrip{flex:1 1 420px;flex-direction:row;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;cursor:default;padding:0 6px}
+.bdrow{gap:16px}.bdcell{width:84px;padding:0;background:none;border:0}.bdcell:not(.off){cursor:pointer}
+.bdmy{background:#c9d3df;border-color:#c9d3df;font-weight:600;font-size:1.05rem;padding:12px 24px;text-transform:none;letter-spacing:0;white-space:nowrap}
+.bdmy small{font-size:.72em;font-weight:600;opacity:.75;margin-left:.4em}
+.bdmy:hover{background:#b9c6d6}
+.bdrow{flex-wrap:nowrap;gap:clamp(6px,1.2vw,16px)}.bdcell{width:clamp(44px,6.2vw,84px);flex:0 0 auto}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -5545,11 +5572,13 @@ function renderEoc(){
       ${nav}
       ${stu ? "" : `<button class="pill studybtn" id="studygo">Results<br><small>What should I study?</small></button>`}
     </aside>
-    ${mainSec}</div>` : `<div class="eocnewp"><div class="sidetop">${studentNav()}</div>${topSq}${mainSec}</div>`) + `${S.preview ? `<div id="stdmodal" class="modal" hidden></div>` : ""}`;
+    ${mainSec}</div>` : `<div class="eocnewp"><div class="eocbar"><div class="sidetop">${studentNav()}</div>${typeof bdStrip === "function" ? bdStrip() : ""}</div>${topSq}${mainSec}</div>`) + `${S.preview ? `<div id="stdmodal" class="modal" hidden></div>` : ""}`;
   document.getElementById("out").onclick = logout; bindStudentNav(); if(!stu) wbStart();
+  if(!stu && typeof bdCatchUp === "function") bdCatchUp();
   const wbo = document.getElementById("wbopen"); if(wbo) wbo.onclick = () => { EOC_NAV = stu ? [EOCS.n] : EOC_ORDER.slice(); QV = {...qNew(), n: EOCS.n, idx: EOCS.mode === "pr" ? EOCS.pi : 0, on: true}; qRender(); };
   app.querySelectorAll("[data-flag]").forEach(b => b.onclick = () => { eocToggleFlag(+b.dataset.flag, b.dataset.fk); renderEoc(); });
   const mg = document.getElementById("morego"); if(mg) mg.onclick = moreStart;
+  const bg = document.getElementById("bdgo"); if(bg) bg.onclick = bdShelf; app.querySelectorAll("[data-bd]").forEach(x => x.onclick = bdShelf);
   const fg = document.getElementById("formgo"); if(fg) fg.onclick = () => { go("formulas"); window.scrollTo(0, 0); };
   const sg2 = document.getElementById("studygo"); if(sg2) sg2.onclick = () => { go("study"); window.scrollTo(0, 0); };
   const s2 = document.getElementById("sback2"); if(s2) s2.onclick = () => { if(S.study && S.study.more){ S.study = null; eocSet("orig"); go("eoc"); window.scrollTo(0, 0); } else go("study"); };
@@ -5606,6 +5635,14 @@ function renderEoc(){
     const need = eocReady(ins); if(need){ EOCS.fb = {ok:false, msg:need}; renderEoc(); return; }
     EOCS.tries++;
     const good = eocRight(ins);
+    if(stu && S.study.more){        // MORE PRACTICE is saved too, so the What should I study page and the badges can use it
+      const r = progress[MORE_KEY(EOCS.n)] = progress[MORE_KEY(EOCS.n)] || {w: [], d: 0, h: 0};
+      if(!r.d){
+        if(good){ r.d = 1; r.t = Date.now(); if(EOCS.sol) r.h = 1; }
+        else r.w.push(ins.t === "mc" ? "ABCD"[EOCS.sel[0]] : ins.t === "ms" ? EOCS.sel.slice().sort().join(",") : ins.t === "gr" ? String(EOCS.val).slice(0, 20) : EOCS.pl.join(","));
+        save();
+      }
+    }
     if(EOCS.mode === "orig"){
       const r = progress[EOC_KEY(EOCS.n)] = progress[EOC_KEY(EOCS.n)] || {w: [], d: 0, h: 0};
       if(!r.d){
@@ -5622,6 +5659,7 @@ function renderEoc(){
       if(EOCS.tries >= 2) EOCS.fb.thm += `<div class="eochint">${S.study && S.study.more ? "Still stuck? Open the solution." : "Still stuck? Open the worked example."}</div>`;
     }
     renderEoc();
+    if(typeof bdAfterAnswer === "function" && (EOCS.mode === "orig" || (stu && S.study.more))) bdAfterAnswer();
   };
 }
 
@@ -6450,6 +6488,8 @@ function studyTopics(){
     t.ns.push(it.n); if(it.thm && !t.rules.includes(it.thm[1])) t.rules.push(it.thm[1]);
     (EOC_SRC[it.n] || []).forEach(x => { if(!t.lessons.some(y => y[0] === x[0] && String(y[1]) === String(x[1]))) t.lessons.push(x); });
     if(r.tried){ t.tried++; t.wrong += r.w; if(r.missed) t.missed++; }
+    const m = bdMoreRec(it.n);        // a MORE PRACTICE problem on the same topic counts the same way
+    if(m.d || m.w){ t.tried++; t.wrong += m.w; if(m.w) t.missed++; t.moreTried = (t.moreTried || 0) + 1; }
   });
   Object.values(T).forEach(t => { t.rate = t.tried ? t.missed / t.tried : 0; });
   return {T};
@@ -6495,7 +6535,7 @@ function renderStudy(){
   app.innerHTML = header() + `<div class="sband">${studentNav()}</div><div class="stdy">
     <div class="stdytop"><button class="pill sm" id="stdyback">← Back to EOC review</button></div>
     <h2 class="vtitle">What should I study?</h2>
-    <p class="tnote2">${any ? "This uses your EOC review answers so far. A question counts as missed if you got a wrong answer on a try. The topics are the NC Math 3 standards from the unpacking documents." : "Answer some EOC review questions first and this page will show which topics to study. You can still open any topic below."}</p>
+    <p class="tnote2">${any ? "This uses your EOC review answers and your MORE PRACTICE answers so far. A question counts as missed if you got a wrong answer on a try. The topics are the NC Math 3 standards from the unpacking documents." : "Answer some EOC review questions first and this page will show which topics to study. You can still open any topic below."}</p>
     ${studyDetail(T)}
     <h3 class="stdysec">Your most missed topics</h3>${worstT.length ? `<div class="stdycards">${worstT.map(tCard).join("")}</div>` : `<p class="muted">${any ? "Nothing missed yet. Keep going!" : "Nothing to show yet."}</p>`}
     <h3 class="stdysec">All topics</h3>${browse}</div>`;
@@ -6511,13 +6551,168 @@ const studyBtn = () => `<button class="pill sm studybtn" id="studygo">What shoul
 // ---- MORE PRACTICE: the 50 new problems, with the student's most-missed topics first ----
 function moreOrder(){
   const {T} = studyTopics();
-  const key = n => { const t = T[stdPrimary(EOC[n - 1])]; return t && t.missed > 0 ? [0, -t.rate, -t.wrong] : t && t.tried > 0 ? [1, 0, 0] : [2, 0, 0]; };
+  const doneM = n => bdMoreRec(n).d ? 1 : 0;        // problems already answered right go to the end of the list
+  const key = n => { if(doneM(n)) return [3, 0, 0]; const t = T[stdPrimary(EOC[n - 1])]; return t && t.missed > 0 ? [0, -t.rate, -t.wrong] : t && t.tried > 0 ? [1, 0, 0] : [2, 0, 0]; };
   return MORE_ITEMS.map(x => x.n).sort((a, b) => { const ka = key(a), kb = key(b); return (ka[0] - kb[0]) || (ka[1] - kb[1]) || (ka[2] - kb[2]) || (EOC_POS[a] - EOC_POS[b]); });
 }
 function moreStart(){
   const ns = moreOrder(), anyMiss = EOC.some(it => eocRec(it.n).missed);
   S.study = {ns, title: anyMiss ? "50 new problems, your most-missed topics first" : "50 new problems", more: true};
   EOCS.n = ns[0]; EOCS.pi = 2; eocSet("pr"); go("spractice"); window.scrollTo(0, 0); try{ ucConfetti(120); }catch(e){}
+}
+
+// =====================================================================================================================
+// BADGES: embroidered patches a student earns for effort and improvement. Earned from the student's own saved work
+// (EOC review "9-E-n", MORE PRACTICE "9-M-n") plus the days they practiced. A pop-up with confetti shows once per badge.
+// =====================================================================================================================
+const MORE_KEY = n => "9-M-" + n;
+const bdMoreRec = n => { const r = progress[MORE_KEY(n)]; return r ? {w: (r.w || []).length, d: r.d ? 1 : 0} : {w: 0, d: 0}; };
+function bdDefs(){
+  if(document.getElementById("bddefs")) return;
+  const d = document.createElement("div"); d.id = "bddefs"; d.setAttribute("aria-hidden", "true"); d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  d.innerHTML = `<svg width="0" height="0"><defs>
+<pattern id="bdsat" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="1.3" height="3.2" fill="#000" fill-opacity=".13"/><rect x="1.3" width=".5" height="3.2" fill="#fff" fill-opacity=".2"/></pattern>
+<pattern id="bdsat2" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><rect width="1.2" height="3" fill="#000" fill-opacity=".14"/><rect x="1.2" width=".5" height="3" fill="#fff" fill-opacity=".22"/></pattern>
+<pattern id="bdbord" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="4" fill="#000" fill-opacity=".22"/><rect x="1.5" width=".6" height="4" fill="#fff" fill-opacity=".25"/></pattern>
+<filter id="bdthr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.6" result="l"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="lc"/><feBlend in="SourceGraphic" in2="lc" mode="multiply" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter>
+<filter id="bdsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2b1d10" flood-opacity=".38"/></filter>
+</defs></svg>`;
+  document.body.appendChild(d);
+}
+let BD_N = 0;
+const bdPill = (txt, stroke, y) => `<g transform="translate(110 ${y || 196})"><rect x="-34" y="-12" width="68" height="22" rx="11" fill="#fff6e0" stroke="${stroke}" stroke-width="3"/><text y="4" text-anchor="middle" font-size="13" font-weight="700" fill="${stroke}" font-family="Arial">${txt}</text></g>`;
+const bdSky = (w, h, c) => `<rect width="${w}" height="${h}" fill="${c || "#bfe3f7"}"/>`;
+// the picture inside each patch (220 x 220 box). Four have a full scene; the rest are a simple symbol on a sky
+const BD_ART = {
+  wind: `<rect width="220" height="130" fill="#8fc7ea"/><rect y="130" width="220" height="100" fill="#79b05a"/><path d="M0 150 Q60 118 120 146 T240 138 V230 H0Z" fill="#5f9a47"/><path d="M0 176 Q70 154 140 176 T240 170 V230 H0Z" fill="#4a8438"/><circle cx="168" cy="52" r="17" fill="#fbd96a"/><circle cx="168" cy="52" r="17" fill="url(#bdsat2)"/><g fill="#fff"><ellipse cx="62" cy="62" rx="26" ry="12"/><ellipse cx="82" cy="52" rx="18" ry="13"/><ellipse cx="44" cy="68" rx="14" ry="8"/></g><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M40 100h78a15 15 0 1 0-15-15"/><path d="M58 122h92a15 15 0 1 1-15 15"/></g><path d="M96 175c0-18 8-30 24-38" stroke="#2f5d27" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 137c12-2 22 4 26 14-12 2-22-2-26-14z" fill="#9bd16f" stroke="#2f5d27" stroke-width="3"/>`,
+  turn: `<rect width="220" height="108" fill="#f6d98a"/><circle cx="110" cy="70" r="26" fill="#f2994a"/><circle cx="110" cy="70" r="26" fill="url(#bdsat2)"/><path d="M10 130 Q60 90 110 118 T220 104 V220 H0Z" fill="#7aa64f"/><path d="M0 160 Q70 128 120 150 T220 140 V220 H0Z" fill="#5d8a3b"/><path d="M82 196 C82 150 88 126 110 126 C132 126 138 140 138 152" fill="none" stroke="#7b4a2a" stroke-width="22" stroke-linecap="round"/><path d="M82 196 C82 150 88 126 110 126 C132 126 138 140 138 152" fill="none" stroke="#e8d2a0" stroke-width="14" stroke-linecap="round"/><path d="M82 196 C82 150 88 126 110 126 C132 126 138 140 138 152" fill="none" stroke="#7b4a2a" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/><path d="M126 150l12 17 12-17z" fill="#a3262c" stroke="#7b1b20" stroke-width="3" stroke-linejoin="round"/>`,
+  roll: `<rect width="220" height="150" fill="#bfe3f7"/><g fill="#fff"><ellipse cx="148" cy="84" rx="22" ry="9"/><ellipse cx="136" cy="78" rx="12" ry="9"/></g><path d="M0 160 Q80 130 220 168 V220 H0Z" fill="#79b05a"/><path d="M0 178 Q100 160 220 184 V230 H0Z" fill="#5f9a47"/><g transform="translate(118 142)"><circle r="23" fill="#f6b26b" stroke="#a15a14" stroke-width="4"/><circle r="23" fill="url(#bdsat2)"/><path d="M0-23V23M-23 0H23M-16-16L16 16M16-16L-16 16" stroke="#a15a14" stroke-width="2.4"/><circle r="5" fill="#fff3d0" stroke="#a15a14" stroke-width="2.5"/></g><g stroke="#a15a14" stroke-width="5" stroke-linecap="round"><path d="M44 128h28"/><path d="M38 144h34"/><path d="M48 160h24"/></g>`,
+  half: `<rect x="36" y="22" width="148" height="176" fill="#cfe8f6"/><circle cx="154" cy="52" r="14" fill="#fbd96a"/><circle cx="154" cy="52" r="14" fill="url(#bdsat2)"/><path d="M30 168 L88 70 L120 118 L146 82 L196 168Z" fill="#8a7bb0"/><path d="M88 70 L104 98 L90 94 L80 104Z" fill="#fff"/><path d="M30 190 Q110 150 200 186 V210 H30Z" fill="#6aa04a"/><path d="M60 186 C84 174 96 160 100 144 C104 128 120 120 132 104" fill="none" stroke="#fff3d0" stroke-width="9" stroke-linecap="round"/><path d="M60 186 C84 174 96 160 100 144" fill="none" stroke="#e8742a" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M100 144 C104 128 120 120 132 104" fill="none" stroke="#a15a14" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/><path d="M100 144v-30" stroke="#5a3b1c" stroke-width="3.5" stroke-linecap="round"/><path d="M100 114l24 8-24 8z" fill="#d33f49" stroke="#7b1b20" stroke-width="2.5" stroke-linejoin="round"/>`,
+  flash: `${bdSky(220, 220, "#d6e9f6")}<g transform="rotate(-6 110 110)"><rect x="44" y="58" width="132" height="96" rx="10" fill="#fffdf3" stroke="#2f6f9f" stroke-width="5"/><rect x="44" y="58" width="132" height="96" rx="10" fill="url(#bdsat)"/><text x="110" y="118" text-anchor="middle" font-size="34" font-style="italic" font-weight="700" fill="#2f6f9f" font-family="Georgia,serif">A = πr²</text></g><circle cx="158" cy="148" r="22" fill="#c9e4bc" stroke="#3b7a2f" stroke-width="5"/><path d="M147 148l8 9 15-18" fill="none" stroke="#3b7a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  first: `${bdSky(220, 220, "#d9ecc6")}<path d="M0 150 Q80 124 220 152 V220 H0Z" fill="#79b05a"/><g fill="#7a4a24" stroke="#4d2d12" stroke-width="2.5"><ellipse cx="86" cy="150" rx="13" ry="19" transform="rotate(-14 86 150)"/><circle cx="73" cy="124" r="5"/><circle cx="85" cy="120" r="5"/><circle cx="97" cy="122" r="5"/><circle cx="106" cy="129" r="4.5"/><ellipse cx="136" cy="112" rx="13" ry="19" transform="rotate(14 136 112)"/><circle cx="124" cy="85" r="5"/><circle cx="136" cy="81" r="5"/><circle cx="148" cy="84" r="5"/><circle cx="157" cy="91" r="4.5"/></g>`,
+  full: `${bdSky(220, 220, "#fbe39a")}<path d="M110 52 L127 94 L172 97 L137 125 L148 168 L110 144 L72 168 L83 125 L48 97 L93 94Z" fill="#f2994a" stroke="#a15a14" stroke-width="5" stroke-linejoin="round"/><path d="M110 52 L127 94 L172 97 L137 125 L148 168 L110 144 L72 168 L83 125 L48 97 L93 94Z" fill="url(#bdsat2)"/>`,
+  fix: `${bdSky(220, 220, "#cfe3f3")}<g fill="none" stroke="#5b6b78" stroke-width="16" stroke-linecap="round"><path d="M70 152 L130 92"/></g><path d="M70 152 L130 92" stroke="#c8d3db" stroke-width="7" stroke-linecap="round"/><path d="M118 74 a26 26 0 1 1 28 28 l-6-8 -14-14z" fill="#9aa8b3" stroke="#5b6b78" stroke-width="4" stroke-linejoin="round"/><path d="M152 150h40M172 130v40" stroke="#3b7a2f" stroke-width="9" stroke-linecap="round"/>`,
+  above: `${bdSky(220, 220, "#2f3f7a")}<g fill="#fff3b8"><circle cx="50" cy="60" r="3"/><circle cx="170" cy="48" r="4"/><circle cx="150" cy="110" r="2.5"/><circle cx="62" cy="120" r="2.5"/><circle cx="184" cy="150" r="3"/></g><path d="M110 40 C132 66 132 110 122 150 H98 C88 110 88 66 110 40Z" fill="#f4f4f4" stroke="#444" stroke-width="4"/><circle cx="110" cy="92" r="12" fill="#8fc7ea" stroke="#444" stroke-width="4"/><path d="M98 150 L78 178 L98 168Z M122 150 L142 178 L122 168Z" fill="#d33f49" stroke="#7b1b20" stroke-width="3"/><path d="M104 158 L110 192 L116 158Z" fill="#f6b26b"/>`,
+  pro: `${bdSky(220, 220, "#e6d6f2")}<path d="M84 40 L110 100 L136 40Z" fill="#d33f49" stroke="#7b1b20" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="128" r="36" fill="#f9d48b" stroke="#a15a14" stroke-width="6"/><circle cx="110" cy="128" r="36" fill="url(#bdsat2)"/><path d="M110 108 L116 123 L132 124 L120 134 L124 150 L110 141 L96 150 L100 134 L88 124 L104 123Z" fill="#f2994a" stroke="#a15a14" stroke-width="3" stroke-linejoin="round"/>`,
+  hot: `${bdSky(220, 220, "#f7c9a0")}<path d="M110 38 C124 70 152 84 146 124 C142 152 126 172 110 172 C92 172 76 154 76 128 C76 108 90 98 96 80 C102 92 106 96 110 96 C110 76 106 58 110 38Z" fill="#e8742a" stroke="#9a3b0c" stroke-width="5" stroke-linejoin="round"/><path d="M110 98 C122 114 130 124 126 144 C124 156 118 162 110 162 C100 162 94 152 96 140 C98 126 108 118 110 98Z" fill="#fbd96a" stroke="#b5791a" stroke-width="3" stroke-linejoin="round"/><path d="M110 38 C124 70 152 84 146 124 C142 152 126 172 110 172 C92 172 76 154 76 128 C76 108 90 98 96 80 C102 92 106 96 110 96 C110 76 106 58 110 38Z" fill="url(#bdsat2)"/>`,
+  unst: `${bdSky(220, 220, "#2f3f7a")}<path d="M128 30 L76 118 H106 L92 190 L148 96 H116Z" fill="#fbd96a" stroke="#b5791a" stroke-width="5" stroke-linejoin="round"/><path d="M128 30 L76 118 H106 L92 190 L148 96 H116Z" fill="url(#bdsat2)"/>`
+};
+// shape: c circle, d diamond, t triangle, r rounded rectangle
+const BD_SHAPE = {
+  c: {outer: `<circle cx="110" cy="110" r="100"/>`, inner: `<circle cx="110" cy="110" r="88"/>`, tag: 193},
+  d: {outer: `<path d="M110 6 L214 110 L110 214 L6 110Z" stroke-width="8" stroke-linejoin="round"/>`, inner: `<path d="M110 24 L196 110 L110 196 L24 110Z"/>`, tag: 0},
+  t: {outer: `<path d="M110 10 L212 196 H8Z" stroke-width="10" stroke-linejoin="round"/>`, inner: `<path d="M110 34 L194 186 H26Z"/>`, tag: 196},
+  r: {outer: `<rect x="22" y="8" width="176" height="204" rx="30"/>`, inner: `<rect x="36" y="22" width="148" height="176" rx="20"/>`, tag: 196}
+};
+const BADGES = [
+  {id: "wind", name: "Second Wind", shape: "c", edge: "#6a3f8f", desc: "You missed a question, kept going, and got it right.", how: "Get a question right after missing it.", ok: c => c.comeback >= 1},
+  {id: "turn", name: "Turnaround", shape: "d", edge: "#a3262c", desc: "You missed a topic on the EOC review, then got its MORE PRACTICE problem right.", how: "Miss a topic, then get its MORE PRACTICE problem right.", ok: c => c.turn >= 1},
+  {id: "roll", name: "On a Roll", shape: "t", edge: "#7a4a24", tag: "3 DAYS", tagc: "#7a4a24", desc: "You practiced 3 days in a row.", how: "Practice 3 days in a row.", ok: c => c.streak >= 3},
+  {id: "half", name: "Half Way There", shape: "r", edge: "#e8742a", tag: "25 / 50", tagc: "#b5521a", desc: "25 of the 50 EOC review questions are right. Half way!", how: "Get 25 EOC review questions right.", ok: c => c.eocOk >= 25},
+  {id: "full", name: "EOC Champ", shape: "c", edge: "#6a3f8f", tag: "50 / 50", tagc: "#6a3f8f", desc: "You finished the whole EOC review. All 50 questions are right!", how: "Finish the EOC review: all 50 questions right.", ok: c => c.eocOk >= 50},
+  {id: "flash", name: "Formula Whiz", shape: "r", edge: "#2f6f9f", desc: "You went through every formula flashcard and got them all right.", how: "Go through all the formula flashcards and get every one right.", ok: c => c.flash}
+];
+const BD_ART_ID = {wind: "wind", turn: "turn", roll: "roll", half: "half", full: "full", flash: "flash"};
+function bdSvg(b, locked){
+  bdDefs(); const k = ++BD_N, sh = BD_SHAPE[b.shape], art = BD_ART[BD_ART_ID[b.id]];
+  const tag = b.tag ? `<g transform="translate(110 ${b.shape === "d" ? 182 : sh.tag || 196})"><rect x="-34" y="-12" width="68" height="22" rx="11" fill="#fff6e0" stroke="${b.tagc}" stroke-width="3"/><text y="4" text-anchor="middle" font-size="13" font-weight="700" fill="${b.tagc}" font-family="Arial">${b.tag}</text></g>` : "";
+  const cp = sh.inner.replace(/^<(\w+)/, `<$1`);
+  return `<svg class="bdsvg ${locked ? "locked" : ""}" viewBox="0 0 220 220" role="img" aria-label="${esc(b.name)} badge"><g filter="url(#bdsh)"><g filter="url(#bdthr)">
+    ${sh.outer.replace(/^<(\w+)/, `<$1 fill="${b.edge}" stroke="${b.edge}"`)}${sh.outer.replace(/^<(\w+)/, `<$1 fill="url(#bdbord)" stroke="url(#bdbord)"`)}
+    <clipPath id="bdc${k}">${cp}</clipPath>${sh.inner.replace(/^<(\w+)/, `<$1 fill="#f4e3a1"`)}
+    <g clip-path="url(#bdc${k})">${art}</g>${sh.inner.replace(/^<(\w+)/, `<$1 fill="url(#bdsat)"`)}${tag}
+  </g></g></svg>`;
+}
+// ---- what the student has done ----
+const bdKey = () => "mph4b:" + (S.student ? (S.student.preview ? "preview:" + (S.tId || "") : S.student.h) : "x");
+let BD_MEM = {};       // the teacher's student view keeps this only until the page is closed
+function bdLoad(){
+  if(S.student && S.student.preview){ BD_MEM[bdKey()] = BD_MEM[bdKey()] || {days: {}, seen: {}}; return BD_MEM[bdKey()]; }
+  try{ const o = JSON.parse(localStorage.getItem(bdKey())); if(o && o.days && o.seen) return o; }catch(e){}
+  return {days: {}, seen: {}};
+}
+function bdSave(o){ if(S.student && S.student.preview){ BD_MEM[bdKey()] = o; return; } try{ localStorage.setItem(bdKey(), JSON.stringify(o)); }catch(e){} }
+const bdDay = d => { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const BD_DAY_MIN = 3;     // a day counts for a streak after at least this many answers on the EOC review or MORE PRACTICE
+function bdStreak(days){
+  let n = 0, d = new Date(); if(!(days[bdDay(d)] >= BD_DAY_MIN)) d.setDate(d.getDate() - 1);
+  while(days[bdDay(d)] >= BD_DAY_MIN){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function bdCounts(days){
+  let eocOk = 0, comeback = 0, moreTried = 0, turn = 0; const miss = {}, more = {};
+  EOC.forEach(it => {
+    const r = progress[EOC_KEY(it.n)], code = stdPrimary(it), m = bdMoreRec(it.n);
+    if(r && r.d){ eocOk++; if((r.w || []).length) comeback++; }
+    if(r && (r.w || []).length) miss[code] = 1;
+    if(m.d || m.w){ moreTried++; }
+    if(m.d) more[code] = 1;
+  });
+  Object.keys(miss).forEach(c => { if(more[c]) turn++; });
+  return {eocOk, comeback, moreTried, turn, streak: bdStreak(days), flash: !!(bdLoad().flash)};
+}
+const bdEarned = days => { const c = bdCounts(days); return BADGES.filter(b => b.ok(c)); };
+// call after every answer on the EOC review or MORE PRACTICE
+function bdAfterAnswer(){
+  if(!S.student) return;
+  const st = bdLoad(), k = bdDay(); st.days[k] = (st.days[k] || 0) + 1;
+  Object.keys(st.days).sort().slice(0, -60).forEach(x => delete st.days[x]);
+  const fresh = bdEarned(st.days).filter(b => !st.seen[b.id]);
+  fresh.forEach(b => st.seen[b.id] = Date.now()); bdSave(st);
+  if(fresh.length) setTimeout(() => bdPop(fresh), 450);
+}
+function bdPop(list){
+  if(!list.length) return; bdDefs();
+  const old = document.getElementById("bdpop"); if(old) old.remove();
+  const o = document.createElement("div"); o.id = "bdpop"; o.className = "bdbg"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "bdh");
+  let i = 0;
+  const show = () => {
+    const b = list[i], more = list.length - i - 1;
+    o.innerHTML = `<div class="bdbox"><h2 id="bdh">${list.length > 1 ? `Badge ${i + 1} of ${list.length}!` : "You earned a badge!"}</h2><div class="bdbig">${bdSvg(b)}</div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
+      <div class="bdact"><button type="button" class="pill go" id="bdok">${more ? "Next badge" : "Awesome!"}</button>${more ? "" : `<button type="button" class="pill sm" id="bdshelf">See all my badges</button>`}</div></div>`;
+    o.querySelector("#bdok").onclick = () => { if(more){ i++; show(); } else o.remove(); };
+    const sh = o.querySelector("#bdshelf"); if(sh) sh.onclick = () => { o.remove(); bdShelf(); };
+    o.querySelector("#bdok").focus(); ucConfetti(170);
+  };
+  o.onkeydown = e => { if(e.key === "Escape") o.remove(); };
+  document.body.appendChild(o); show();
+}
+function bdShelf(){
+  if(!S.student) return; bdDefs();
+  const st = bdLoad(), got = new Set(bdEarned(st.days).map(b => b.id)), n = got.size;
+  const old = document.getElementById("bdshelfm"); if(old) old.remove();
+  const o = document.createElement("div"); o.id = "bdshelfm"; o.className = "bdbg"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "bdsh");
+  o.innerHTML = `<div class="bdbox wide"><button type="button" class="ucx" id="bdx" aria-label="Close">✕</button><h2 id="bdsh">My badges</h2><p class="bdsub">${n} of ${BADGES.length} earned${st && bdStreak(st.days) ? ` · ${bdStreak(st.days)} day${bdStreak(st.days) === 1 ? "" : "s"} in a row` : ""}</p>
+    <div class="bdgrid">${BADGES.map(b => `<div class="bditem ${got.has(b.id) ? "" : "off"}">${bdSvg(b, !got.has(b.id))}<b>${esc(b.name)}</b><span>${got.has(b.id) ? esc(b.desc) : esc(b.how)}</span></div>`).join("")}</div>
+    <p class="muted small" style="text-align:center;margin:10px 0 0">A practice day counts after ${BD_DAY_MIN} answers on the EOC review or MORE PRACTICE.</p></div>`;
+  o.querySelector("#bdx").onclick = () => o.remove(); o.onclick = e => { if(e.target === o) o.remove(); }; o.onkeydown = e => { if(e.key === "Escape") o.remove(); };
+  document.body.appendChild(o); o.querySelector("#bdx").focus();
+}
+
+// the formula flashcards: a full round (every section) that ends with every card right earns Formula Whiz
+function bdFlashDone(){
+  if(!S.student) return; const st = bdLoad(); if(!st.flash){ st.flash = 1; }
+  const fresh = bdEarned(st.days).filter(b => !st.seen[b.id]); fresh.forEach(b => st.seen[b.id] = Date.now()); bdSave(st);
+  if(fresh.length) setTimeout(() => bdPop(fresh), 450);
+}
+// the badge row at the top of the EOC review: earned badges, and dotted outlines where the next ones will appear
+function bdSlot(b){
+  const sh = BD_SHAPE[b.shape];
+  return `<svg class="bdslot" viewBox="0 0 220 220" aria-hidden="true">${sh.outer.replace(/^<(\w+)/, '<$1 fill="none" stroke="#b3b0a6" style="stroke-width:6" stroke-dasharray="11 10" stroke-linecap="round"')}</svg>`;
+}
+function bdStrip(){
+  if(!S.student) return ""; bdDefs();
+  const st = bdLoad(), got = new Set(bdEarned(st.days).map(b => b.id));
+  return `<div class="bdstrip" role="group" aria-label="My badges: ${got.size} of ${BADGES.length} earned"><span class="bdrow">${BADGES.map(b => got.has(b.id) ? `<button type="button" class="bdcell" data-bd="1" title="${esc(b.name)}" aria-label="${esc(b.name)} badge">${bdSvg(b)}</button>` : `<span class="bdcell off" title="${esc(b.how)}">${bdSlot(b)}</span>`).join("")}</span><button type="button" class="pill bdmy" id="bdgo">My badges <small>${got.size} of ${BADGES.length}</small></button></div>`;
+}
+// students who already earned badges before this feature existed get them the first time they open the EOC review
+let BD_CAUGHT = "";
+function bdCatchUp(){
+  if(!S.student || BD_CAUGHT === bdKey()) return; BD_CAUGHT = bdKey();
+  const st = bdLoad(), fresh = bdEarned(st.days).filter(b => !st.seen[b.id]);
+  if(!fresh.length) return;
+  fresh.forEach(b => st.seen[b.id] = Date.now()); bdSave(st);
+  setTimeout(() => { if(!document.getElementById("bdpop")) bdPop(fresh); }, 600);
 }
 
 
@@ -7479,9 +7674,9 @@ function renderFlashcards(){
   document.getElementById("fcback").onclick = () => { go("formulas"); window.scrollTo(0, 0); };
   const $ = id => document.getElementById(id);
   app.querySelectorAll("[data-fcs]").forEach(b => b.onclick = () => { FC.sel[+b.dataset.fcs] = !FC.sel[+b.dataset.fcs]; renderFlashcards(); });
-  if($("fcstart")) $("fcstart").onclick = () => { FC.round = 1; fcBegin(fcCards()); renderFlashcards(); };
+  if($("fcstart")) $("fcstart").onclick = () => { FC.round = 1; FC.full = FC.sel.every(x => x); fcBegin(fcCards()); renderFlashcards(); };
   if($("fccard")) $("fccard").onclick = () => { FC.flip = !FC.flip; renderFlashcards(); };
-  const next = ok => { const c = FC.deck[FC.i]; if(ok) FC.right++; else FC.wrong.push(c); FC.flip = false; FC.i++; if(FC.i >= FC.n) FC.step = 2; renderFlashcards(); };
+  const next = ok => { const c = FC.deck[FC.i]; if(ok) FC.right++; else FC.wrong.push(c); FC.flip = false; FC.i++; if(FC.i >= FC.n){ FC.step = 2; if(FC.full && FC.right === FC.n && typeof bdFlashDone === "function") bdFlashDone(); } renderFlashcards(); };
   if($("fcyes")) $("fcyes").onclick = () => next(true);
   if($("fcno")) $("fcno").onclick = () => next(false);
   if($("fcretry")) $("fcretry").onclick = () => { const w = FC.wrong; FC.round++; fcBegin(w); renderFlashcards(); };
@@ -8314,6 +8509,7 @@ function bkRel(local, server){
 function bkProblem(id){
   const [u, l, i] = id.split("-");
   if(/^X\d+$/.test(l)) return ((EXTRA[u] || {})[l.slice(1)] || [])[+i] || null;                       // extra practice
+  if(u === "9" && l === "M") return +i >= 1 && +i <= 50 ? {n: String(+i), more: 1} : null;
   if(u === "9" && l === "E") return +i >= 1 && +i <= 50 ? {n: String(+i), eoc: 1} : null;                       // the EOC review questions are backed up like homework
   if(u === "6" && typeof NOTE_ITEMS !== "undefined" && NOTE_ITEMS[l] !== undefined) return +i < NOTE_ITEMS[l] ? {n: String(+i + 1), note: 1} : null;     // the Unit 6 notes are saved and backed up like homework
   const les = (CONTENT[u] || []).concat(CHALLENGE[u] || []).find(x => String(x.id) === l);
