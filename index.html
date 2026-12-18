@@ -2088,6 +2088,16 @@ svg.mlclick{touch-action:manipulation}
 /* mock quiz: coordinates that are not tested are greyed out */
 .ucc.ln.off{background:#D4D4D4;border-bottom:2px solid #9A9A9A;border-radius:6px;height:44px}
 .ucoff,.ucoff .uccm{color:#9A9A9A !important}
+/* Unit 7 Lessons 7 & 6 */
+.u7pw{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:4px 0}
+.u7pwb{font-size:3.4rem;font-weight:200;line-height:1}
+.u7pwr{display:flex;flex-direction:column;gap:6px}
+.u7opens{align-self:center;margin-left:12px;font-weight:600;color:var(--ink)}
+.u7rows .lrow.wide{flex-wrap:wrap}
+.u7plot .p-dash{stroke-dasharray:9 6;stroke:#111}.u7plot .p-lab{font:italic 700 15px Poppins,sans-serif;fill:var(--ink)}
+.unitov th,.unitov td{font-size:.84rem;white-space:nowrap}
+@media (min-width:900px){.tview .tscroll:has(.unitov){max-width:1300px}}
+.pill.uovbtn{background:#f6b26b;border-color:#e08a2e;color:#2b1a05;font-weight:600}.pill.uovbtn:hover{background:#f3a455}.pill.uovbtn.sel{background:#e8923a;border-color:#c46f12}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -2192,8 +2202,9 @@ const DUE_PARTS = {
     {part:2, lessons:["5","7","8","9"], teachers:["t4"], due:new Date(2026, 11, 9, 23, 59, 59)}       // Part 2 (Lessons 5, 7, 8, 9): Wednesday, December 9
   ],
   7: [
-    // Watts's students only. Part 2 (Lessons 6-8) has no date yet.
-    {part:1, lessons:["1","2","3"], teachers:["t4"], due:new Date(2026, 11, 17, 23, 59, 59)}      // Part 1 (Lessons 1-3): Thursday, December 17, 11:59 PM
+    // Watts's students only.
+    {part:1, lessons:["1","2","3"], teachers:["t4"], due:new Date(2026, 11, 17, 23, 59, 59)},     // Part 1 (Lessons 1-3): Thursday, December 17, 11:59 PM
+    {part:2, lessons:["7","8"], teachers:["t4"], due:new Date(2027, 0, 7, 23, 59, 59)}           // Part 2 (Lessons 7 & 6, and 8): Thursday, January 7, 11:59 PM
   ]
 };
 // BACKUP: send each student's results to their teacher's Google Sheet. {} means off.
@@ -2208,7 +2219,7 @@ const BACKUP = {"*": {"sb": "https://xmvfnhikyqrqjorrmapj.supabase.co", "key": "
 const ID_ALIASES = {"t4:1GB": ["1GG"], "t2:4PE": ["41PE"]};
 const LATE_PENALTY = 5;   // percent: a problem finished after its deadline (inside the window below) earns this much less. In a standard class it counts as this much less than a finished problem.
 const LATE_WINDOW_DAYS = 5;   // work finished more than this many days after the deadline still shows as finished, but it no longer counts toward the unit grade
-const PARTS = { 7: { p1: ["1","2","3"], p2: ["6","7","8"] }, 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4"], p2: ["5","7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
+const PARTS = { 7: { p1: ["1","2","3"], p2: ["7","8"] }, 5: { p1: DUE_PARTS[5][0].lessons, p2: DUE_PARTS[5][1].lessons }, 6: { p1: ["1","2","3","4"], p2: ["5","7","8","9"] } };   // Unit 6: Lesson 6 is the Checkpoint
 
 // STANDARDS addressed in each unit (official NC wording). Each homework problem lists the codes it
 // addresses in its own "std" field, so adding a new lesson only means tagging its problems.
@@ -3369,6 +3380,7 @@ function u7Wave(letter, cycles, sign){                    // a still graph of he
   return `<span class="u7opt"><b>${letter}.</b><svg class="ngraph static" viewBox="0 0 250 130" style="width:230px" role="img" aria-label="Graph ${letter}: height h in feet against time s in seconds from 0 to 1. It shows ${cycles} cycle${cycles > 1 ? "s" : ""} and starts by going ${sign > 0 ? "up" : "down"}."><line x1="${x0}" y1="8" x2="${x0}" y2="122" class="ng-axis"/><line x1="${x0}" y1="${y0}" x2="244" y2="${y0}" class="ng-axis"/><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="${x0 - 8}" y="${y0 - A + 4}" class="ng-t" text-anchor="end">1</text><text x="${x0 - 8}" y="${y0 + A + 4}" class="ng-t" text-anchor="end">−1</text><text x="${x0 - 8}" y="${y0 + 4}" class="ng-t" text-anchor="end">0</text><text x="${x1}" y="${y0 + 16}" class="ng-t" text-anchor="middle">1</text><text x="${x0 + 6}" y="14" class="ng-t" font-style="italic">h</text><text x="240" y="${y0 + 16}" class="ng-t" font-style="italic">s</text></svg></span>`;
 }
 const u7Opt = (letter, a, alt) => `<span class="u7opt"><b>${letter}.</b>${u7Fig({size: 150, pts: [{a, t: letter, k: 1.32}], alt})}</span>`;
+const U7_TYPES = ["Vertical translation", "Horizontal translation", "Vertical stretch or compression", "Horizontal stretch or compression", "Reflection"];
 CONTENT[7] = [
   { id:"1", title:"Moving in Circles", problems:[
     {std:[], n:"1", type:"dd", side:true,
@@ -3576,6 +3588,151 @@ CONTENT[7] = [
        {t:`d. A ${U7F("π", 3)} rotation`, o:["Q", "R", "U", "V"], a:3}],
      hint:`A full turn is 2π, and a quarter turn is ${U7F("π", 2)}. Change each angle to a part of a turn, then picture where you land. For example, ${U7F("3π", 2)} is three quarter turns, which lands at the bottom of the circle.`}
 
+  ]},
+  { id:"7", label:"U7 Lessons 7 & 6", title:"Features and Transformations", problems:[
+    {std:[], n:"1", type:"mc", side:true,
+     q:`<small class="notwb">Lesson 7, workbook #2</small><br>Here is a graph of a trigonometric function. Which equation could define this function?`,
+     html:u7TrigPlot({k0:-4, k1:4, y0:-6, y1:2, w:400, h:210, fn:x => 1.5 * Math.cos(x) - 4, alt:"A wave on a grid with x marked in multiples of pi over 2. It has a maximum of negative 2.5 at x equals 0 and a minimum of negative 5.5 at x equals pi."}),
+     c:[`<i>y</i> = 1.5 sin(<i>x</i>) − 4`, `<i>y</i> = 1.5 cos(<i>x</i>) − 4`, `<i>y</i> = −4 sin(1.5<i>x</i>)`, `<i>y</i> = −4 cos(1.5<i>x</i>)`], a:1,
+     hint:`Find the maximum and the minimum on the graph, then the midline is halfway between them, and the amplitude is half the distance between them. Compare those numbers with the equations. Then ask: at <i>x</i> = 0, is the graph on the midline, or at its maximum or minimum? Sine starts on the midline. Cosine starts at a maximum or a minimum.`},
+
+    {std:[], n:"2", type:"dd",
+     q:`<small class="notwb">Lesson 7, workbook #3</small><br>Does each function have a period of π?`,
+     parts:[
+       {t:`a. <i>y</i> = cos(${U7F("<i>x</i>", 2)})`, o:["Yes", "No"], a:1},
+       {t:`b. <i>y</i> = sin(${U7F("<i>x</i>", 2)})`, o:["Yes", "No"], a:1},
+       {t:`c. <i>y</i> = cos(<i>x</i>)`, o:["Yes", "No"], a:1},
+       {t:`d. <i>y</i> = cos(2<i>x</i>)`, o:["Yes", "No"], a:0},
+       {t:`e. <i>y</i> = sin(2<i>x</i>)`, o:["Yes", "No"], a:0}],
+     hint:`Sine and cosine with just <i>x</i> inside have a period of 2π. When the inside is <i>b</i><i>x</i>, the period is 2π ÷ <i>b</i>. For cos(2<i>x</i>) that is 2π ÷ 2 = π. For ${U7F("<i>x</i>", 2)}, <i>b</i> = ${U7F("1", 2)}, so the period is 2π ÷ ${U7F("1", 2)} = 4π.`},
+
+    {std:[], n:"3", type:"mc", side:true,
+     q:`<small class="notwb">Lesson 7, workbook #6</small><br>A wheel rotates three times per second in a counterclockwise direction. The center of the wheel does not move. What angle does the point <i>P</i> rotate through in one second?`,
+     html:(() => { const c = 110, R = 90; let sp = ""; for(let i = 0; i < 12; i++){ const a = i * Math.PI / 6; sp += `<line x1="${c}" y1="${c}" x2="${(c + R * Math.cos(a)).toFixed(1)}" y2="${(c - R * Math.sin(a)).toFixed(1)}" class="ng-axis" style="stroke-width:1.6"/>`; }
+       return `<svg class="ngraph static" viewBox="0 0 240 220" style="width:220px" role="img" aria-label="A wheel with twelve spokes. The point P is on the rim at the right."><circle cx="${c}" cy="${c}" r="${R}" class="ng-circle"/>${sp}<circle cx="${c + R}" cy="${c}" r="4.5" class="ng-dot"/><text x="${c + R + 8}" y="${c + 5}" class="ng-t dotlab" style="font-size:13px">P</text></svg>`; })(),
+     c:[`${U7F("2π", 3)} radians`, `2π radians`, `3π radians`, `6π radians`], a:3,
+     hint:`One full turn is 2π radians. The wheel makes 3 full turns in one second, so multiply 2π by 3.`},
+
+    {std:[], n:"4", type:"mc",
+     q:`<small class="notwb">Lesson 7, workbook #9</small><br>Which trigonometric function has a period of 5?`,
+     c:[`<i>f</i>(<i>x</i>) = sin(${U7F("1", 5)}<i>x</i>)`, `<i>f</i>(<i>x</i>) = sin(5<i>x</i>)`, `<i>f</i>(<i>x</i>) = sin(${U7F("5", "2π")}<i>x</i>)`, `<i>f</i>(<i>x</i>) = sin(${U7F("2π", 5)}<i>x</i>)`], a:3,
+     hint:`For sin(<i>b</i><i>x</i>), the period is 2π ÷ <i>b</i>. Set 2π ÷ <i>b</i> = 5 and solve for <i>b</i>. You can also test: when <i>x</i> goes from 0 to 5, the inside should go from 0 to 2π.`},
+
+    {std:[], n:"5", type:"dd", side:true,
+     q:`<small class="notwb">Lesson 7, workbook #16</small><br>A piecewise function <i>P</i> is defined by this rule. Find the value of <i>P</i> at each given input.`,
+     html:`<div class="u7pw"><span class="u7pwl"><i>P</i>(<i>x</i>) =</span><span class="u7pwb">{</span><span class="u7pwr"><span><i>x</i> − 1,&nbsp;&nbsp;&nbsp;<i>x</i> ≤ −2</span><span>2<i>x</i> − 1,&nbsp;&nbsp;<i>x</i> &gt; −2</span></span></div>`,
+     parts:[
+       {t:`a. <i>P</i>(−12) =`, b:true, tx:{all:true, k:"num", ans:-13, show:"−13"}, o:["−13", "−11", "−25", "13"], a:0},
+       {t:`b. <i>P</i>(−1) =`, b:true, tx:{all:true, k:"num", ans:-3, show:"−3"}, o:["−3", "−2", "1", "−1"], a:0},
+       {t:`c. <i>P</i>(−2) − 3 =`, b:true, tx:{all:true, k:"num", ans:-6, show:"−6"}, o:["−6", "−8", "−3", "0"], a:0},
+       {t:`d. 5<i>P</i>(0) + 2 =`, b:true, tx:{all:true, k:"num", ans:-3, show:"−3"}, o:["−3", "−5", "7", "−8"], a:0}],
+     hint:`First decide which rule to use. If the input is −2 or less, use <i>x</i> − 1. If the input is greater than −2, use 2<i>x</i> − 1. For (c) and (d), find the value of <i>P</i> first, then do the rest of the arithmetic.`},
+
+    {std:[], n:"6", type:"dd",
+     q:`<small class="notwb">Lesson 6, workbook #1</small><br>For each trigonometric function, find the amplitude and the midline.`,
+     parts:[
+       {t:`a. <i>y</i> = 2 sin(θ)&nbsp; The amplitude is`, b:true, tx:{all:true, k:"num", ans:2, show:"2"}, o:["2", "1", "0", "−2"], a:0},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;The midline is <i>y</i> =`, b:true, tx:{all:true, k:"num", ans:0, show:"0"}, o:["0", "2", "1", "−2"], a:0},
+       {t:`b. <i>y</i> = cos(θ) − 5&nbsp; The amplitude is`, b:true, tx:{all:true, k:"num", ans:1, show:"1"}, o:["1", "5", "−5", "0"], a:0},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;The midline is <i>y</i> =`, b:true, tx:{all:true, k:"num", ans:-5, show:"−5"}, o:["−5", "5", "1", "−1"], a:0},
+       {t:`c. <i>y</i> = 1.4 sin(θ) + 3.5&nbsp; The amplitude is`, b:true, tx:{all:true, k:"num", ans:1.4, show:"1.4"}, o:["1.4", "3.5", "4.9", "2.1"], a:0},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;The midline is <i>y</i> =`, b:true, tx:{all:true, k:"num", ans:3.5, show:"3.5"}, o:["3.5", "1.4", "−3.5", "4.9"], a:0}],
+     hint:`In <i>y</i> = <i>a</i> sin(θ) + <i>k</i>, the number in front of sin or cos is the amplitude, and the number added at the end is the midline, <i>y</i> = <i>k</i>. If there is no number in front, the amplitude is 1. If nothing is added, the midline is <i>y</i> = 0.`},
+
+    {std:[], n:"7", type:"dd", side:true,
+     q:`<small class="notwb">Lesson 6, workbook #2</small><br>Here is a graph of the equation <i>y</i> = 2 sin(θ) − 3. Place the midline on the graph, write its equation, and find the amplitude.`,
+     html:`<div class="u7stack"><figure>${u7TrigPlot({k0:-4, k1:4, y0:-6, y1:2, w:400, h:215, ml:0, fn:x => 2 * Math.sin(x) - 3, alt:"The graph of y equals 2 sin theta minus 3 on a grid with the x-axis marked in multiples of pi over 2. Click the graph to place the midline."})}</figure></div>`,
+     parts:[
+       {t:`a. Place the midline. Click the graph at that height.`, ml:0, hideVal:true, o:[-6, -5, -4, -3, -2, -1, 0, 1, 2].map(v => `y = ${v < 0 ? "−" + (-v) : v}`), a:3},
+       {t:`b. The midline is <i>y</i> =`, b:true, tx:{all:true, k:"num", ans:-3, show:"−3"}, o:["−3", "3", "2", "−5"], a:0},
+       {t:`c. The amplitude is`, b:true, tx:{all:true, k:"num", ans:2, show:"2"}, o:["2", "3", "−3", "4"], a:0}],
+     hint:`The midline is halfway between the highest and the lowest point of the wave. Click the graph at that height. In <i>y</i> = 2 sin(θ) − 3, the number added at the end tells you the midline, and the number in front of sin tells you the amplitude.`},
+
+    {std:[], n:"8", type:"dd",
+     q:`<small class="notwb">Lesson 6, workbook #3</small><br>Does each function have an amplitude of 3?`,
+     parts:[
+       {t:`a. <i>y</i> = 3 sin(θ) − 1`, o:["Yes", "No"], a:0},
+       {t:`b. <i>y</i> = sin(θ) + 3`, o:["Yes", "No"], a:1},
+       {t:`c. <i>y</i> = 3 cos(θ) + 2`, o:["Yes", "No"], a:0},
+       {t:`d. <i>y</i> = cos(θ) − 3`, o:["Yes", "No"], a:1},
+       {t:`e. <i>y</i> = 3 sin(θ)`, o:["Yes", "No"], a:0},
+       {t:`f. <i>y</i> = cos(θ − 3)`, o:["Yes", "No"], a:1}],
+     hint:`The amplitude is the number multiplied in front of sin or cos. A number added at the end moves the graph up or down, and a number inside with θ slides it left or right. Neither one changes the amplitude.`},
+
+    {std:[], n:"9", type:"dd", side:true,
+     q:`<small class="notwb">Lesson 6, workbook #6</small><br>Match each trigonometric expression with its graph.`,
+     html:`<div class="u7four">${[["Graph 1", x => 2 * Math.sin(x) - 3], ["Graph 2", x => 3 * Math.cos(x) - 2], ["Graph 3", x => 3 * Math.sin(x) - 2], ["Graph 4", x => 2 * Math.cos(x) - 3]].map(([L, fn]) => `<figure><b>${L}</b>${u7TrigPlot({k0:-4, k1:4, y0:-6, y1:2, w:260, h:165, sparse:true, fn, alt:L + ", a wave on a grid with the x-axis marked in multiples of pi."})}</figure>`).join("")}</div>`,
+     parts:[
+       {t:`a. 3 cos(θ) − 2`, o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"], a:1},
+       {t:`b. 2 cos(θ) − 3`, o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"], a:3},
+       {t:`c. 3 sin(θ) − 2`, o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"], a:2},
+       {t:`d. 2 sin(θ) − 3`, o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"], a:0}],
+     hint:`Find the midline and amplitude of each expression. For 3 cos(θ) − 2: midline −2, amplitude 3, so the graph goes from −5 up to 1. Then use the sine and cosine starts: cosine starts at a maximum (θ = 0), and sine starts on the midline.`},
+
+    {std:[], n:"10", type:"dd", side:true,
+     q:`<small class="notwb">Lesson 6, workbook #7</small><br>Which rotations, with center <i>O</i>, take <i>P</i> to <i>Q</i>? Decide for each rotation.`,
+     html:u7Fig({pts:[{a:0, t:"P", k:1.18}, {a:315, t:"Q", k:1.2}], O:true, grid:true, alt:"A unit circle with center O. P is on the positive x-axis. Q is in the fourth quadrant, halfway between the positive x-axis and the negative y-axis."}),
+     parts:[
+       {t:`a. ${U7F("3π", 4)} radians`, o:["Yes", "No"], a:1},
+       {t:`b. ${U7F("15π", 4)} radians`, o:["Yes", "No"], a:0},
+       {t:`c. ${U7F("7π", 4)} radians`, o:["Yes", "No"], a:0},
+       {t:`d. ${U7F("11π", 4)} radians`, o:["Yes", "No"], a:1},
+       {t:`e. ${U7F("23π", 4)} radians`, o:["Yes", "No"], a:0}],
+     hint:`Q is three quarters of the way around from P, which is ${U7F("7π", 4)} radians. A full turn is 2π, which is ${U7F("8π", 4)}, so any angle that is ${U7F("7π", 4)} plus a whole number of full turns also lands on Q. Subtract ${U7F("8π", 4)} as many times as you can from each angle and see if you reach ${U7F("7π", 4)}.`},
+
+    {std:[], n:"11", type:"dd",
+     q:`<small class="notwb">Lesson 6, workbook #11</small><br>How many times does an initial investment of $1 need to double in value to become $1,000,000?`,
+     parts:[
+       {t:`a. The number of doublings is`, b:true, tx:{all:true, k:"num", ans:20, show:"20"}, o:["20", "19", "10", "500,000"], a:0},
+       {t:`b. Which statement explains how you know?`, b:true, o:[
+         `After <i>d</i> doublings the value is 2<sup><i>d</i></sup>. Since 2<sup>19</sup> = 524,288 is less than 1,000,000 and 2<sup>20</sup> = 1,048,576 is more, it takes 20 doublings.`,
+         `After <i>d</i> doublings the value is 2<sup><i>d</i></sup>. Since 2<sup>19</sup> = 524,288 is more than 1,000,000, it takes 19 doublings.`,
+         `Each doubling adds $2, so it takes 1,000,000 ÷ 2 = 500,000 doublings.`,
+         `2<sup>10</sup> = 1,024, which is about 1,000, so it takes 10 doublings to reach 1,000,000.`], a:0}],
+     hint:`Start with $1. After 1 doubling you have $2, after 2 you have $4, after 3 you have $8. After <i>d</i> doublings you have 2<sup><i>d</i></sup> dollars. Try powers of 2 until you pass 1,000,000. A calculator helps: 2<sup>19</sup> and 2<sup>20</sup> are the two closest.`}
+  ]},
+  { id:"8", title:"Modeling Circular Motion", problems:[
+    {std:[], n:"1", type:"dd",
+     q:`<small class="notwb">Lesson 8, workbook #1</small><br>Let <i>f</i>(<i>x</i>) = 5 sin(<i>x</i>). Describe the graph of each function in terms of the graph of <i>f</i>. For each transformation, choose the type and then how much. When there are two transformations, give them in the order they are applied.`,
+     parts:[
+       {t:`a. <i>g</i>(<i>x</i>) = 5 sin(<i>x</i>) + 4 &nbsp;Type of transformation:`, o:U7_TYPES, a:0},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;How:`, o:["down 4 units", "right 4 units", "up 4 units", "left 4 units"], a:2},
+       {t:`b. <i>h</i>(<i>x</i>) = 5 sin(<i>x</i> + π) &nbsp;Type of transformation:`, o:U7_TYPES, a:1},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;How:`, o:["up π units", "left π units", "down π units", "right π units"], a:1},
+       {t:`c. <i>k</i>(<i>x</i>) = 20 sin(<i>x</i>) + 10 &nbsp;First transformation:`, o:U7_TYPES, a:2},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;How:`, o:["stretched by a factor of 2", "stretched by a factor of 4", "compressed by a factor of 4", "stretched by a factor of 20"], a:1},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;Then:`, o:U7_TYPES, a:0},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;How:`, o:["right 10 units", "up 10 units", "down 10 units", "up 20 units"], a:1},
+       {t:`d. <i>m</i>(<i>x</i>) = 5 sin(4<i>x</i>) &nbsp;Type of transformation:`, o:U7_TYPES, a:3},
+       {t:`&nbsp;&nbsp;&nbsp;&nbsp;How:`, o:["stretched by a factor of 4", "compressed by a factor of 5", "compressed by a factor of 4", "stretched by a factor of 5"], a:2}],
+     hint:`Compare each function with <i>f</i>(<i>x</i>) = 5 sin(<i>x</i>). A number added at the end moves the graph up or down. A number added to <i>x</i> inside moves it left or right (the opposite way from the sign). A number multiplied in front of sin stretches or compresses it vertically. A number multiplied with <i>x</i> inside stretches or compresses it horizontally: a number bigger than 1 compresses it, so the period gets shorter.`},
+
+    {std:[], n:"2", type:"mc", side:true,
+     q:`<small class="notwb">Lesson 8, workbook #2</small><br>Here is the graph of a trigonometric function. Which equation has this graph?`,
+     html:u7TrigPlot({xmin:-1, xmax:1, y0:-2, y1:2, w:400, h:210, fn:x => -1.5 * Math.sin(2 * Math.PI * x), xt:[[-1, "−1"], [-0.75, "−3/4"], [-0.5, "−1/2"], [-0.25, "−1/4"], [0.25, "1/4"], [0.5, "1/2"], [0.75, "3/4"], [1, "1"]].map(([v, t]) => ({v, t})), alt:"A wave on a grid. It starts at 0 and goes down to a minimum of negative 1.5 at x equals 1/4, back up through 0 at x equals 1/2, and up to a maximum of 1.5 at x equals 3/4. The y-axis is marked from negative 2 to 2."}),
+     c:[`<i>y</i> = 3 sin(<i>x</i> − ${U7F("π", 2)})`, `<i>y</i> = −${U7F("3", 2)} sin(2π<i>x</i>)`, `<i>y</i> = 3 sin(π<i>x</i>)`, `<i>y</i> = −${U7F("3", 2)} sin(<i>x</i> + ${U7F("1", 4)})`], a:1,
+     hint:`Find the maximum and minimum, then the amplitude is half the distance between them. Find the period: how far along the <i>x</i>-axis until the graph repeats? Then use period = 2π ÷ <i>b</i>. Also check which way the graph goes first from <i>x</i> = 0: a negative number in front of sin flips the graph, so it goes down first.`},
+
+    {std:[], n:"3H", type:"dd", honors:true, side:true,
+     q:`<small class="notwb">Lesson 8, workbook #3</small><br>Here is the graph of a trigonometric function <i>f</i>.`,
+     html:u7TrigPlot({xmin:0, xmax:2 * Math.PI, y0:0, y1:5, w:420, h:230, fn:x => 3 + Math.sin(2 * x), xt:[1, 2, 3, 4, 5, 6, 7, 8].map(k => ({v:k * Math.PI / 4, t:["π/4", "π/2", "3π/4", "π", "5π/4", "3π/2", "7π/4", "2π"][k - 1]})), alt:"A wave on a grid with x from 0 to 2 pi. It goes up from y equals 3 at x equals 0, to a maximum of 4 at x equals pi over 4, down to a minimum of 2 at 3 pi over 4, and repeats."}),
+     parts:[
+       {t:`a. The midline of <i>f</i> is <i>y</i> =`, b:true, tx:{all:true, k:"num", ans:3, show:"3"}, o:["3", "2", "4", "1"], a:0},
+       {t:`b. The amplitude of <i>f</i> is`, b:true, tx:{all:true, k:"num", ans:1, show:"1"}, o:["1", "2", "3", "4"], a:0},
+       {t:`c. The period of <i>f</i> is`, b:true, tx:{all:true, ans:Math.PI, show:"π"}, o:["π", "2π", U7F("π", 2), "1"], a:0},
+       {t:`d. Which function has this graph?`, b:true, o:[`<i>f</i>(<i>x</i>) = 3 + sin(2<i>x</i>)`, `<i>f</i>(<i>x</i>) = 3 + sin(<i>x</i>)`, `<i>f</i>(<i>x</i>) = 3 + sin(${U7F("<i>x</i>", 2)})`, `<i>f</i>(<i>x</i>) = 3 + 2 sin(<i>x</i>)`], a:0},
+       {t:`e. The graph is stretched horizontally so its period is 3 times greater. The period of <i>g</i> is`, b:true, tx:{all:true, ans:3 * Math.PI, show:"3π"}, o:["3π", U7F("π", 3), "6π", "3"], a:0},
+       {t:`f. Which function is <i>g</i>?`, b:true, o:[`<i>g</i>(<i>x</i>) = 3 + sin(${U7F("2<i>x</i>", 3)})`, `<i>g</i>(<i>x</i>) = 3 + sin(6<i>x</i>)`, `<i>g</i>(<i>x</i>) = 3 + 3 sin(2<i>x</i>)`, `<i>g</i>(<i>x</i>) = 3 + sin(${U7F("<i>x</i>", 3)})`], a:0}],
+     hint:`Midline = (max + min) ÷ 2 = (4 + 2) ÷ 2. Amplitude = (max − min) ÷ 2. The graph goes up from the midline at <i>x</i> = 0, so it is a sine curve, and it repeats every π. Use period = 2π ÷ <i>b</i> to find <i>b</i>. For <i>g</i>, the new period is 3π, so find <i>b</i> again with 2π ÷ <i>b</i> = 3π.`},
+
+    {std:[], n:"4H", type:"dd", honors:true, side:true,
+     q:`<small class="notwb">Lesson 8, workbook #4</small><br>Here are graphs of trigonometric functions <i>f</i> (solid) and <i>g</i> (dashed). What transformations can be applied to the graph of <i>f</i> to get the graph of <i>g</i>? Apply them in this order: vertical scaling, then horizontal scaling, then a translation.`,
+     html:u7TrigPlot({xmin:-1, xmax:1, y0:-4, y1:4, w:400, h:260, fn:x => 1 + Math.sin(2 * Math.PI * x), fn2:x => -1.5 + 1.5 * Math.sin(4 * Math.PI * x), xt:[[-1, "−1"], [-0.75, "−0.75"], [-0.5, "−0.5"], [-0.25, "−0.25"], [0.25, "0.25"], [0.5, "0.5"], [0.75, "0.75"], [1, "1"]].map(([v, t]) => ({v, t})), labels:[{x:0.27, y:2.25, t:"f"}, {x:0.4, y:-3.4, t:"g"}], alt:"The graph of f, a solid wave with maximum 2 and minimum 0 that repeats every 1 unit, and the graph of g, a dashed wave with maximum 0 and minimum negative 3 that repeats every one half unit."}),
+     parts:[
+       {t:`Step 1, vertical scaling:`, o:["compression by a factor of 3", "stretch by a factor of 1.5", "stretch by a factor of 3", "compression by a factor of 1.5"], a:1},
+       {t:`Step 2, horizontal scaling:`, o:["stretch by a factor of 4", "stretch by a factor of 2", "compression by a factor of 2", "compression by a factor of 4"], a:2},
+       {t:`Step 3, translation:`, o:["up 1.5 units", "down 3 units", "up 3 units", "down 1.5 units"], a:1}],
+     hint:`Read the maximum and minimum of each graph. <i>f</i> goes from 0 up to 2, so its amplitude is 1 and its midline is 1. <i>g</i> goes from −3 up to 0, so its amplitude is 1.5 and its midline is −1.5. Compare the periods: <i>f</i> repeats every 1 unit and <i>g</i> every one half unit. Stretching vertically by 1.5 moves the midline from 1 to 1.5. How far down must it move to reach −1.5?`}
   ]}
 
 ];
@@ -4177,6 +4334,8 @@ const PLANNED = {6: [
   {id: "4", title: "Relationships of Intersecting Lines", part: 1}, {id: "5", title: "Special Points", part: 2},
   {id: "7", title: "Arcs and Sectors", part: 2}, {id: "8", title: "A New Way to Measure Angles", part: 2}, {id: "9", title: "Using Radians", part: 2}]};
 const UNIT7_OPEN = true;                  // Unit 7 is being built: only the teacher preview opens it until this is true
+const U7_P2_OPEN_AT = new Date(2027, 0, 4, 7, 0, 0).getTime();     // Unit 7 Lessons 7 & 6 open for students at 7:00 AM on Monday, Jan 4, 2027 (the clock of the student's Chromebook). Teachers and the test student always see them.
+const u7Locked = pl => !!pl.opens && Date.now() < U7_P2_OPEN_AT && !(S.student && (S.student.preview || (typeof eocTest === "function" && eocTest())));
 const unitOpen = u => (u !== 6 || UNIT6_OPEN || !!(S.student && S.student.preview)) && (u !== 7 || UNIT7_OPEN || !!(S.student && S.student.preview));
 const notesTeacher = list => !!S.student && (S.student.preview ? list.includes(S.tId) : !!(S.teacher && list.includes(S.teacher.id)));
 const fullNotes = () => S.unit === 6 && notesTeacher(NOTES_TEACHERS);
@@ -7031,8 +7190,8 @@ function masteryBox(){
 }
 const U7_PLAN = [
   {id: "1", title: "Moving in Circles", part: 1}, {id: "2", title: "The Unit Circle", part: 1}, {id: "3", title: "Rising and Falling", part: 1, notes: true},
-  {id: "6", title: "Transforming Trigonometric Functions", part: 2},
-  {id: "7", title: "Features of Trigonometric Graphs", part: 2}, {id: "8", title: "Modeling Circular Motion", part: 2}];
+  {id: "7", title: "Features and Transformations", part: 2, label: "U7 Lessons 7 & 6", opens: "U7_P2_OPEN"},
+  {id: "8", title: "Modeling Circular Motion", part: 2, opens: "U7_P2_OPEN"}];
 // ---- UNIT 7 LESSON 3: supplemental notes (period, periodic function, amplitude) ----
 function u7NoteGraph(mode){
   const W = 420, H = 190, x0 = 34, y0 = H / 2, A = 56, P = 140, X = t => x0 + t, Y = v => y0 - v;
@@ -7081,6 +7240,27 @@ function u7Plot(o){
   if(o.ml !== undefined) g += `<line class="mlline" x1="${ml}" x2="${W - mr}" y1="0" y2="0" visibility="hidden"/>`;
   return `<svg class="u7plot${o.ml === undefined ? "" : " mlclick"}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}"${mlA}>${g}</svg>`;
 }
+// a still graph on an x-y grid whose x-axis is marked in multiples of π/2 (Unit 7, Lessons 6 and 7)
+function u7TrigPlot(o){
+  const W = o.w || 420, H = o.h || 220, ml = 34, mr = 12, mt = 12, mb = 26, hp = Math.PI / 2;
+  const x0 = o.xmin !== undefined ? o.xmin : o.k0 * hp, x1 = o.xmax !== undefined ? o.xmax : o.k1 * hp, y0 = o.y0, y1 = o.y1;
+  const X = x => ml + (x - x0) / (x1 - x0) * (W - ml - mr), Y = y => H - mb - (y - y0) / (y1 - y0) * (H - mt - mb);
+  const lab = k => { if(k === 0) return "0"; const a = Math.abs(k), sg = k < 0 ? "−" : ""; return a % 2 === 0 ? sg + (a / 2 === 1 ? "" : a / 2) + "π" : sg + (a === 1 ? "" : a) + "π/2"; };
+  let g = "";
+  if(o.xt) o.xt.forEach(t => { g += `<line x1="${X(t.v)}" y1="${mt}" x2="${X(t.v)}" y2="${H - mb}" class="p-grid"/><text x="${X(t.v)}" y="${H - mb + 15}" text-anchor="middle" class="p-t">${t.t}</text>`; });
+  else for(let k = o.k0; k <= o.k1; k++){ g += `<line x1="${X(k * hp)}" y1="${mt}" x2="${X(k * hp)}" y2="${H - mb}" class="p-grid"/>`; if(!o.sparse || k % 2 === 0) g += `<text x="${X(k * hp)}" y="${H - mb + 15}" text-anchor="middle" class="p-t">${lab(k)}</text>`; }
+  for(let y = Math.ceil(y0); y <= y1; y++){ g += `<line x1="${ml}" y1="${Y(y)}" x2="${W - mr}" y2="${Y(y)}" class="p-grid"/><text x="${ml - 6}" y="${Y(y) + 4}" text-anchor="end" class="p-t">${y}</text>`; }
+  const ay = Math.min(Math.max(0, y0), y1);
+  g += `<line x1="${X(0)}" y1="${mt}" x2="${X(0)}" y2="${H - mb}" class="p-ax"/><line x1="${ml}" y1="${Y(ay)}" x2="${W - mr}" y2="${Y(ay)}" class="p-ax"/>`;
+  const pts = [], n = 300;
+  for(let i = 0; i <= n; i++){ const x = x0 + (x1 - x0) * i / n, y = o.fn(x); if(y < y0 - 0.5 || y > y1 + 0.5) continue; pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`); }
+  if(o.fn2){ const p2 = []; for(let i = 0; i <= n; i++){ const x = x0 + (x1 - x0) * i / n, y = o.fn2(x); if(y < y0 - 0.5 || y > y1 + 0.5) continue; p2.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`); } g += `<polyline points="${p2.join(" ")}" class="p-curve p-dash"/>`; }
+  g += `<polyline points="${pts.join(" ")}" class="p-curve"/>`;
+  (o.labels || []).forEach(l => { g += `<text x="${X(l.x)}" y="${Y(l.y)}" class="p-lab">${l.t}</text>`; });
+  const mlA = o.ml === undefined ? "" : ` data-mlg="${o.ml}" data-w="${W}" data-h="${H}" data-mt="${mt}" data-mb="${mb}" data-y0="${y0}" data-y1="${y1}" data-ml="${ml}" data-mr="${mr}"`;
+  if(o.ml !== undefined) g += `<line class="mlline" x1="${ml}" x2="${W - mr}" y1="0" y2="0" visibility="hidden"/>`;
+  return `<svg class="u7plot${o.ml === undefined ? "" : " mlclick"}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}"${mlA}>${g}</svg>`;
+}
 function u7NotesCards(){
   const card = (cls, title, body) => `<section class="u7n ${cls}"><h3>${title}</h3>${body}</section>`;
   const chk = (q, a) => `<details class="u7chk"><summary>${q}</summary><p class="u7ans">${a}</p></details>`;
@@ -7109,7 +7289,8 @@ function renderUnit7(){
   app.innerHTML = header() + `<div class="sband sbl">${studentNav()}<img class="unitpic" src="${UNIT_IMG[7]}" alt="Unit 7">${masteryBox()}</div>
     <div class="legend"><span class="dot done"></span>Complete <span class="dot prog"></span>In progress <span class="dot todo"></span>Not started <span class="dot done latedot"></span>Finished late <span class="legend-tip">Tap a number to jump</span></div>
     <div class="u7grid"><div class="u7rows">${U7_PLAN.map(pl => { if(pl.uc) return ucReqRow();  const i = built(pl); return i < 0 ? `<div class="lrow"><button type="button" class="pill lesson p${pl.part}" disabled>${esc(pl.label || "U7 Lesson " + pl.id)}</button></div>`
-      : `<div class="lrow"><button class="pill lesson p${pl.part}" data-l="${i}">U7 Lesson ${esc(pl.id)}</button>${statusRow(ls[i], "open", i)}</div>`; }).join("")}</div>
+      : u7Locked(pl) ? `<div class="lrow"><button type="button" class="pill lesson p${pl.part}" disabled>${esc(pl.label || "U7 Lesson " + pl.id)}</button><span class="u7opens">Opens Mon, Jan 4 at 7:00 AM</span></div>`
+      : `<div class="lrow${ls[i].problems.length > 9 ? " wide" : ""}"><button class="pill lesson p${pl.part}" data-l="${i}">${esc(pl.label || "U7 Lesson " + pl.id)}</button>${statusRow(ls[i], "open", i)}</div>`; }).join("")}</div>
     <div class="u7fig ucfig">${typeof ucPrBox === "function" ? ucPrBox() : ""}${unitCircleSvg()}${ucImgBtn("float")}</div></div>`;
   document.getElementById("out").onclick = logout; bindStudentNav();
   app.querySelector("[data-ucgo]").onclick = () => { UC.from = "unit"; UC.step = 0; go("ucpractice"); window.scrollTo(0, 0); };
@@ -7125,7 +7306,7 @@ function renderUnit(){
   app.innerHTML = header() +
     `<div class="sband">${studentNav()}<img class="unitpic" src="${UNIT_IMG[S.unit]}" alt="Unit ${S.unit}">${partsOf(S.unit).map(pt => dueHtml(S.unit, pt.part, "box")).join("")}${masteryBox()}</div>
      <div class="legend"><span class="dot done"></span>Complete <span class="dot prog"></span>In progress <span class="dot todo"></span>Not started <span class="dot done latedot"></span>Finished late <span class="legend-tip">Tap a number to jump</span></div>` +
-    (ls.length ? ls.map((l,i) => `<div class="lrow"><button class="pill lesson ${partClass(l)}" data-l="${i}">U${S.unit} Lesson ${esc(l.id)}</button>${statusRow(l,"open",i)}</div>`).join("")
+    (ls.length ? ls.map((l,i) => `<div class="lrow"><button class="pill lesson ${partClass(l)}" data-l="${i}">${esc(l.label || "U" + S.unit + " Lesson " + l.id)}</button>${statusRow(l,"open",i)}</div>`).join("")
                : `<p class="empty">No lessons have been added to this unit yet.</p>`) + plannedRest() + challengePanel();
   document.getElementById("out").onclick = logout; bindStudentNav(); bindChallengePanel(); bindNotesPanel();
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
@@ -7202,7 +7383,7 @@ function renderLesson(){
     `<div class="lessonlayout">
       <aside class="side">
         <div class="sidetop">${studentNav()}<img class="unitpic sm" src="${UNIT_IMG[S.unit]}" alt="Unit ${S.unit}"></div>
-        <div class="lrow sidenav"><span class="pill lesson ${partClass(l)}">U${S.unit} Lesson ${esc(l.id)}</span></div>
+        <div class="lrow sidenav"><span class="pill lesson ${partClass(l)}">${esc(l.label || "U" + S.unit + " Lesson " + l.id)}</span></div>
         ${l.title?`<div class="lesson-title">${esc(l.title)}</div>`:""}
         <div class="sticky"><div class="lrow" id="stats">${statusRow(l,"jump")}</div>${extraNavBtn(l)}${practiceNavHtml(l)}</div>
         ${partFor(S.unit, l.id) ? dueHtml(S.unit, partFor(S.unit, l.id).part, "mini") : ""}
@@ -7298,7 +7479,7 @@ function ddHtml(p, r, done){
     }
     const val = done ? pt.a : d[i];
     const cls = done ? "good" : lw[i] === true ? "bad" : lw[i] === false ? "right" : "";
-    if(pt.ml !== undefined) return `<div class="part mlpart ${cls}"><span class="plabel">${pt.t}</span><span class="mlval ${val > -1 ? "set" : ""}">${val > -1 ? esc(pt.o[val]) : "click the graph"}</span></div>`;
+    if(pt.ml !== undefined) return `<div class="part mlpart ${cls}"><span class="plabel">${pt.t}</span><span class="mlval ${val > -1 ? "set" : ""}">${val > -1 ? (pt.hideVal ? "line placed" : esc(pt.o[val])) : "click the graph"}</span></div>`;
     if(pt.b) return `<div class="part pb ${cls} ${pt.span ? "span2" : ""}"><span class="plabel">${pt.t}</span><div class="optrow" role="group" aria-label="Answer for part ${i+1}">${pt.o.map((o,oi) => `<button class="optb ${val===oi?"on":""}" data-part="${i}" data-opt="${oi}" aria-pressed="${val===oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div></div>`;
     return `<div class="part ${cls}"><span class="plabel">${pt.t}</span>
       <select data-part="${i}" ${done?"disabled":""} aria-label="Answer for part ${i+1}">
@@ -7568,7 +7749,7 @@ function bind(p, l){
       let yv = Math.round(y0 + (H - mb - yView) / (H - mt - mb) * (y1 - y0)); yv = Math.max(y0, Math.min(y1, yv));
       draft[p.id][pi] = yv - y0; neutralize(p.id, pi); saveDrafts();
       const pe = el.querySelectorAll(".mlpart")[pi];
-      if(pe){ pe.classList.remove("bad", "right"); const mv = pe.querySelector(".mlval"); mv.textContent = p.parts[pi].o[draft[p.id][pi]]; mv.classList.add("set"); }
+      if(pe){ pe.classList.remove("bad", "right"); const mv = pe.querySelector(".mlval"); mv.textContent = p.parts[pi].hideVal ? "line placed" : p.parts[pi].o[draft[p.id][pi]]; mv.classList.add("set"); }
       const f = el.querySelector(".fb"); if(f) f.remove();
       const cb = el.querySelector("[data-check]"); if(cb) cb.disabled = !ddReady(p);
       mlPaint();
@@ -9671,7 +9852,7 @@ function teacherHeader(noPick){
         <button class="pill navpill" id="tback" ${(S.tHist || []).length ? "" : "disabled"}>Back</button>
         <button class="pill navpill ${S.tSection === "home" ? "sel" : ""}" id="thome">Home</button>
       </div>
-      <div class="unitcol"><span class="unitnums" role="group" aria-label="Choose a unit">${nums}</span><button class="pill sm eocbtn ${isEocSec() ? "sel" : ""}" id="teoc" aria-pressed="${isEocSec()}" title="Open the EOC review pages: grade calculation and mastery breakdown"><img class="teocimg" src="${EOC_IMG}" alt="EOC review"></button></div>
+      <div class="unitcol"><span class="unitnums" role="group" aria-label="Choose a unit">${nums}</span>${S.mon ? "" : `<button class="pill sm uovbtn ${S.tSection === "overview" ? "sel" : ""}" id="tuov" aria-pressed="${S.tSection === "overview"}" title="Every student’s accuracy in each unit">Unit overview</button>`}<button class="pill sm eocbtn ${isEocSec() ? "sel" : ""}" id="teoc" aria-pressed="${isEocSec()}" title="Open the EOC review pages: grade calculation and mastery breakdown"><img class="teocimg" src="${EOC_IMG}" alt="EOC review"></button></div>
       <button class="pill sm" id="tpreview" title="See the student pages (the honors version) to look at lessons and problems. Nothing you do there is saved.">See student view</button>
     </div>${S.mon && !noPick ? teacherPicker() : ""}`;
 }
@@ -9695,7 +9876,8 @@ function bindChrome(){
   const pv = document.getElementById("tpreview"); if(pv) pv.onclick = enterPreview;
   const tp = document.getElementById("tpins"); if(tp) tp.onclick = openPins;
   document.querySelectorAll("[data-teacher]").forEach(b => b.onclick = () => { S.tTeacher = b.dataset.teacher; S.tBlock = "all"; render(); });
-  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => tGo(isEocSec() ? {unit: +b.dataset.unit, section: S.mon ? "mstud" : "home"} : {unit: +b.dataset.unit}));
+  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => tGo(isEocSec() || S.tSection === "overview" ? {unit: +b.dataset.unit, section: S.mon ? "mstud" : "home"} : {unit: +b.dataset.unit}));
+  const uv = document.getElementById("tuov"); if(uv) uv.onclick = () => { if(S.tSection !== "overview") tGo({section: "overview"}); };
   const eb = document.getElementById("teoc"); if(eb) eb.onclick = () => { if(!isEocSec()) tGo({section: "eocmastery"}); };
 }
 
@@ -9986,7 +10168,63 @@ function miscSection(shown){
     (list ? `<ol class="misclist">${list}</ol>` : `<p class="muted">No misconceptions recorded yet. They show up here as students check wrong answers.</p>`);
 }
 
+// ---- UNIT OVERVIEW: one row per student, one column per unit, each cell is that student's overall accuracy in the unit ----
+async function renderUnitOverview(){
+  const units = [1,2,3,4,5,6,7,8];
+  const byUnit = {};
+  for(const u of units) byUnit[u] = unitHas(u) ? await loadClassData(u) : null;
+  if(S.view !== "teacher" || S.tSection !== "overview") return;
+  const base = byUnit[units.find(u => byUnit[u])] || [];
+  const all = base.filter(r => !r.test);
+  const rowOf = (u, key) => byUnit[u] ? (byUnit[u].find(x => x.key === key) || null) : null;
+  const blocks = [...new Set(all.map(r => r.period))].sort();
+  if(S.tBlock !== "all" && !blocks.includes(S.tBlock)) S.tBlock = "all";
+  const isAll = S.tBlock === "all";
+  const shown = isAll ? all : all.filter(r => r.period === S.tBlock);
+  const accOf = (u, r) => { const x = rowOf(u, r.key); return x ? x.accAvg : null; };
+  const avgU = u => { const v = shown.map(r => accOf(u, r)).filter(x => x !== null); return v.length ? Math.round(mean(v)) : null; };
+  const cell = v => v === null ? `<td class="stdc muted" title="Not started, or this unit isn’t added yet">—</td>` : `<td class="stdc stdcell ${levelOf(v).key}">${lvIcon(levelOf(v).key)}<b>${v}%</b></td>`;
+  const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th>${units.map(u => `<th title="Unit ${u} · ${esc(UNIT_TITLES[u])}${unitHas(u) ? "" : " (not added yet)"}">Unit ${u}</th>`).join("")}`;
+  const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}<td class="idc"><b class="sid">${esc(r.id)}</b>${r.live ? ` <span class="livedot" title="Real progress saved here">●</span>` : ""}</td>${units.map(u => cell(accOf(u, r))).join("")}</tr>`).join("");
+  const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${units.map(u => { const v = avgU(u); return v === null ? `<td>—</td>` : `<td class="stdcell ${levelOf(v).key}">${lvIcon(levelOf(v).key)}<b>${v}%</b></td>`; }).join("")}</tr></tfoot>`;
+  const idw = isAll ? 10 : 14, bw = isAll ? 7 : 0, uw = ((100 - idw - bw) / 8).toFixed(2);
+  const table = `<table class="ttable fit stdgrid unitov"><colgroup>${isAll ? `<col style="width:${bw}%">` : ""}<col style="width:${idw}%">${units.map(() => `<col style="width:${uw}%">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+  const bTag = isAll ? "all-blocks" : "block" + S.tBlock, fname = `math3-unit-overview-${bTag}.csv`;
+  const grid = [["Block","HW ID",...units.map(u => `Unit ${u} accuracy %`)], ...shown.map(r => [r.period, r.id, ...units.map(u => { const v = accOf(u, r); return v === null ? "" : v; })])];
+  const keyChips = LEVELS.map(L => `<span class="lvl ${L.key}">${lvIcon(L.key)}${L.label}</span>`).join("");
+  const blockBtn = bk => BLOCK_IMG[bk]
+    ? `<button class="blk ${S.tBlock === bk ? "sel" : ""}" data-blk="${esc(bk)}" aria-pressed="${S.tBlock === bk}" aria-label="Block ${esc(bk)}"><img src="${BLOCK_IMG[bk]}" alt=""></button>`
+    : `<button class="pill ${S.tBlock === bk ? "sel" : ""}" data-blk="${esc(bk)}" aria-pressed="${S.tBlock === bk}">Block ${esc(bk)}</button>`;
+  app.innerHTML = `<div class="tview sec-overview">` + teacherHeader() + `
+    <h2 class="vtitle">${isAll ? "All blocks" : "Block " + esc(S.tBlock)} · Unit overview</h2>
+    <div class="lrow">${keyChips}</div>
+    <p class="tnote2">Each box is the student’s <b>accuracy</b> for the whole unit: the average score of every problem they finished. A dash means the student hasn’t finished a problem in that unit, or the unit isn’t added yet.</p>
+    <div class="blocks">${blocks.map(blockBtn).join("")}<button class="pill allbtn ${isAll ? "sel" : ""}" data-blk="all" aria-pressed="${isAll}">All blocks</button></div>
+    <div class="tscroll">${table}</div>
+    <div class="lrow" style="margin-top:16px">
+      <button class="pill unit" id="tcopy" ${S.sample ? 'disabled title="Turn off sample data to copy real numbers"' : ""}>Copy for gradebook</button>
+      ${downloadsCap ? `<button class="pill unit" id="tdl" ${S.sample ? 'disabled title="Turn off sample data to download real numbers"' : ""}>Download CSV</button>` : ""}
+    </div>
+    <div id="tbox">${S.tBox || ""}</div>${sampleNote()}</div>`;
+  bindChrome();
+  app.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => tGo({block: b.dataset.blk}));
+  document.getElementById("tcopy").onclick = async () => {
+    const text = toTSV(grid);
+    try{ await navigator.clipboard.writeText(text); S.tBox = `<p class="notice ok">Copied. Paste it into your spreadsheet.</p>`; }
+    catch(e){ S.tBox = `<p class="muted small">Your browser blocked copying. Select the text below, copy it, and paste into your spreadsheet.</p><textarea class="tsv" readonly rows="6">${esc(text)}</textarea>`; }
+    document.getElementById("tbox").innerHTML = S.tBox;
+    const ta = document.querySelector("#tbox textarea"); if(ta){ ta.focus(); ta.select(); }
+  };
+  const dl = document.getElementById("tdl");
+  if(dl) dl.onclick = async () => {
+    try{ await downloadsCap.save({filename: fname, data: toCSV(grid)}); S.tBox = `<p class="notice ok">Saved ${esc(fname)}.</p>`; }
+    catch(e){ S.tBox = e && e.code === "declined" ? "" : `<p class="notice">The download didn’t go through. Use “Copy for gradebook” instead.</p>`; }
+    document.getElementById("tbox").innerHTML = S.tBox;
+  };
+}
+
 async function renderTeacher(){
+  if(S.tSection === "overview" && !S.mon) return renderUnitOverview();
   const unit = S.tUnit, lessons = CONTENT[unit] || [];
   const parts = PARTS[unit] || {p1:[], p2:[]};
   const STD = STANDARDS[unit] || {};
