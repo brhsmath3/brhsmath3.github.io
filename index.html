@@ -2149,6 +2149,7 @@ svg.mlclick{touch-action:manipulation}
 .bdmy small{font-size:.72em;font-weight:600;opacity:.75;margin-left:.4em}
 .bdmy:hover{background:#b9c6d6}
 .bdrow{flex-wrap:nowrap;gap:clamp(6px,1.2vw,16px)}.bdcell{width:clamp(44px,6.2vw,84px);flex:0 0 auto}
+.bdrow{gap:clamp(4px,.7vw,10px)}.bdcell{width:clamp(34px,4.7vw,64px)}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -6593,7 +6594,9 @@ const BD_ART = {
   full: `${bdSky(220, 220, "#fbe39a")}<path d="M110 52 L127 94 L172 97 L137 125 L148 168 L110 144 L72 168 L83 125 L48 97 L93 94Z" fill="#f2994a" stroke="#a15a14" stroke-width="5" stroke-linejoin="round"/><path d="M110 52 L127 94 L172 97 L137 125 L148 168 L110 144 L72 168 L83 125 L48 97 L93 94Z" fill="url(#bdsat2)"/>`,
   fix: `${bdSky(220, 220, "#cfe3f3")}<g fill="none" stroke="#5b6b78" stroke-width="16" stroke-linecap="round"><path d="M70 152 L130 92"/></g><path d="M70 152 L130 92" stroke="#c8d3db" stroke-width="7" stroke-linecap="round"/><path d="M118 74 a26 26 0 1 1 28 28 l-6-8 -14-14z" fill="#9aa8b3" stroke="#5b6b78" stroke-width="4" stroke-linejoin="round"/><path d="M152 150h40M172 130v40" stroke="#3b7a2f" stroke-width="9" stroke-linecap="round"/>`,
   above: `${bdSky(220, 220, "#2f3f7a")}<g fill="#fff3b8"><circle cx="50" cy="60" r="3"/><circle cx="170" cy="48" r="4"/><circle cx="150" cy="110" r="2.5"/><circle cx="62" cy="120" r="2.5"/><circle cx="184" cy="150" r="3"/></g><path d="M110 40 C132 66 132 110 122 150 H98 C88 110 88 66 110 40Z" fill="#f4f4f4" stroke="#444" stroke-width="4"/><circle cx="110" cy="92" r="12" fill="#8fc7ea" stroke="#444" stroke-width="4"/><path d="M98 150 L78 178 L98 168Z M122 150 L142 178 L122 168Z" fill="#d33f49" stroke="#7b1b20" stroke-width="3"/><path d="M104 158 L110 192 L116 158Z" fill="#f6b26b"/>`,
-  pro: `${bdSky(220, 220, "#e6d6f2")}<path d="M84 40 L110 100 L136 40Z" fill="#d33f49" stroke="#7b1b20" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="128" r="36" fill="#f9d48b" stroke="#a15a14" stroke-width="6"/><circle cx="110" cy="128" r="36" fill="url(#bdsat2)"/><path d="M110 108 L116 123 L132 124 L120 134 L124 150 L110 141 L96 150 L100 134 L88 124 L104 123Z" fill="#f2994a" stroke="#a15a14" stroke-width="3" stroke-linejoin="round"/>`,
+  pro: `${bdSky(220, 220, "#e6d6f2")}<path d="M110 30 C146 30 168 56 168 88 C168 112 152 124 146 142 H74 C68 124 52 112 52 88 C52 56 74 30 110 30Z" fill="#fbe27a" stroke="#a15a14" stroke-width="6" stroke-linejoin="round"/><path d="M110 30 C146 30 168 56 168 88 C168 112 152 124 146 142 H74 C68 124 52 112 52 88 C52 56 74 30 110 30Z" fill="url(#bdsat2)"/><path d="M92 100 L104 116 L132 74" fill="none" stroke="#2e7d32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="78" y="146" width="64" height="14" rx="5" fill="#9aa5ad" stroke="#4d5a63" stroke-width="4"/><rect x="86" y="162" width="48" height="14" rx="5" fill="#7d8991" stroke="#4d5a63" stroke-width="4"/><path d="M96 178 H124 L116 192 H104Z" fill="#4d5a63"/>`,
+  early: `${bdSky(220, 220, "#fbd9a0")}<circle cx="110" cy="132" r="50" fill="#f6a43a" stroke="#c4701a" stroke-width="5"/><circle cx="110" cy="132" r="50" fill="url(#bdsat2)"/><g stroke="#e8742a" stroke-width="7" stroke-linecap="round"><path d="M110 50 V68"/><path d="M52 70 L64 82"/><path d="M168 70 L156 82"/><path d="M30 120 H48"/><path d="M190 120 H172"/></g><rect y="150" width="220" height="70" fill="#79b05a"/><path d="M0 162 Q60 140 120 160 T220 156 V220 H0Z" fill="#5f9a47"/><g transform="translate(110 118)"><ellipse cx="0" cy="8" rx="30" ry="22" fill="#e8742a" stroke="#8a3a0a" stroke-width="4"/><circle cx="-24" cy="-8" r="15" fill="#e8742a" stroke="#8a3a0a" stroke-width="4"/><path d="M-37 -10 L-52 -5 L-37 -1Z" fill="#fbd96a" stroke="#a15a14" stroke-width="3" stroke-linejoin="round"/><circle cx="-26" cy="-10" r="3.2" fill="#222"/><path d="M-4 0 Q14 -16 30 8 Q12 22 -4 0Z" fill="#c4581a" stroke="#8a3a0a" stroke-width="3"/><path d="M28 8 L48 2 L44 16Z" fill="#c4581a" stroke="#8a3a0a" stroke-width="3" stroke-linejoin="round"/></g>`,
+  ten: `${bdSky(220, 220, "#d9ecc6")}<g fill="none" stroke="#4a8a3a" stroke-width="7" stroke-linecap="round"><path d="M46 150 Q28 110 52 66"/><path d="M174 150 Q192 110 168 66"/></g><g fill="#6aa84f" stroke="#3b6e2d" stroke-width="3"><ellipse cx="40" cy="120" rx="10" ry="5" transform="rotate(-50 40 120)"/><ellipse cx="38" cy="96" rx="10" ry="5" transform="rotate(-70 38 96)"/><ellipse cx="46" cy="74" rx="10" ry="5" transform="rotate(-100 46 74)"/><ellipse cx="180" cy="120" rx="10" ry="5" transform="rotate(50 180 120)"/><ellipse cx="182" cy="96" rx="10" ry="5" transform="rotate(70 182 96)"/><ellipse cx="174" cy="74" rx="10" ry="5" transform="rotate(100 174 74)"/></g><text x="110" y="138" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="82" fill="#f2994a" stroke="#8a3a0a" stroke-width="4" paint-order="stroke">10</text><path d="M72 160 H148" stroke="#8a3a0a" stroke-width="4" stroke-linecap="round"/><path d="M110 40 L116 54 L131 55 L120 65 L123 80 L110 72 L97 80 L100 65 L89 55 L104 54Z" fill="#fbd96a" stroke="#b5791a" stroke-width="3" stroke-linejoin="round"/>`,
   hot: `${bdSky(220, 220, "#f7c9a0")}<path d="M110 38 C124 70 152 84 146 124 C142 152 126 172 110 172 C92 172 76 154 76 128 C76 108 90 98 96 80 C102 92 106 96 110 96 C110 76 106 58 110 38Z" fill="#e8742a" stroke="#9a3b0c" stroke-width="5" stroke-linejoin="round"/><path d="M110 98 C122 114 130 124 126 144 C124 156 118 162 110 162 C100 162 94 152 96 140 C98 126 108 118 110 98Z" fill="#fbd96a" stroke="#b5791a" stroke-width="3" stroke-linejoin="round"/><path d="M110 38 C124 70 152 84 146 124 C142 152 126 172 110 172 C92 172 76 154 76 128 C76 108 90 98 96 80 C102 92 106 96 110 96 C110 76 106 58 110 38Z" fill="url(#bdsat2)"/>`,
   unst: `${bdSky(220, 220, "#2f3f7a")}<path d="M128 30 L76 118 H106 L92 190 L148 96 H116Z" fill="#fbd96a" stroke="#b5791a" stroke-width="5" stroke-linejoin="round"/><path d="M128 30 L76 118 H106 L92 190 L148 96 H116Z" fill="url(#bdsat2)"/>`
 };
@@ -6610,9 +6613,13 @@ const BADGES = [
   {id: "roll", name: "On a Roll", shape: "t", edge: "#7a4a24", tag: "3 DAYS", tagc: "#7a4a24", desc: "You practiced 3 days in a row.", how: "Practice 3 days in a row.", ok: c => c.streak >= 3},
   {id: "half", name: "Half Way There", shape: "r", edge: "#e8742a", tag: "25 / 50", tagc: "#b5521a", desc: "25 of the 50 EOC review questions are right. Half way!", how: "Get 25 EOC review questions right.", ok: c => c.eocOk >= 25},
   {id: "full", name: "EOC Champ", shape: "c", edge: "#6a3f8f", tag: "50 / 50", tagc: "#6a3f8f", desc: "You finished the whole EOC review. All 50 questions are right!", how: "Finish the EOC review: all 50 questions right.", ok: c => c.eocOk >= 50},
-  {id: "flash", name: "Formula Whiz", shape: "r", edge: "#2f6f9f", desc: "You went through every formula flashcard and got them all right.", how: "Go through all the formula flashcards and get every one right.", ok: c => c.flash}
+  {id: "flash", name: "Formula Whiz", shape: "r", edge: "#2f6f9f", desc: "You went through every formula flashcard and got them all right.", how: "Go through all the formula flashcards and get every one right.", ok: c => c.flash},
+  {id: "more", name: "Above and Beyond", shape: "d", edge: "#2f3f7a", desc: "You finished every MORE PRACTICE problem. That is extra work you chose to do!", how: "Get all 50 MORE PRACTICE problems right.", ok: c => c.moreDone >= 50},
+  {id: "early", name: "Early Bird", shape: "c", edge: "#e8742a", tag: "2026", tagc: "#b5521a", desc: "You practiced before the new year. Starting early pays off!", how: "Practice on the EOC review before Jan 1.", ok: c => c.early},
+  {id: "strat", name: "Strategy Pro", shape: "r", edge: "#6a3f8f", desc: "You used the solution to learn from 3 problems you missed, then got them right.", how: "Open the solution after a miss, then get the problem right. Do it on 3 problems.", ok: c => c.learned >= 3},
+  {id: "ten", name: "Perfect Ten", shape: "t", edge: "#4a8a3a", desc: "You got 10 questions in a row right on the first try!", how: "Get 10 questions in a row right on the first try.", ok: c => c.run >= 10},
 ];
-const BD_ART_ID = {wind: "wind", turn: "turn", roll: "roll", half: "half", full: "full", flash: "flash"};
+const BD_ART_ID = {wind: "wind", turn: "turn", roll: "roll", half: "half", full: "full", flash: "flash", more: "above", early: "early", strat: "pro", ten: "ten"};
 function bdSvg(b, locked){
   bdDefs(); const k = ++BD_N, sh = BD_SHAPE[b.shape], art = BD_ART[BD_ART_ID[b.id]];
   const tag = b.tag ? `<g transform="translate(110 ${b.shape === "d" ? 182 : sh.tag || 196})"><rect x="-34" y="-12" width="68" height="22" rx="11" fill="#fff6e0" stroke="${b.tagc}" stroke-width="3"/><text y="4" text-anchor="middle" font-size="13" font-weight="700" fill="${b.tagc}" font-family="Arial">${b.tag}</text></g>` : "";
@@ -6640,16 +6647,20 @@ function bdStreak(days){
   return n;
 }
 function bdCounts(days){
-  let eocOk = 0, comeback = 0, moreTried = 0, turn = 0; const miss = {}, more = {};
+  let eocOk = 0, comeback = 0, moreTried = 0, turn = 0, moreDone = 0, learned = 0; const miss = {}, more = {}, done = [];
   EOC.forEach(it => {
     const r = progress[EOC_KEY(it.n)], code = stdPrimary(it), m = bdMoreRec(it.n);
-    if(r && r.d){ eocOk++; if((r.w || []).length) comeback++; }
+    if(r && r.d){ eocOk++; if((r.w || []).length) comeback++; else done.push([r.t || 0, 1]); if((r.w || []).length && r.h) learned++; }
     if(r && (r.w || []).length) miss[code] = 1;
     if(m.d || m.w){ moreTried++; }
     if(m.d) more[code] = 1;
+    const mr = progress[MORE_KEY(it.n)]; if(mr && mr.d){ moreDone++; done.push([mr.t || 0, (mr.w || []).length ? 0 : 1]); if((mr.w || []).length && mr.h) learned++; }
   });
   Object.keys(miss).forEach(c => { if(more[c]) turn++; });
-  return {eocOk, comeback, moreTried, turn, streak: bdStreak(days), flash: !!(bdLoad().flash)};
+  // longest run of first-try-right answers, in the order they were finished (EOC review and MORE PRACTICE)
+  let run = 0, cur = 0; done.sort((a, b) => a[0] - b[0]).forEach(x => { cur = x[1] ? cur + 1 : 0; if(cur > run) run = cur; });
+  const early = Object.keys(days).some(k => k < "2027-01-01" && days[k] >= BD_DAY_MIN);
+  return {eocOk, comeback, moreTried, turn, moreDone, learned, run, early, streak: bdStreak(days), flash: !!(bdLoad().flash)};
 }
 const bdEarned = days => { const c = bdCounts(days); return BADGES.filter(b => b.ok(c)); };
 // call after every answer on the EOC review or MORE PRACTICE
