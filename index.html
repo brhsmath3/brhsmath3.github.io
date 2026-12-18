@@ -2098,6 +2098,11 @@ svg.mlclick{touch-action:manipulation}
 .unitov th,.unitov td{font-size:.84rem;white-space:nowrap}
 @media (min-width:900px){.tview .tscroll:has(.unitov){max-width:1300px}}
 .pill.uovbtn{background:#f6b26b;border-color:#e08a2e;color:#2b1a05;font-weight:600}.pill.uovbtn:hover{background:#f3a455}.pill.uovbtn.sel{background:#e8923a;border-color:#c46f12}
+.unitov .uotm{display:block;font-size:.72rem;font-weight:500;color:#555;margin-top:1px}
+.unitov td.fastu .uotm{color:#b3261e;font-weight:800}
+.fastu-key{color:#b3261e;font-weight:800}
+.unitov td.stdcell b{display:inline}
+.unitcol .pill.uovbtn{margin-top:1px}.unitcol .pill.eocbtn{margin-top:8px}
 /* ---- typed answers (a problem with free:...) ---- */
 .freerow{display:flex;align-items:center;gap:8px}
 .freein{font:inherit;font-size:1.05rem;color:var(--text);width:7.5em;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);text-align:center}
@@ -10182,15 +10187,29 @@ async function renderUnitOverview(){
   const isAll = S.tBlock === "all";
   const shown = isAll ? all : all.filter(r => r.period === S.tBlock);
   const accOf = (u, r) => { const x = rowOf(u, r.key); return x ? x.accAvg : null; };
+  const timeOf = (u, r) => {      // total active seconds on every lesson of the unit, and how many problems the student finished (sample data makes up believable numbers)
+    const x = rowOf(u, r.key); if(!x) return null;
+    const ls = (CONTENT[u] || []).filter(l => l.problems.length);
+    let sec = 0, any = false, fin = 0;
+    ls.forEach(l => { const s0 = x.per[l.id]; if(s0) fin += s0.finished; const real = x.tm && x.tm[u + "-" + l.id]; if(real){ sec += real; any = true; } });
+    if(!any && S.sample && !x.test && fin){ const sid = hash32(x.id + "|time" + u), fast = rand01(sid, 3) < 0.12; sec = Math.round(fin * (fast ? 6 + rand01(sid, 4) * 9 : 28 + rand01(sid, 5) * 110)); any = true; }
+    return any ? {sec, fin} : null;
+  };
   const avgU = u => { const v = shown.map(r => accOf(u, r)).filter(x => x !== null); return v.length ? Math.round(mean(v)) : null; };
-  const cell = v => v === null ? `<td class="stdc muted" title="Not started, or this unit isn’t added yet">—</td>` : `<td class="stdc stdcell ${levelOf(v).key}">${lvIcon(levelOf(v).key)}<b>${v}%</b></td>`;
+  const cell = (v, t) => {
+    if(v === null) return `<td class="stdc muted" title="Not started, or this unit isn’t added yet">—</td>`;
+    const per = t && t.fin ? Math.round(t.sec / t.fin) : null, fast = per !== null && t.fin >= 3 && per < FAST_SEC;
+    const tip = t ? `Active time in this unit: ${fmtTime(t.sec)}${per !== null ? ", about " + per + " seconds for each problem finished" : ""}${fast ? ". That is very fast, so look at whether they worked it out." : ""}` : "No time recorded yet";
+    return `<td class="stdc stdcell ${levelOf(v).key}${fast ? " fastu" : ""}" title="${esc(tip)}">${lvIcon(levelOf(v).key)}<b>${v}%</b><span class="uotm">${t ? fmtTime(t.sec) : "—"}</span></td>`;
+  };
   const head = `${isAll ? "<th>Block</th>" : ""}<th>ID</th>${units.map(u => `<th title="Unit ${u} · ${esc(UNIT_TITLES[u])}${unitHas(u) ? "" : " (not added yet)"}">Unit ${u}</th>`).join("")}`;
-  const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}<td class="idc"><b class="sid">${esc(r.id)}</b>${r.live ? ` <span class="livedot" title="Real progress saved here">●</span>` : ""}</td>${units.map(u => cell(accOf(u, r))).join("")}</tr>`).join("");
-  const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${units.map(u => { const v = avgU(u); return v === null ? `<td>—</td>` : `<td class="stdcell ${levelOf(v).key}">${lvIcon(levelOf(v).key)}<b>${v}%</b></td>`; }).join("")}</tr></tfoot>`;
+  const body = shown.map(r => `<tr>${isAll ? `<td>${esc(r.period)}</td>` : ""}<td class="idc"><b class="sid">${esc(r.id)}</b>${r.live ? ` <span class="livedot" title="Real progress saved here">●</span>` : ""}</td>${units.map(u => cell(accOf(u, r), timeOf(u, r))).join("")}</tr>`).join("");
+  const avgT = u => { const v = shown.map(r => timeOf(u, r)).filter(Boolean).map(t => t.sec); return v.length ? Math.round(mean(v)) : null; };
+  const foot = `<tfoot><tr class="avg">${isAll ? "<td></td>" : ""}<td class="idc">Avg</td>${units.map(u => { const v = avgU(u), t = avgT(u); return v === null ? `<td>—</td>` : `<td class="stdcell ${levelOf(v).key}">${lvIcon(levelOf(v).key)}<b>${v}%</b><span class="uotm">${t === null ? "—" : fmtTime(t)}</span></td>`; }).join("")}</tr></tfoot>`;
   const idw = isAll ? 10 : 14, bw = isAll ? 7 : 0, uw = ((100 - idw - bw) / 8).toFixed(2);
   const table = `<table class="ttable fit stdgrid unitov"><colgroup>${isAll ? `<col style="width:${bw}%">` : ""}<col style="width:${idw}%">${units.map(() => `<col style="width:${uw}%">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
   const bTag = isAll ? "all-blocks" : "block" + S.tBlock, fname = `math3-unit-overview-${bTag}.csv`;
-  const grid = [["Block","HW ID",...units.map(u => `Unit ${u} accuracy %`)], ...shown.map(r => [r.period, r.id, ...units.map(u => { const v = accOf(u, r); return v === null ? "" : v; })])];
+  const grid = [["Block","HW ID",...units.flatMap(u => [`Unit ${u} accuracy %`, `Unit ${u} active minutes`])], ...shown.map(r => [r.period, r.id, ...units.flatMap(u => { const v = accOf(u, r), t = timeOf(u, r); return [v === null ? "" : v, t ? Math.round(t.sec / 6) / 10 : ""]; })])];
   const keyChips = LEVELS.map(L => `<span class="lvl ${L.key}">${lvIcon(L.key)}${L.label}</span>`).join("");
   const blockBtn = bk => BLOCK_IMG[bk]
     ? `<button class="blk ${S.tBlock === bk ? "sel" : ""}" data-blk="${esc(bk)}" aria-pressed="${S.tBlock === bk}" aria-label="Block ${esc(bk)}"><img src="${BLOCK_IMG[bk]}" alt=""></button>`
@@ -10198,7 +10217,7 @@ async function renderUnitOverview(){
   app.innerHTML = `<div class="tview sec-overview">` + teacherHeader() + `
     <h2 class="vtitle">${isAll ? "All blocks" : "Block " + esc(S.tBlock)} · Unit overview</h2>
     <div class="lrow">${keyChips}</div>
-    <p class="tnote2">Each box is the student’s <b>accuracy</b> for the whole unit: the average score of every problem they finished. A dash means the student hasn’t finished a problem in that unit, or the unit isn’t added yet.</p>
+    <p class="tnote2">Each box is the student’s <b>accuracy</b> for the whole unit: the average score of every problem they finished. The time under it is how long they were actively working on the whole unit. A time shown in <span class="fastu-key">red</span> means they averaged only a few seconds per problem, so they may have clicked through or copied. A dash means the student hasn’t finished a problem in that unit, or the unit isn’t added yet.</p>
     <div class="blocks">${blocks.map(blockBtn).join("")}<button class="pill allbtn ${isAll ? "sel" : ""}" data-blk="all" aria-pressed="${isAll}">All blocks</button></div>
     <div class="tscroll">${table}</div>
     <div class="lrow" style="margin-top:16px">
